@@ -68,8 +68,8 @@ test('Lady A calibration updates existing defaults once without changing album t
 test('the requested official-video pack installs once and preserves existing choices and removals',async()=>{
  const previous=[{...INITIAL_ENTRIES[0],youtubeLyricSeconds:70.5}, {...INITIAL_ENTRIES[0],id:'custom-slot',title:'My custom choice',time:'06:00',twiceDaily:false}];
  await saveEntries(previous);const installed=await installFeaturedVideos(previous);
- assert.equal(installed.length,27);assert.deepEqual(installed.slice(-2),previous);
- assert.equal(new Set(installed.map(e=>e.id)).size,27);
+ assert.equal(installed.length,CONFIRMED_VIDEO_ENTRIES.length+7);assert.deepEqual(installed.slice(-2),previous);
+ assert.equal(new Set(installed.map(e=>e.id)).size,installed.length);
  assert.deepEqual(await loadEntries(null,[]),installed);
  assert.deepEqual(await installFeaturedVideos(installed),installed,'reload must not duplicate imported videos');
  await saveEntries(previous);assert.deepEqual(await installFeaturedVideos(previous),previous,'removed videos must not reappear on reload');
@@ -81,7 +81,7 @@ test('confirmed collection reaches existing installations once, preserving disab
  const saved=[{...INITIAL_ENTRIES[0],enabled:false,youtubeLyricSeconds:70.25}];
  await saveEntries(saved);
  const updated=await installFeaturedVideos(saved);
- assert.equal(updated.length,21);assert.deepEqual(updated.at(-1),saved[0]);
+ assert.equal(updated.length,CONFIRMED_VIDEO_ENTRIES.length+1);assert.deepEqual(updated.at(-1),saved[0]);
  assert.equal(updated.filter(e=>e.videoId==='fWCZse1iwE0').length,2);
  assert.ok(!updated.some(e=>e.id==='piano-man'),'deleted original pack songs stay removed');
  for(const entry of CONFIRMED_VIDEO_ENTRIES)assert.ok(updated.some(e=>e.id===entry.id));

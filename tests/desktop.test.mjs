@@ -16,11 +16,12 @@ test('desktop settings preserve calibrated cues and reject invalid or unknown so
 });
 test('desktop upgrades add only newly bundled songs and retain saved settings and deleted songs',async()=>{
   const {FEATURED_VIDEO_ENTRIES}=await import('../lib/featured-videos.ts');
+  const {CONFIRMED_VIDEO_ENTRIES}=await import('../lib/confirmed-videos.ts');
   const songs=[...FEATURED_VIDEO_ENTRIES,...INITIAL_ENTRIES];
   const saved={...defaults(INITIAL_ENTRIES),entries:[{...INITIAL_ENTRIES[0],enabled:false,youtubeLyricSeconds:70.25}],volume:12};
   delete saved.bundledSongIds;
   const updated=migratePreferences(saved,songs);
-  assert.equal(updated.entries.length,21);assert.equal(updated.volume,12);
+  assert.equal(updated.entries.length,CONFIRMED_VIDEO_ENTRIES.length+1);assert.equal(updated.volume,12);
   assert.deepEqual(updated.entries.at(-1),saved.entries[0]);assert.ok(validPreferences(updated));
   const removed={...updated,entries:updated.entries.filter(e=>e.id!=='style-taylor-swift')};
   assert.deepEqual(migratePreferences(removed,songs),removed);

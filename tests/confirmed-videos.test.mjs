@@ -10,8 +10,8 @@ import {buildDebugSchedule} from '../lib/debug.ts';
 test('only listening-confirmed cues with settled schedules are promoted from the central catalog',()=>{
  const matches=JSON.parse(readFileSync('public/video-matches.json','utf8')).matches;
  assert.deepEqual(CONFIRMED_VIDEO_ENTRIES,confirmedVideoEntries(matches));
- assert.equal(CONFIRMED_VIDEO_ENTRIES.length,20);
- assert.equal(new Set(CONFIRMED_VIDEO_ENTRIES.map(e=>e.title)).size,19);
+ assert.equal(CONFIRMED_VIDEO_ENTRIES.length,31);
+ assert.equal(new Set(CONFIRMED_VIDEO_ENTRIES.map(e=>e.title)).size,30);
  for(const entry of CONFIRMED_VIDEO_ENTRIES){
   assert.ok(validEntry(entry));
   const match=matches.find(m=>m.id===entry.id);
@@ -19,6 +19,23 @@ test('only listening-confirmed cues with settled schedules are promoted from the
   assert.deepEqual(entry.daysOfWeek,match.daysOfWeek);
  }
  assert.ok(!CONFIRMED_VIDEO_ENTRIES.some(e=>['10-35-tiesto','11-11-arkells','nice-and-slow-usher','7-days-craig-david','famous-blue-raincoat'].includes(e.id)));
+});
+
+test('latest reviewed batch preserves exact timings, Friday restriction, selected phrases, and skipped song',()=>{
+ const matches=JSON.parse(readFileSync('public/video-matches.json','utf8')).matches;
+ const expected={lw_XFnk5kwU:15000,'dwfKZ-1jyiw':108000,QxfJKBJA89A:11000,'U4zMv-yAxtQ':23000,d5XJ2GiR6Bo:167000,zymzPvpHHto:22000,CXnEgbDcITo:51000,CLZZhUvWG28:9000,PSsQOfKm2y0:26000,w2oqoER6bkM:39000,'-NuX79Ud8zI':143000,'Xb6l38eP-4w':58000};
+ for(const [video,ms] of Object.entries(expected)){
+  const cue=matches.find(m=>m.videoId===video);assert.ok(cue,video);
+  assert.equal(cue.youtubeLyricMs,ms);assert.equal(cue.timingStatus,'listening-corrected');
+ }
+ assert.deepEqual(matches.find(m=>m.id==='hackensack-fountains-of-wayne').daysOfWeek,[5]);
+ assert.equal(matches.find(m=>m.id==='11am-incubus-7am').clockTime,'07:00');
+ assert.equal(matches.find(m=>m.id==='escape-rupert-holmes-midnight').clockTime,'00:00');
+ assert.equal(matches.find(m=>m.id==='i-went-to-sleep-beach-boys').playable,false);
+ assert.ok(!matches.some(m=>m.title.toLowerCase()==='lodi dodi'));
+ const schedule=buildDebugSchedule(FEATURED_VIDEO_ENTRIES,[]);
+ assert.deepEqual(schedule.find(e=>e.id==='hackensack-fountains-of-wayne').daysOfWeek,[5]);
+ assert.deepEqual(schedule.find(e=>e.id==='enola-gay-omd').daysOfWeek,[0,1,2,3,4,6]);
 });
 
 test('new listening corrections keep exact upload timestamps and leave Chicago AM/PM unresolved',()=>{

@@ -5,11 +5,17 @@ Audit of `youtube_cues` after Ryder's latest listening confirmations on
 An hour counts if a song mentions any minute within it on at least one weekday.
 This is coverage by lyric time, not a guarantee that a public YouTube embed works.
 
-The confirmed collection has **25 songs / 26 cues**, covering 15 hour blocks.
-The empty blocks are **08, 10, 11, 14, 15, 16, 18, 20, and 22**.
+The confirmed collection has **36 songs / 37 cues**, covering 18 hour blocks.
+The empty blocks are **14, 15, 16, 18, 20, and 22**.
 Noon is Tuesday-only; 19:00 and 21:00 are Saturday-only. Those blocks also need
 alternatives for other weekdays. Chicago Freestyle's video timestamp is now
 confirmed at 0:01, but its AM/PM choice is unresolved and it is not scheduled.
+
+The 8 AM, 10 AM, and 11 AM blocks are now covered by the latest reviewed
+collection. Hackensack is Friday-only at 8:15 AM; Incubus is scheduled at 7 AM,
+and Rupert Holmes at midnight, as Ryder specified. The Beach Boys timestamp
+is confirmed at 0:26, with the 10:30 AM/PM choice still unresolved. Lodi Dodi
+was explicitly skipped.
 
 ## Candidates for the gaps
 
@@ -18,9 +24,6 @@ is inferred from the surrounding story rather than an explicit AM/PM phrase.
 
 | Empty block | Candidate | Time to listen for | Scheduling context |
 |---|---|---|---|
-| 8 AM | [PinkPantheress — Pain](https://www.youtube.com/watch?v=lw_XFnk5kwU) | 8:00 AM | Explicit morning |
-| 10 AM | [The Rembrandts — I'll Be There for You](https://www.youtube.com/watch?v=CXnEgbDcITo) | 10:00 | Breakfast/workday context; also mentions work starting at eight |
-| 11 AM | [Marty Robbins — Big Iron](https://www.youtube.com/watch?v=-NuX79Ud8zI) | 11:20 | Morning context |
 | 2 PM | [ABBA — The Day Before You Came](https://www.youtube.com/watch?v=1HnOFwqpLRQ) | 2:30 | Workday context; several other times in the song |
 | 3 PM | [Janis Joplin — Mercedes Benz](https://www.youtube.com/watch?v=6dM2uzunIXs) | 3:00 | Daytime delivery context |
 | 4 PM | [Fall Out Boy — Grand Theft Autumn / Where Is Your Boy](https://www.youtube.com/watch?v=GZb_mqH2zJY) | 4:00 PM | Explicit afternoon |

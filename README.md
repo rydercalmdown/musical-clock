@@ -50,7 +50,7 @@ TV wrapper. The Mac app runs independently of those components.
 The central catalog is [data/catalog.sqlite](data/catalog.sqlite). It stores
 the full lyric catalog and a `youtube_cues` table of matched uploads. The table
 below lists all matched YouTube songs, including entries still being calibrated;
-the current source and web clock include 25 confirmed songs (26 cues). The
+the current source and web clock include 36 confirmed songs (37 cues). The
 published v1.4.0 desktop installers include the original six; the expanded set
 will ship in the next desktop release.
 
@@ -63,6 +63,7 @@ Weekday restrictions use the device's local timezone; unrestricted songs run eve
 
 | Clock time | Days | Artist | Song / YouTube | Lyric timestamp | Timing status |
 |---|---|---|---|---|---|
+| 12:00 AM | Every day | Rupert Holmes | [Escape (The Piña Colada Song)](https://www.youtube.com/watch?v=Xb6l38eP-4w) | 0:58 | Listening confirmed |
 | 12:00 AM | Every day | Taylor Swift | [Style](https://www.youtube.com/watch?v=-CmadmM5cOk) | 0:30 | Listening confirmed |
 | 12:30 AM | Every day | ABBA | [Gimme! Gimme! Gimme! (A Man After Midnight)](https://www.youtube.com/watch?v=XEjLoHdbVeE) | 0:37.5 | Listening confirmed |
 | 12:30 AM | Every day | Alan Jackson &amp; Jimmy Buffett | [It’s Five O’Clock Somewhere](https://www.youtube.com/watch?v=BPCjC543llU) | 0:47 | Listening confirmed |
@@ -83,13 +84,24 @@ Weekday restrictions use the device's local timezone; unrestricted songs run eve
 | 5:15 (AM/PM TBD) | Every day | The Who | [5:15](https://www.youtube.com/watch?v=cqkgNjI6h_g) | — | Needs video timing |
 | 6:00 AM | Every day | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:31 | Listening confirmed |
 | 6:00 AM | Monday | The Bangles | [Manic Monday](https://www.youtube.com/watch?v=SsmVgoXDq2w) | 0:19 | Listening confirmed |
+| 7:00 AM | Every day | Incubus | [11 am](https://www.youtube.com/watch?v=w2oqoER6bkM) | 0:39 | Listening confirmed |
 | 7:00 AM | Friday | Rebecca Black | [Friday](https://www.youtube.com/watch?v=j7Z_o4eGsZg) | 0:17 | Listening confirmed |
 | 7:00 AM | Every day | Simple Plan | [I’m Just a Kid](https://www.youtube.com/watch?v=_GOR5gvQwDI) | 0:06 | Listening confirmed |
+| 8:00 AM | Every day | a-ha | [Early Morning](https://www.youtube.com/watch?v=QxfJKBJA89A) | 0:11 | Listening confirmed |
+| 8:00 AM | Every day | Kelly Rowland feat. David Guetta | [Commander](https://www.youtube.com/watch?v=dwfKZ-1jyiw) | 1:48 | Listening confirmed |
+| 8:00 AM | Every day | Lazlo Bane | [Superman](https://www.youtube.com/watch?v=U4zMv-yAxtQ) | 0:23 | Listening confirmed |
+| 8:00 AM | Every day | PinkPantheress | [Pain](https://www.youtube.com/watch?v=lw_XFnk5kwU) | 0:15 | Listening confirmed |
 | 8:05 (AM/PM TBD) | Every day | Moby Grape | [8:05](https://www.youtube.com/watch?v=0bRpakn3TZE) | — | Needs video timing |
+| 8:15 AM | Friday | Fountains of Wayne | [Hackensack](https://www.youtube.com/watch?v=zymzPvpHHto) | 0:22 | Listening confirmed |
+| 8:15 AM | Every day | Orchestral Manoeuvres in the Dark | [Enola Gay](https://www.youtube.com/watch?v=d5XJ2GiR6Bo) | 2:47 | Listening confirmed |
 | 9:00 AM | Every day | Dolly Parton | [9 to 5](https://www.youtube.com/watch?v=UbxUSsFXYo4) | 0:29 | Listening confirmed |
+| 10:00 AM | Every day | The Rembrandts | [I'll Be There for You](https://www.youtube.com/watch?v=CXnEgbDcITo) | 0:51 | Listening confirmed |
+| 10:20 AM | Every day | Spoon | [10:20 AM](https://www.youtube.com/watch?v=CLZZhUvWG28) | 0:09 | Listening confirmed |
+| 10:30 (AM/PM TBD) | Every day | The Beach Boys | [I Went to Sleep](https://www.youtube.com/watch?v=PSsQOfKm2y0) | 0:26 | Listening confirmed |
 | 10:35 (AM/PM TBD) | Every day | Tiësto &amp; Tate McRae | [10:35](https://www.youtube.com/watch?v=EXIWlRrkjKE) | 0:19 | Listening confirmed |
 | 11:11 (AM/PM TBD) | Every day | Arkells | [11:11](https://www.youtube.com/watch?v=cHcQiEqjtzs) | 0:49 | Listening confirmed |
 | 11:11 AM | Every day | Rufus Wainwright | [11:11](https://www.youtube.com/watch?v=rdoMiZZi0AM) | — | Needs video timing |
+| 11:20 AM | Every day | Marty Robbins | [Big Iron](https://www.youtube.com/watch?v=-NuX79Ud8zI) | 2:23 | Listening confirmed |
 | 12:00 PM | Tuesday | Sheryl Crow | [All I Wanna Do](https://www.youtube.com/watch?v=ClbmWkbocoY) | 0:39 | Listening confirmed |
 | 3:15 (AM/PM TBD) | Every day | Craig David | [7 Days](https://www.youtube.com/watch?v=J4j2Et6QtRA) | 0:36 | Listening confirmed |
 | 5:38 PM | Every day | Fetty Wap | [Trap Queen](https://www.youtube.com/watch?v=i_kF4zLNKio) | 0:17 | Listening confirmed |
