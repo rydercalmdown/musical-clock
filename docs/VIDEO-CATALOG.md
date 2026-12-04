@@ -32,6 +32,16 @@ are stored, not full transcripts. Ryder's subsequent listening checks confirmed:
 | Iron Maiden — 2 Minutes to Midnight | 1:16 |
 | Tiësto & Tate McRae — 10:35 | 0:19 |
 | Arkells — 11:11 | 0:49 |
+| Rebecca Black — Friday (7 AM) | 0:17 |
+| Dolly Parton — 9 to 5 (9 AM only) | 0:29 |
+| Alan Jackson & Jimmy Buffett — It’s Five O’Clock Somewhere (12:30 AM) | 0:47 |
+| Simple Plan — I’m Just a Kid (7 AM) | 0:06 |
+
+Clock times above follow Ryder's explicit choices. Alan Jackson's album cue
+keeps its original 12:30 reference while the YouTube match is set to 00:30.
+Simple Plan's lyric starts six seconds into the supplied video; future
+playback must clamp its pre-roll to the source beginning. These additions
+are catalog entries and do not yet change the installed app's six defaults.
 
 Arkells is a separate addition from Rufus Wainwright's song of the same name.
 Its user-supplied video cue has no imported album cue. The unavailable Who

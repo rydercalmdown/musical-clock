@@ -40,6 +40,7 @@ embedded playback availability. “AM/PM TBD” marks an unresolved clock-time c
 | Clock time | Artist | Song / YouTube | Lyric timestamp | Timing status |
 |---|---|---|---|---|
 | 12:30 AM | ABBA | [Gimme! Gimme! Gimme! (A Man After Midnight)](https://www.youtube.com/watch?v=XEjLoHdbVeE) | 0:37.5 | Listening confirmed |
+| 12:30 AM | Alan Jackson &amp; Jimmy Buffett | [It’s Five O’Clock Somewhere](https://www.youtube.com/watch?v=BPCjC543llU) | 0:47 | Listening confirmed |
 | 1:15 AM / PM | Lady A | [Need You Now](https://www.youtube.com/watch?v=eM213aMKTHg) | 1:09 | Listening confirmed |
 | 2:00 AM | Anna Nalick | [Breathe (2 AM)](https://www.youtube.com/watch?v=FcvXr-9XtgA) | 2:40.92 | Listening confirmed |
 | 3:00 AM | Matchbox Twenty | [3AM](https://www.youtube.com/watch?v=C-Naa1HXeDQ) | 2:00 | Listening confirmed |
@@ -47,7 +48,10 @@ embedded playback availability. “AM/PM TBD” marks an unresolved clock-time c
 | 4:00 AM | Leonard Cohen | [Famous Blue Raincoat](https://www.youtube.com/watch?v=ohk3DP5fMCg) | 0:25 | Caption estimate |
 | 5:15 (AM/PM TBD) | The Who | [5:15](https://www.youtube.com/watch?v=cqkgNjI6h_g) | — | Needs video timing |
 | 6:00 AM | The Bangles | [Manic Monday](https://www.youtube.com/watch?v=SsmVgoXDq2w) | 0:19 | Listening confirmed |
+| 7:00 AM | Rebecca Black | [Friday](https://www.youtube.com/watch?v=j7Z_o4eGsZg) | 0:17 | Listening confirmed |
+| 7:00 AM | Simple Plan | [I’m Just a Kid](https://www.youtube.com/watch?v=_GOR5gvQwDI) | 0:06 | Listening confirmed |
 | 8:05 (AM/PM TBD) | Moby Grape | [8:05](https://www.youtube.com/watch?v=0bRpakn3TZE) | — | Needs video timing |
+| 9:00 AM | Dolly Parton | [9 to 5](https://www.youtube.com/watch?v=UbxUSsFXYo4) | 0:29 | Listening confirmed |
 | 10:35 (AM/PM TBD) | Tiësto &amp; Tate McRae | [10:35](https://www.youtube.com/watch?v=EXIWlRrkjKE) | 0:19 | Listening confirmed |
 | 11:11 (AM/PM TBD) | Arkells | [11:11](https://www.youtube.com/watch?v=cHcQiEqjtzs) | 0:49 | Listening confirmed |
 | 11:11 AM | Rufus Wainwright | [11:11](https://www.youtube.com/watch?v=rdoMiZZi0AM) | — | Needs video timing |
