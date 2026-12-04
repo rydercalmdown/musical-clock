@@ -1,11 +1,12 @@
 # Desktop release preparation
 
-The next planned version is **1.4.0**. `release/plan.json` explicitly records
-that publishing is **not approved**. Do not create a release or tag until Ryder
-says the new songs are ready and authorizes publishing. Builds may be tested
-and saved as workflow artifacts in the meantime. The workflow has read-only
-repository permissions and no publishing step; electron-builder always runs
-with `--publish never`.
+Ryder approved **1.4.0** on 2026-12-04 with the six existing playable songs.
+New catalog cues are deferred to a later release. `release/plan.json` records
+this scope and the current signing and manual-testing limitations.
+
+The manual desktop workflow accepts `publish: true` to rebuild all platforms,
+verify artifact checksums, and publish the exact workflow commit. Leave it false
+to build candidates only. Publishing any later version requires Ryder's approval.
 
 ## Packages
 
@@ -34,10 +35,10 @@ AppImage/sandbox requirements are not met.
 
 ## Build candidates without publishing
 
-Use the manual **Build desktop installers (no release)** GitHub Actions workflow
+Use the manual **Build desktop installers** GitHub Actions workflow with `publish` left false
 to build on native macOS, Windows and Ubuntu runners. It uploads candidate
 installers and SHA-256 checksums as workflow artifacts retained for 14 days.
-These are test artifacts, not GitHub Releases. It does not run on tags or pushes.
+Candidate mode does not publish a GitHub Release. The workflow does not run on tags or pushes.
 
 Local source builds:
 
@@ -67,21 +68,28 @@ embed playback checks, and saved-preference migration before promoting the new
 song set. Test install/uninstall, clock dragging/transparency, restart persistence,
 styles, music, every demo, and lyric alignment on all three operating systems.
 
-## When publishing is explicitly approved
+## Publishing an approved version
 
-1. Finish the blockers in `release/plan.json`, verify the intended version, and
-   rebuild all assets from the exact commit being released.
-2. Sign/notarize the native Mac app using `CLOCK_SIGN_IDENTITY` and
-   `CLOCK_NOTARY_PROFILE`. Configure Windows signing credentials for its native
-   build if available. Current local builds are ad-hoc signed (Mac) or unsigned
-   (Windows); they do not have notarization or SmartScreen reputation.
-3. Gather the six installers and generate a combined `SHA256SUMS.txt` with
-   `node scripts/checksums.mjs <directory>`. Record the tested architectures,
-   minimum OS versions, and any signing limitations in the release notes.
-4. Only after Ryder's explicit go-ahead, tag the tested commit and publish the
-   installers/checksums on GitHub Releases. No script currently does this.
-5. Replace the README's pending download links with direct
-   `/releases/latest/download/<asset-name>` URLs using the stable names above.
-   Verify every public download and install before marking the release complete.
+1. Record the approval and scope in `release/plan.json`. Set the version in
+   `package.json` and update the release notes at `release/v<version>.md`.
+2. Sign/notarize with `CLOCK_SIGN_IDENTITY` and `CLOCK_NOTARY_PROFILE` when
+   credentials are available. Without them, clearly disclose ad-hoc Mac signing
+   and unsigned Windows binaries in the README and release notes.
+3. Push the reviewed changes to `main`, then dispatch **Build desktop installers**
+   with `publish: true`. All three build jobs must pass before the release job runs.
+4. The release job checks each downloaded installer against its build checksum,
+   assembles the six expected assets and a combined `SHA256SUMS.txt`, creates a
+   draft targeting that exact commit, and publishes it after upload succeeds.
+5. Verify the public assets, source tag, and README download links.
+
+Version 1.4.0 retains installer-tool advisories in minimatch and tar. These tools
+are used only on build runners with pinned, trusted inputs; the staged Electron
+app has no npm dependencies and excludes repository node_modules. They are not
+shipped as application runtime dependencies. Do not run the packaging workflow
+against untrusted inputs. Reassess these advisories for subsequent releases.
+
+The first release has automated build and packaging validation on all three
+platforms. Manual installation and YouTube playback remain unverified on some
+platforms; do not describe these as tested in release notes.
 
 There is no web deployment as part of a desktop release.

@@ -4,7 +4,9 @@ Ryder explicitly authorized the public full-page browser clock on Vercel at
 clock.rydercalmdown.com on 2026-12-04. That view has no settings cog or remote
 controller; it shows a song credit during playback and Last Song for ten minutes.
 The TV remote API remains local-only and must not operate on Vercel.
-Desktop installer releases remain on hold until Ryder explicitly approves them.
+Ryder approved publishing desktop version 1.4.0 with the existing six songs on
+2026-12-04. Additional songs are deferred to a later release; publishing another
+version still requires explicit approval.
 
 The source repository is public at https://github.com/rydercalmdown/musical-clock.
 The installed app remains self-contained. Keep credentials, private hostnames and generated releases

@@ -1,6 +1,11 @@
-name: Build desktop installers (no release)
+name: Build desktop installers
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the explicitly approved version after all builds pass
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -64,3 +69,30 @@ jobs:
             dist/desktop/installers/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
+  release:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Musical-Clock-*-candidate
+          path: release-artifacts
+      - name: Verify and collect installers
+        run: node scripts/collect-release-assets.mjs release-artifacts release-upload
+      - name: Publish approved release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p 'require("./package.json").version')
+          node -e 'const p=require("./release/plan.json"); const v=require("./package.json").version; if(!p.publishApproved || p.version!==v) throw Error("Version has no recorded release approval")'
+          gh release create "v$VERSION" release-upload/* --draft --target "$GITHUB_SHA" --title "Musical Clock $VERSION" --notes-file "release/v$VERSION.md"
+          gh release edit "v$VERSION" --draft=false --latest

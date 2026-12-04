@@ -1,12 +1,13 @@
 {
   "version": "1.4.0",
-  "status": "preparation-only",
-  "publishApproved": false,
-  "blockers": [
-    "Finish listening calibration and scheduling choices for the new songs.",
-    "Promote ready song cues into the packaged apps, preserving saved preferences.",
-    "Verify video playback and installation on Windows and Linux, and the native Mac app.",
-    "Resolve or assess remaining installer-tool dependency advisories before distribution.",
-    "Ryder explicitly approves the release."
-  ]
+  "status": "approved-for-publication",
+  "publishApproved": true,
+  "scope": "The existing six playable songs; additional catalog songs are deferred to the next release.",
+  "approvalDate": "2026-12-04",
+  "validation": "Rebuild all three platforms from the tagged commit; tests, typecheck, production build, packaging, and artifact checksums must pass.",
+  "limitations": [
+    "macOS is ad-hoc signed, not notarized. Windows is unsigned.",
+    "Manual installation and video playback have not been verified on every platform."
+  ],
+  "dependencyAssessment": "Remaining minimatch and tar advisories are in installer tooling only. The shipped Electron app has an empty dependency set; build tools and repository node_modules are excluded. Builds use pinned dependencies and trusted packaging inputs. Reassess before future releases."
 }

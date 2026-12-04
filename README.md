@@ -1,18 +1,19 @@
 # musical-clock
 
-**Downloads — release in preparation**
+**Download Musical Clock 1.4.0**
 
-[![View the clock](https://img.shields.io/badge/View_the_clock-111111?style=for-the-badge)](https://clock.rydercalmdown.com) [![macOS downloads](https://img.shields.io/badge/macOS-Downloads-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases) [![Windows downloads](https://img.shields.io/badge/Windows-Downloads-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases) [![Linux downloads](https://img.shields.io/badge/Linux-Downloads-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases)
+[![View the clock](https://img.shields.io/badge/View_the_clock-111111?style=for-the-badge)](https://clock.rydercalmdown.com) [![Download for macOS](https://img.shields.io/badge/macOS-Download-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-macOS-universal.dmg) [![Download for Windows](https://img.shields.io/badge/Windows-Download-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-Windows-x64-Setup.exe) [![Download for Linux](https://img.shields.io/badge/Linux-Download-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-Linux-x86_64.AppImage)
 
-| Platform | Installer | Availability |
-|---|---|---|
-| macOS 13+ · Apple Silicon & Intel | [DMG / ZIP](https://github.com/rydercalmdown/musical-clock/releases) | Pending first approved release |
-| Windows · x64 | [Setup EXE / ZIP](https://github.com/rydercalmdown/musical-clock/releases) | Pending first approved release |
-| Linux · x64 | [AppImage / Debian package](https://github.com/rydercalmdown/musical-clock/releases) | Pending first approved release |
+| Platform | Downloads |
+|---|---|
+| macOS 13+ · Apple Silicon & Intel | [DMG](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-macOS-universal.dmg) · [ZIP](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-macOS-universal.zip) |
+| Windows · x64 | [Setup EXE](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-Windows-x64-Setup.exe) · [ZIP](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-Windows-x64.zip) |
+| Linux · x64 | [AppImage](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-Linux-x86_64.AppImage) · [Debian package](https://github.com/rydercalmdown/musical-clock/releases/latest/download/Musical-Clock-Linux-amd64.deb) |
 
-Version **1.4.0** is being prepared. The links above open the releases page;
-installers will be attached after the new songs are ready and the release is
-approved. No release has been published yet. See [release preparation](docs/RELEASING.md).
+[Release notes and checksums](https://github.com/rydercalmdown/musical-clock/releases/latest).
+The macOS build is ad-hoc signed and not notarized; Windows builds are unsigned.
+Your operating system may require approval to open them. These are initial desktop
+builds; installation and video playback have not been manually verified on every platform.
 
 A floating, circular desktop clock that plays a short music-video clip when a
 song lyric matches the time. At quarter past one, for example, Lady A's
