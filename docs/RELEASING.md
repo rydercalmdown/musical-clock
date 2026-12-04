@@ -13,7 +13,7 @@ with `--publish never`.
 |---|---|
 | macOS · Universal 2 | `Musical-Clock-macOS-universal.dmg`, `Musical-Clock-macOS-universal.zip` |
 | Windows · x64 | `Musical-Clock-Windows-x64-Setup.exe`, `Musical-Clock-Windows-x64.zip` |
-| Linux · x64 | `Musical-Clock-Linux-x64.AppImage`, `Musical-Clock-Linux-x64.deb` |
+| Linux · x64 | `Musical-Clock-Linux-x86_64.AppImage`, `Musical-Clock-Linux-amd64.deb` |
 
 The Mac app retains its Swift/AppKit settings and existing bundle ID/preferences.
 Windows and Linux use a sandboxed Electron shell with a circular transparent

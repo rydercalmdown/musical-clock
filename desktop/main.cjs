@@ -83,7 +83,7 @@ else {
       return new Response(body,{headers:{'Content-Type':asset[1],'Content-Security-Policy':url.pathname==='/clock'?csp:"default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",'Referrer-Policy':'strict-origin-when-cross-origin'}});
     });
     clock=new BrowserWindow({title:'Musical Clock',width:preferences.windowSize,height:preferences.windowSize,
-      transparent:true,frame:false,hasShadow:false,resizable:false,backgroundColor:'#00000000',
+      transparent:true,frame:false,hasShadow:false,resizable:false,autoHideMenuBar:true,backgroundColor:'#00000000',
       icon:path.join(resources,'icon.png'),webPreferences:webPreferences()});
     secureWindow(clock);
     const menu=()=>Menu.buildFromTemplate([{label:'Musical Clock',enabled:false},
@@ -92,6 +92,7 @@ else {
       {label:'Quit Musical Clock',accelerator:'CommandOrControl+Q',click:()=>app.quit()}]);
     clock.webContents.on('context-menu',()=>menu().popup({window:clock}));
     Menu.setApplicationMenu(menu());
+    clock.setMenuBarVisibility(false);
     tray=new Tray(nativeImage.createFromPath(path.join(resources,'icon.png')).resize({width:24,height:24}));
     tray.setToolTip('Musical Clock');tray.setContextMenu(menu());tray.on('double-click',showSettings);
     clock.on('close',event=>{if(!quitting){event.preventDefault();clock.hide();}});

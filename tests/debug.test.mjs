@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildDebugSchedule} from '../lib/debug.ts';
-import {INITIAL_ENTRIES,nextDebugCue} from '../lib/clock.ts';
+import {INITIAL_ENTRIES,nextDebugCue,nextOccurrence} from '../lib/clock.ts';
 const catalog=JSON.parse(readFileSync(new URL('../public/catalog.json',import.meta.url))).candidates;
 
 test('a clock saved with only Lady A still steps through the full catalog in debug',()=>{
@@ -37,4 +37,15 @@ test('debug prefers a later refrain that leaves the complete seven-second lead-i
  ]};
  const schedule=buildDebugSchedule([], [candidate]);
  assert.equal(schedule.length,1);assert.equal(schedule[0].id,'later');
+});
+test('a weekly choice replaces daily suggestions only on its scheduled weekdays',()=>{
+ const preferred={...INITIAL_ENTRIES[0],id:'tuesday',time:'12:00',twiceDaily:false,daysOfWeek:[2]};
+ const candidate={recording:catalog[0].recording,cues:[{...catalog[0].cues[0],id:'fallback',clockTime:'12:00',twiceDaily:false}]};
+ const schedule=buildDebugSchedule([preferred],[candidate]);
+ assert.equal(schedule.length,2);
+ assert.deepEqual(schedule.find(e=>e.id==='tuesday').daysOfWeek,[2]);
+ const fallback=schedule.find(e=>e.id==='fallback');assert.deepEqual(fallback.daysOfWeek,[0,1,3,4,5,6]);
+ assert.equal(new Date(nextOccurrence(fallback,new Date(2026,11,8,11).getTime())).getDay(),3);
+ const disabled=buildDebugSchedule([{...preferred,enabled:false}],[candidate]);
+ assert.equal(disabled.length,1);assert.deepEqual(disabled[0].daysOfWeek,[0,1,3,4,5,6]);
 });
