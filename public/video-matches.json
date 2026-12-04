@@ -89,8 +89,8 @@
       "twiceDaily": false,
       "videoId": "_OLUSELxFok",
       "uploadKind": "music-video",
-      "youtubeLyricMs": 92000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 94000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-9279384-92820-0400",
       "referenceRecordingId": "lrclib-9279384",
       "referenceLyricMs": 92820,
@@ -99,7 +99,7 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=_OLUSELxFok",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "English video captions place the line at 1:32. Rounded line start, not a verified word boundary."
+      "notes": "Ryder confirmed the time phrase at 1:34 in this upload; replaces the 1:32 caption estimate."
     },
     {
       "id": "famous-blue-raincoat",
@@ -127,7 +127,7 @@
       "artist": "The Who",
       "clockTime": "05:15",
       "twiceDaily": false,
-      "videoId": "x8RwPNEmslw",
+      "videoId": "cqkgNjI6h_g",
       "uploadKind": "official-audio",
       "youtubeLyricMs": null,
       "timingStatus": "pending",
@@ -135,11 +135,11 @@
       "referenceRecordingId": "lrclib-9143715",
       "referenceLyricMs": 114640,
       "lyric": "Out of my brain on the five fifteen",
-      "sourceUrl": "https://www.youtube.com/watch?v=x8RwPNEmslw",
+      "sourceUrl": "https://www.youtube.com/watch?v=cqkgNjI6h_g",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "AM/PM needs choosing. Album line starts around 1:54.64; video timing and embed playback need checking."
+      "notes": "Ryder reported previous upload x8RwPNEmslw unavailable. Replacement: official Universal/Polydor 1973 Quadrophenia upload, released on YouTube in 2018. Replacement availability, lyric timestamp and AM/PM need confirmation; do not reuse the old estimate as a video cue."
     },
     {
       "id": "manic-monday",
@@ -189,17 +189,37 @@
       "twiceDaily": false,
       "videoId": "EXIWlRrkjKE",
       "uploadKind": "music-video",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 19000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-8073394-10110-1035",
       "referenceRecordingId": "lrclib-8073394",
       "referenceLyricMs": 10110,
       "lyric": "All I know, it's 10:35",
       "sourceUrl": "https://www.youtube.com/watch?v=EXIWlRrkjKE",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=EXIWlRrkjKE",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "AM/PM needs choosing. Catalog recordings disagree on intro length. Reference line at 0:10.11 is a starting point only; check this music video."
+      "notes": "Ryder confirmed the time phrase at 0:19 in this upload. AM/PM still needs choosing; album timing is unchanged."
+    },
+    {
+      "id": "11-11-arkells",
+      "title": "11:11",
+      "artist": "Arkells",
+      "clockTime": "11:11",
+      "twiceDaily": false,
+      "videoId": "cHcQiEqjtzs",
+      "uploadKind": "music-video",
+      "youtubeLyricMs": 49000,
+      "timingStatus": "listening-corrected",
+      "referenceCueId": null,
+      "referenceRecordingId": null,
+      "referenceLyricMs": null,
+      "lyric": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=cHcQiEqjtzs",
+      "timingSourceUrl": "https://www.youtube.com/watch?v=cHcQiEqjtzs",
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": true,
+      "notes": "Video supplied by Ryder, who confirmed the time phrase at 0:49. AM/PM needs choosing. Separate song from Rufus Wainwright’s 11:11; no matching album lyric cue has been imported."
     },
     {
       "id": "11-11-rufus",
@@ -229,17 +249,17 @@
       "twiceDaily": false,
       "videoId": "AhnZEmnuzgM",
       "uploadKind": "official-audio",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 19000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-9149776-19550-0700",
       "referenceRecordingId": "lrclib-9149776",
       "referenceLyricMs": 19550,
       "lyric": "It's seven o'clock, and I wanna rock",
       "sourceUrl": "https://www.youtube.com/watch?v=AhnZEmnuzgM",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=AhnZEmnuzgM",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Evening schedule chosen from context. Album line starts around 0:19.55; video timing and embed playback need checking."
+      "notes": "Ryder confirmed the proposed 0:19 lyric timestamp. Scheduled at 19:00 from evening context; album cue is unchanged."
     },
     {
       "id": "piano-man",
@@ -269,17 +289,17 @@
       "twiceDaily": false,
       "videoId": "9qbRHY1l0vc",
       "uploadKind": "music-video",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 76000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-7279448-72320-2358",
       "referenceRecordingId": "lrclib-7279448",
       "referenceLyricMs": 72320,
       "lyric": "2 minutes to midnight",
       "sourceUrl": "https://www.youtube.com/watch?v=9qbRHY1l0vc",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=9qbRHY1l0vc",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Album line starts around 1:12.32; video timing and embed playback need checking. Only the countdown phrase is used, not later repetitions of midnight."
+      "notes": "Ryder confirmed the time phrase at 1:16 in this upload. Target time is 23:58."
     }
   ]
 }

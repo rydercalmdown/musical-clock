@@ -5,7 +5,7 @@ Run `npm run catalog:videos` to import the curated research from
 SQLite `youtube_cues` table, then export `public/video-matches.json`.
 This command makes no network requests and uses no paid API.
 
-The first batch adds eight official artist/label uploads. Each match records
+The first batch added eight official artist/label uploads. Each match records
 its source URL, research date, upload type, clock time, and a reference to an
 existing LRCLIB lyric cue. That reference provides an album line timestamp;
 it is **not** a YouTube timestamp. Music videos can have different intros,
@@ -18,14 +18,27 @@ Timing states:
   It still needs a listening check for the desired word boundary.
 - `listening-corrected`: a cue adjusted through a listening test.
 
-Gwen Stefani's captions put the line at 1:32; Leonard Cohen's put it at 0:25.
-Only those short timestamped observations are stored, not full transcripts.
-The remaining six new matches need listening calibration. Uploads labeled
-`official-audio` show artwork rather than a moving music video. All eight
+Leonard Cohen's caption estimate is 0:25. Only short timestamped observations
+are stored, not full transcripts. Ryder's subsequent listening checks confirmed:
+
+| Song | YouTube lyric timestamp |
+|---|---|
+| Gwen Stefani — 4 In The Morning | 1:34 (replaces the 1:32 caption estimate) |
+| Elton John — Saturday Night’s Alright (For Fighting) | 0:19 |
+| Iron Maiden — 2 Minutes to Midnight | 1:16 |
+| Tiësto & Tate McRae — 10:35 | 0:19 |
+| Arkells — 11:11 | 0:49 |
+
+Arkells is a separate addition from Rufus Wainwright's song of the same name.
+Its user-supplied video cue has no imported album cue. The unavailable Who
+upload `x8RwPNEmslw` has been replaced with `cqkgNjI6h_g`; the replacement
+still needs availability and timing confirmation. That report is retained
+in the match notes. Uploads labeled
+`official-audio` show artwork rather than a moving music video. These research uploads
 still need embedded-player availability checks; finding an official upload
 does not establish region availability or permission to embed.
 
-`timeNeedsReview` flags 5:15, 8:05 and 10:35 because AM/PM has not been chosen.
+`timeNeedsReview` flags 5:15, 8:05, 10:35 and Arkells' 11:11 because AM/PM has not been chosen.
 Elton John's reference is scheduled at 19:00 from context; its original
 LRCLIB cue remains unchanged. These research rows do not change the six
 playable defaults or the installed app. Promotion into the app should follow

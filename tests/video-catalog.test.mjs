@@ -27,7 +27,8 @@ test('curated matches reference existing lyric cues without treating album timin
   try {
     const seeds=JSON.parse(readFileSync(new URL('../data/video-matches.json',import.meta.url))).matches;
     for(const match of seeds){
-      assert.ok(db.prepare('SELECT id FROM cues WHERE id=?').get(match.referenceCueId),match.id);
+      if(match.referenceCueId!==null) assert.ok(db.prepare('SELECT id FROM cues WHERE id=?').get(match.referenceCueId),match.id);
+      else assert.equal(match.timingStatus,'listening-corrected','A match without album timing needs its own listening-confirmed cue');
       assert.equal(match.youtubeLyricMs===null,match.timingStatus==='pending',match.id);
     }
   } finally {db.close();}
