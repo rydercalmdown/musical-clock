@@ -598,6 +598,8 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   const date = now ? new Date(now) : null;
   const playableEntries = playbackSchedule.filter(e=>e.enabled&&(apiKey||videoEntry(e,videoMatches[videoMatchKey(e)])||localIds.includes(e.id)));
   const next = now ? playableEntries.map(entry => ({ entry, at: nextOccurrence(entry, now) })).sort((a, b) => a.at - b.at)[0] : undefined;
+  const nextSongSeconds = next && now !== null ? Math.max(0,Math.ceil((next.at-now)/1000)) : null;
+  const nextSongCountdown = nextSongSeconds === null ? null : [Math.floor(nextSongSeconds/3600),Math.floor(nextSongSeconds/60)%60,nextSongSeconds%60].map(value=>String(value).padStart(2,'0')).join(':');
   const current = entries.find(e => e.id === active) ?? (debugCue?.id === active ? debugCue : undefined);
   const enabledCount = playableEntries.length;
 
@@ -643,6 +645,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
         {debugCue && armed && !videoEntry(debugCue,videoMatches[videoMatchKey(debugCue)]) && !buffers.current.has(debugCue.id) && <p>No video match or audio attached for this stop. Add a YouTube link or API key in settings.</p>}
       </section>}
     </section>
+    {hostedWeb&&<p className="hosted-next-song" role="timer" aria-live="off" aria-label={next?`Next song: ${next.entry.title}`:'Next song'}>{!loaded?'Loading next song…':nextSongCountdown?<>Next song in <span>{nextSongCountdown}</span></>:'No songs scheduled'}</p>}
     {!displayOnly&&<dialog ref={settingsDialog} className="settings-dialog" aria-labelledby="settings-title" onCancel={event=>{event.preventDefault();closeSettings();}}>
       <div className="settings-heading"><h1 id="settings-title">Settings</h1><button className="close-settings" aria-label="Close settings" disabled={saving} onClick={closeSettings}>✕</button></div>
       <div className="settings-content">
