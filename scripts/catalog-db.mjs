@@ -23,6 +23,18 @@ export function openCatalog(path) {
       clock_time TEXT, contributor TEXT NOT NULL, source_url TEXT NOT NULL, fetched_at TEXT NOT NULL,
       status TEXT NOT NULL, recording_ids TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS youtube_cues (
+      id TEXT PRIMARY KEY, title TEXT NOT NULL, artist TEXT NOT NULL,
+      clock_time TEXT NOT NULL, twice_daily INTEGER NOT NULL,
+      video_id TEXT NOT NULL, upload_kind TEXT NOT NULL,
+      youtube_lyric_ms INTEGER CHECK(youtube_lyric_ms>=0),
+      timing_status TEXT NOT NULL CHECK(timing_status IN ('pending','caption','listening-corrected')),
+      reference_cue_id TEXT REFERENCES cues(id),
+      source_url TEXT NOT NULL, timing_source_url TEXT,
+      checked_at TEXT NOT NULL, time_needs_review INTEGER NOT NULL,
+      notes TEXT NOT NULL,
+      CHECK(timing_status='pending' OR youtube_lyric_ms IS NOT NULL)
+    );
     CREATE INDEX IF NOT EXISTS cues_clock_time ON cues(clock_time);
     CREATE INDEX IF NOT EXISTS cues_recording ON cues(recording_id);`);
   return db;

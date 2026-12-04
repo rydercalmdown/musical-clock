@@ -1,0 +1,65 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { openCatalog } from './catalog-db.mjs';
+import { INITIAL_ENTRIES } from '../lib/clock.ts';
+import { FEATURED_VIDEO_ENTRIES } from '../lib/featured-videos.ts';
+
+// Research matches stay separate from playable defaults. An album timestamp is
+// a reference only: it is never substituted for a missing YouTube timestamp.
+export function saveVideoMatch(db, match) {
+  if (!/^[\w-]{11}$/.test(match.videoId) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(match.clockTime)
+      || match.sourceUrl !== `https://www.youtube.com/watch?v=${match.videoId}`
+      || !['pending','caption','listening-corrected'].includes(match.timingStatus)
+      || (match.youtubeLyricMs !== null && (!Number.isSafeInteger(match.youtubeLyricMs) || match.youtubeLyricMs < 0))
+      || (match.timingStatus !== 'pending' && match.youtubeLyricMs === null)) throw Error(`Invalid video match: ${match.id}`);
+  // Preserve a listening correction on reimport, but never carry it across to
+  // a different upload of the song.
+  db.prepare(`INSERT INTO youtube_cues VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET
+      title=excluded.title,artist=excluded.artist,clock_time=excluded.clock_time,
+      twice_daily=excluded.twice_daily,upload_kind=excluded.upload_kind,
+      youtube_lyric_ms=CASE WHEN youtube_cues.video_id=excluded.video_id AND youtube_cues.timing_status='listening-corrected' THEN youtube_cues.youtube_lyric_ms ELSE excluded.youtube_lyric_ms END,
+      timing_status=CASE WHEN youtube_cues.video_id=excluded.video_id AND youtube_cues.timing_status='listening-corrected' THEN youtube_cues.timing_status ELSE excluded.timing_status END,
+      timing_source_url=CASE WHEN youtube_cues.video_id=excluded.video_id AND youtube_cues.timing_status='listening-corrected' THEN youtube_cues.timing_source_url ELSE excluded.timing_source_url END,
+      video_id=excluded.video_id,reference_cue_id=excluded.reference_cue_id,
+      source_url=excluded.source_url,checked_at=excluded.checked_at,
+      time_needs_review=excluded.time_needs_review,notes=excluded.notes`).run(
+      match.id,match.title,match.artist,match.clockTime,Number(match.twiceDaily),match.videoId,match.uploadKind,
+      match.youtubeLyricMs,match.timingStatus,match.referenceCueId,match.sourceUrl,match.timingSourceUrl,
+      match.checkedAt,Number(match.timeNeedsReview),match.notes);
+}
+
+export function exportVideoMatches(db, path) {
+  const matches=db.prepare(`SELECT y.*,c.line_start_ms,c.correction_ms,c.excerpt,c.recording_id
+    FROM youtube_cues y LEFT JOIN cues c ON c.id=y.reference_cue_id ORDER BY y.clock_time,y.artist,y.id`).all().map(r=>({
+    id:r.id,title:r.title,artist:r.artist,clockTime:r.clock_time,twiceDaily:!!r.twice_daily,
+    videoId:r.video_id,uploadKind:r.upload_kind,youtubeLyricMs:r.youtube_lyric_ms,timingStatus:r.timing_status,
+    referenceCueId:r.reference_cue_id,referenceRecordingId:r.recording_id??null,
+    referenceLyricMs:r.line_start_ms===null?null:r.line_start_ms+r.correction_ms,
+    lyric:r.excerpt??null,sourceUrl:r.source_url,timingSourceUrl:r.timing_source_url,
+    checkedAt:r.checked_at,timeNeedsReview:!!r.time_needs_review,notes:r.notes,
+  }));
+  writeFileSync(path,JSON.stringify({version:1,matches},null,2)+'\n');
+  return matches;
+}
+
+if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
+  const seeds=JSON.parse(readFileSync('data/video-matches.json','utf8'));
+  const db=openCatalog(resolve('data/catalog.sqlite'));
+  try {
+    db.exec('BEGIN');
+    try {
+      for (const entry of [...INITIAL_ENTRIES,...FEATURED_VIDEO_ENTRIES]) saveVideoMatch(db,{
+        id:entry.id,title:entry.title,artist:entry.artist,clockTime:entry.time,twiceDaily:entry.twiceDaily,
+        videoId:entry.videoId,uploadKind:'music-video',youtubeLyricMs:Math.round((entry.youtubeLyricSeconds??entry.lyricSeconds)*1000),
+        timingStatus:'listening-corrected',referenceCueId:null,sourceUrl:`https://www.youtube.com/watch?v=${entry.videoId}`,
+        timingSourceUrl:null,checkedAt:'2026-12-04',timeNeedsReview:false,notes:'Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.',
+      });
+      for (const match of seeds.matches) saveVideoMatch(db,match);
+      db.exec('COMMIT');
+    } catch(error) { db.exec('ROLLBACK');throw error; }
+    const matches=exportVideoMatches(db,'public/video-matches.json');
+    console.log(`${matches.length} YouTube matches: ${matches.filter(m=>m.timingStatus==='pending').length} awaiting video timing, ${matches.filter(m=>m.timingStatus==='caption').length} caption estimates, ${matches.filter(m=>m.timingStatus==='listening-corrected').length} listening-corrected.`);
+  } finally { db.close(); }
+}

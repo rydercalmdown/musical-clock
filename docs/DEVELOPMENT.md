@@ -100,6 +100,10 @@ YouTube's availability, region restrictions and ads can still affect playback.
 
 ### Automatic YouTube matching setup
 
+For the curated YouTube matching and listening-calibration backlog, see
+[VIDEO-CATALOG.md](VIDEO-CATALOG.md). Research matches and their video-specific
+timing status are stored separately from album lyric timestamps.
+
 1. In [Google Cloud](https://console.cloud.google.com/), create or select a project.
 2. Enable [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com).
 3. Open [Credentials](https://console.cloud.google.com/apis/credentials), then

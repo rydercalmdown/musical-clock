@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "catalog": "node --experimental-strip-types scripts/catalog.mjs",
+    "catalog:videos": "node --experimental-strip-types scripts/video-catalog.mjs",
     "catalog:human": "node --experimental-strip-types scripts/human-clock.mjs"
   },
   "dependencies": {
