@@ -32,10 +32,11 @@ for name,file in items:
 body=b''.join(chunks)
 Path(sys.argv[2]).write_bytes(b'icns'+struct.pack('>I',len(body)+8)+body)
 PYICON
-python3 - "$CLOCK_APP/Contents/Info.plist" <<'PY'
-import plistlib,sys
+python3 - "$CLOCK_APP/Contents/Info.plist" "$CLOCK_ROOT/package.json" <<'PY'
+import json,plistlib,sys
+version=json.load(open(sys.argv[2]))['version']
 with open(sys.argv[1],'wb') as f:
- plistlib.dump({'CFBundleExecutable':'MusicClock','CFBundleIconFile':'AppIcon','CFBundleIdentifier':'dev.ryder.musicclock.desktop','CFBundleName':'Musical Clock','CFBundleDisplayName':'Musical Clock','CFBundlePackageType':'APPL','CFBundleShortVersionString':'1.3.0','CFBundleVersion':'4','LSMinimumSystemVersion':'13.0','LSUIElement':True,'NSHighResolutionCapable':True},f)
+ plistlib.dump({'CFBundleExecutable':'MusicClock','CFBundleIconFile':'AppIcon','CFBundleIdentifier':'dev.ryder.musicclock.desktop','CFBundleName':'Musical Clock','CFBundleDisplayName':'Musical Clock','CFBundlePackageType':'APPL','CFBundleShortVersionString':version,'CFBundleVersion':version,'LSMinimumSystemVersion':'13.0','LSUIElement':True,'NSHighResolutionCapable':True},f)
 PY
 if [ -n "${CLOCK_SIGN_IDENTITY:-}" ]; then
  codesign --force --options runtime --timestamp --sign "$CLOCK_SIGN_IDENTITY" "$CLOCK_APP"

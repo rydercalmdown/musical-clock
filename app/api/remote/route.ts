@@ -5,10 +5,12 @@ const shared=globalThis as typeof globalThis&{musicClockRemote?:RemoteState};
 const state=()=>shared.musicClockRemote??=createRemoteState();
 const headers={'Cache-Control':'no-store'};
 export async function GET(request:Request){
+ if(process.env.VERCEL==='1')return new Response('Local displays only',{status:404});
  const url=new URL(request.url);const since=Number(url.searchParams.get('since')??0);
  return Response.json(remoteSnapshot(state(),Number.isSafeInteger(since)?since:0,url.searchParams.get('display')==='1'),{headers});
 }
 export async function POST(request:Request){
+ if(process.env.VERCEL==='1')return new Response('Local displays only',{status:404});
  let origin:URL;try{origin=new URL(request.headers.get('origin')??'');}catch{return new Response('Origin required',{status:403});}
  const hosts=[new URL(request.url).host,request.headers.get('host'),request.headers.get('x-forwarded-host')];
  if(!['http:','https:'].includes(origin.protocol)||!hosts.includes(origin.host))return new Response('Origin rejected',{status:403});

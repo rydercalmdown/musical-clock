@@ -10,7 +10,7 @@
       "videoId": "-CmadmM5cOk",
       "uploadKind": "music-video",
       "youtubeLyricMs": 30000,
-      "timingStatus": "caption",
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-8202980-30110-0000",
       "referenceRecordingId": "lrclib-8202980",
       "referenceLyricMs": 30110,
@@ -19,7 +19,7 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=-CmadmM5cOk",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the opening midnight line at 0:30. Original 1989 video, not Taylor’s Version. Rounded line start; listening confirmation and embed check pending."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:30. Album timestamps remain separate. Embedded playback still needs checking."
     },
     {
       "id": "gimme-gimme-gimme",
@@ -110,7 +110,7 @@
       "videoId": "fWCZse1iwE0",
       "uploadKind": "music-video",
       "youtubeLyricMs": 82000,
-      "timingStatus": "caption",
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-9039523-40430-0200",
       "referenceRecordingId": "lrclib-9039523",
       "referenceLyricMs": 40430,
@@ -119,7 +119,7 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the two-in-the-morning line at 1:22. The music video has an intro absent from the album timing. Rounded line start; listening confirmation and embed check pending."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:22. Album timestamps remain separate. Embedded playback still needs checking."
     },
     {
       "id": "mine-taylor-swift",
@@ -129,8 +129,8 @@
       "twiceDaily": false,
       "videoId": "XPBwXKgDTdE",
       "uploadKind": "music-video",
-      "youtubeLyricMs": 140000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 142000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-7093872-139640-0230",
       "referenceRecordingId": "lrclib-7093872",
       "referenceLyricMs": 139640,
@@ -139,7 +139,7 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=XPBwXKgDTdE",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the line mentioning the 2:30 AM fight at 2:20. Rounded line start; the time words occur within that line. Listening confirmation and embed check pending."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 2:22. Album timestamps remain separate. Embedded playback still needs checking."
     },
     {
       "id": "3am-matchbox-twenty",
@@ -209,17 +209,17 @@
       "twiceDaily": false,
       "videoId": "noLrCDzAp5M",
       "uploadKind": "music-video",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
-      "referenceCueId": "lrclib-30217259-22560-0500",
+      "youtubeLyricMs": 7000,
+      "timingStatus": "listening-corrected",
+      "referenceCueId": "lrclib-30217259-870-0500",
       "referenceRecordingId": "lrclib-30217259",
-      "referenceLyricMs": 22560,
-      "lyric": "It's 5 o'clock in the morning, and I want ya",
+      "referenceLyricMs": 870,
+      "lyric": "It's 5 o'clock in the morning",
       "sourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Official artist music video. Album reference selects a later five-in-the-morning refrain at 0:22.56 to leave pre-roll. No video captions retrieved; video timing and embed check pending."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:07. Album timestamps remain separate. Embedded playback still needs checking. Select the first refrain; the seven-second source intro limits pre-roll."
     },
     {
       "id": "5-15-the-who",
@@ -249,8 +249,8 @@
       "twiceDaily": false,
       "videoId": "fWCZse1iwE0",
       "uploadKind": "music-video",
-      "youtubeLyricMs": 88000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 91000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-9039523-46710-0600",
       "referenceRecordingId": "lrclib-9039523",
       "referenceLyricMs": 46710,
@@ -259,7 +259,7 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the six-in-the-morning line at 1:28. Separate cue for the same upload, retaining the 2 AM reference too. Rounded line start; listening confirmation and embed check pending."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:31. Album timestamps remain separate. Embedded playback still needs checking."
     },
     {
       "id": "manic-monday",
@@ -279,7 +279,10 @@
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts."
+      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "daysOfWeek": [
+        1
+      ]
     },
     {
       "id": "friday-rebecca-black",
@@ -299,7 +302,10 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=j7Z_o4eGsZg",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the lyric timestamp at 0:17 and the clock time is 07:00."
+      "notes": "Ryder confirmed the lyric timestamp at 0:17 and the clock time is 07:00.",
+      "daysOfWeek": [
+        5
+      ]
     },
     {
       "id": "im-just-a-kid",
@@ -429,8 +435,8 @@
       "twiceDaily": false,
       "videoId": "ClbmWkbocoY",
       "uploadKind": "music-video",
-      "youtubeLyricMs": 37000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 39000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-7749560-37990-1200",
       "referenceRecordingId": "lrclib-7749560",
       "referenceLyricMs": 37990,
@@ -439,7 +445,10 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=ClbmWkbocoY",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions put the noon-on-Tuesday line at 0:37. Rounded line start; listening confirmation and embed check pending. This records noon without imposing a Tuesday-only restriction."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:39. Album timestamps remain separate. Embedded playback still needs checking. Tuesday at noon only, as requested.",
+      "daysOfWeek": [
+        2
+      ]
     },
     {
       "id": "7-days-craig-david",
@@ -449,17 +458,17 @@
       "twiceDaily": false,
       "videoId": "J4j2Et6QtRA",
       "uploadKind": "music-video",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 36000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-7129773-33180-0315",
       "referenceRecordingId": "lrclib-7129773",
       "referenceLyricMs": 33180,
       "lyric": "It must have been about quarter past three",
       "sourceUrl": "https://www.youtube.com/watch?v=J4j2Et6QtRA",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=J4j2Et6QtRA",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Official artist HD upload. The first verse mentions quarter past three. Album reference is around 0:33.18, but this video’s lyric timestamp and AM/PM require confirmation; afternoon is a proposed schedule only."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:36. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing."
     },
     {
       "id": "saturday-nights-alright",
@@ -479,7 +488,10 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=AhnZEmnuzgM",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the proposed 0:19 lyric timestamp. Scheduled at 19:00 from evening context; album cue is unchanged."
+      "notes": "Ryder confirmed the proposed 0:19 lyric timestamp. Scheduled at 19:00 from evening context; album cue is unchanged.",
+      "daysOfWeek": [
+        6
+      ]
     },
     {
       "id": "nice-and-slow-usher",
@@ -489,17 +501,17 @@
       "twiceDaily": false,
       "videoId": "DIpQ4AZSAf8",
       "uploadKind": "music-video",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 34000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-7144554-32450-1900",
       "referenceRecordingId": "lrclib-7144554",
       "referenceLyricMs": 32450,
       "lyric": "It's seven o'clock on the dot",
       "sourceUrl": "https://www.youtube.com/watch?v=DIpQ4AZSAf8",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=DIpQ4AZSAf8",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Official artist upload. Album reference puts the seven-o’clock line near 0:32.45. No video captions retrieved; video timestamp and AM/PM require confirmation. Evening is a proposed schedule only."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:34. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing."
     },
     {
       "id": "piano-man",
@@ -519,7 +531,10 @@
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts."
+      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "daysOfWeek": [
+        6
+      ]
     },
     {
       "id": "jumpin-jumpin-destinys-child",
@@ -529,8 +544,8 @@
       "twiceDaily": false,
       "videoId": "Vjw92oUduEM",
       "uploadKind": "music-video",
-      "youtubeLyricMs": 50000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 51000,
+      "timingStatus": "listening-corrected",
       "referenceCueId": "lrclib-7567568-50670-2330",
       "referenceRecordingId": "lrclib-7567568",
       "referenceLyricMs": 50670,
@@ -539,7 +554,7 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=Vjw92oUduEM",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place a later eleven-thirty refrain at 0:50, selected instead of 0:07 to leave the full pre-roll. Nightclub context suggests 23:30. Rounded line start; listening confirmation and embed check pending."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:51. Album timestamps remain separate. Embedded playback still needs checking."
     },
     {
       "id": "2-minutes-to-midnight",

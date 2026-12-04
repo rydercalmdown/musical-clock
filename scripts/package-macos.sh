@@ -4,7 +4,7 @@ CLOCK_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 CLOCK_BUILD=${CLOCK_BUILD_ROOT:-"$CLOCK_ROOT/dist"}
 CLOCK_APP="$CLOCK_BUILD/Musical Clock.app"
 CLOCK_STAGE="$CLOCK_BUILD/installer"
-CLOCK_DMG="$CLOCK_BUILD/Musical-Clock-1.3.0-universal.dmg"
+CLOCK_DMG="$CLOCK_BUILD/Musical-Clock-macOS-universal.dmg"
 export CLOCK_BUILD_ROOT="$CLOCK_BUILD"
 mkdir -p "$CLOCK_BUILD/tmp"
 export TMPDIR=${TMPDIR:-"$CLOCK_BUILD/tmp/"}
@@ -37,5 +37,5 @@ if [ -n "${CLOCK_NOTARY_PROFILE:-}" ]; then
  xcrun stapler staple "$CLOCK_DMG"
  xcrun stapler validate "$CLOCK_DMG"
 fi
-ditto -c -k --sequesterRsrc --keepParent "$CLOCK_APP" "$CLOCK_BUILD/Musical-Clock-1.3.0-universal.zip"
+ditto -c -k --sequesterRsrc --keepParent "$CLOCK_APP" "$CLOCK_BUILD/Musical-Clock-macOS-universal.zip"
 echo "$CLOCK_DMG"

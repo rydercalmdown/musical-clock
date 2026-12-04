@@ -1,0 +1,66 @@
+name: Build desktop installers (no release)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            platform: macOS
+          - os: windows-latest
+            platform: Windows
+          - os: ubuntu-22.04
+            platform: Linux
+    runs-on: ${{ matrix.os }}
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      CLOCK_BUILD_ROOT: ${{ github.workspace }}/dist/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Package native macOS app
+        if: matrix.platform == 'macOS'
+        run: ./scripts/package-macos.sh
+      - name: Stage Windows and Linux app
+        if: matrix.platform != 'macOS'
+        run: npm run desktop:prepare
+      - name: Package Windows installers
+        if: matrix.platform == 'Windows'
+        run: npm run desktop:windows
+      - name: Install Linux packaging tools
+        if: matrix.platform == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
+      - name: Package Linux installers
+        if: matrix.platform == 'Linux'
+        run: npm run desktop:linux
+      - name: Checksum macOS installers
+        if: matrix.platform == 'macOS'
+        run: node scripts/checksums.mjs dist/desktop
+      - name: Checksum Windows and Linux installers
+        if: matrix.platform != 'macOS'
+        run: node scripts/checksums.mjs dist/desktop/installers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Musical-Clock-${{ matrix.platform }}-candidate
+          path: |
+            dist/desktop/*.dmg
+            dist/desktop/*.zip
+            dist/desktop/SHA256SUMS.txt
+            dist/desktop/installers/*.exe
+            dist/desktop/installers/*.zip
+            dist/desktop/installers/*.AppImage
+            dist/desktop/installers/*.deb
+            dist/desktop/installers/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14

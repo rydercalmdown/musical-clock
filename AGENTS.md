@@ -1,12 +1,13 @@
 # musical-clock
 
-The browser and TV services are **local only**. Do not deploy or
-publish it to Vercel or any other hosting service unless Ryder explicitly asks
-for deployment in a later task. This overrides general deployment preferences.
+Ryder explicitly authorized the public full-page browser clock on Vercel at
+clock.rydercalmdown.com on 2026-12-04. That view has no settings cog or remote
+controller; it shows a song credit during playback and Last Song for ten minutes.
+The TV remote API remains local-only and must not operate on Vercel.
+Desktop installer releases remain on hold until Ryder explicitly approves them.
 
 The source repository is public at https://github.com/rydercalmdown/musical-clock.
-The installed app remains self-contained; do not deploy the web service without
-an explicit request. Keep credentials, private hostnames and generated releases
+The installed app remains self-contained. Keep credentials, private hostnames and generated releases
 out of Git. Local web servers must bind to 127.0.0.1. Preserve catalog data,
 browser storage, attached audio and native preferences.
 

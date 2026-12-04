@@ -1,5 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createRemoteState,parseRemoteAction,queueRemoteCommand,remoteSnapshot} from '../lib/remote-control.ts';
+test('hosted Vercel clock does not expose the local TV command queue',async()=>{
+ const old=process.env.VERCEL;process.env.VERCEL='1';
+ try{
+  const {GET,POST}=await import('../app/api/remote/route.ts');
+  assert.equal((await GET(new Request('https://clock.rydercalmdown.com/api/remote'))).status,404);
+  assert.equal((await POST(new Request('https://clock.rydercalmdown.com/api/remote',{method:'POST',body:'{"action":"next-video"}'}))).status,404);
+ }finally{if(old===undefined)delete process.env.VERCEL;else process.env.VERCEL=old;}
+});
 test('remote commands preserve order and only reach displays after their cursor',()=>{
  const state=createRemoteState();queueRemoteCommand(state,{action:'next-video'});queueRemoteCommand(state,{action:'play-video',entryId:'piano-man'});
  assert.deepEqual(remoteSnapshot(state,1,false,100).commands,[{id:2,action:'play-video',entryId:'piano-man'}]);

@@ -10,9 +10,9 @@ export const FEATURED_VIDEO_ENTRIES:Entry[]=[
  {id:'3am-matchbox-twenty',title:'3AM',artist:'Matchbox Twenty',
   lyric:"It's 3 AM, I must be lonely",time:'03:00',twiceDaily:false,videoId:'C-Naa1HXeDQ',lyricSeconds:118,youtubeLyricSeconds:120,enabled:true,source:'youtube',verified:false},
  {id:'manic-monday',title:'Manic Monday',artist:'The Bangles',
-  lyric:"Six o'clock already",time:'06:00',twiceDaily:false,videoId:'SsmVgoXDq2w',lyricSeconds:18,youtubeLyricSeconds:19,enabled:true,source:'youtube',verified:false},
+  lyric:"Six o'clock already",time:'06:00',twiceDaily:false,daysOfWeek:[1],videoId:'SsmVgoXDq2w',lyricSeconds:18,youtubeLyricSeconds:19,enabled:true,source:'youtube',verified:false},
  {id:'piano-man',title:'Piano Man',artist:'Billy Joel',
-  lyric:"It's nine o'clock on a Saturday",time:'21:00',twiceDaily:false,videoId:'gxEPV4kolz0',lyricSeconds:30,youtubeLyricSeconds:32,enabled:true,source:'youtube',verified:false},
+  lyric:"It's nine o'clock on a Saturday",time:'21:00',twiceDaily:false,daysOfWeek:[6],videoId:'gxEPV4kolz0',lyricSeconds:30,youtubeLyricSeconds:32,enabled:true,source:'youtube',verified:false},
 ];
 export const FEATURED_VIDEO_PACK_KEY='featured-videos.v1';
 
@@ -27,6 +27,8 @@ const VIDEO_CUE_CORRECTIONS=[
 export function calibrateFeaturedVideos(entries:Entry[]):Entry[]{
  return entries.map(entry=>{
   const fix=VIDEO_CUE_CORRECTIONS.find(c=>c.id===entry.id&&c.videoId===entry.videoId&&c.from.includes(entry.youtubeLyricSeconds??entry.lyricSeconds));
-  return fix?{...entry,youtubeLyricSeconds:fix.to}:entry;
+  const corrected=fix?{...entry,youtubeLyricSeconds:fix.to}:entry;
+  const preset=FEATURED_VIDEO_ENTRIES.find(e=>e.id===entry.id&&e.videoId===entry.videoId);
+  return corrected.daysOfWeek===undefined&&preset?.daysOfWeek?{...corrected,daysOfWeek:[...preset.daysOfWeek]}:corrected;
  });
 }

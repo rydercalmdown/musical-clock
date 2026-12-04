@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci",
+  "buildCommand": "npm run build",
+  "redirects": [
+    { "source": "/remote", "destination": "/", "permanent": false },
+    { "source": "/tv", "destination": "/", "permanent": false }
+  ]
+}

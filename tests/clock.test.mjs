@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {spawnSync} from 'node:child_process';
 import { INITIAL_ENTRIES, nextDebugCue, nextOccurrence, playbackPlan, validEntry } from "../lib/clock.ts";
 const entry = INITIAL_ENTRIES[0];
 const date = (day, hour, minute, second = 0) => new Date(2026, 11, day, hour, minute, second).getTime();
@@ -12,6 +13,24 @@ test("daily entries preserve 24-hour time and exact boundaries", () => {
   const daily = { ...entry, twiceDaily: false, time: "13:15" };
   assert.equal(nextOccurrence(daily, date(2, 13, 15)), date(2, 13, 15));
   assert.equal(nextOccurrence(daily, date(2, 13, 16)), date(3, 13, 15));
+});
+test('weekday cues only occur on matching local days, including after this week’s cue',()=>{
+  const tuesday={...entry,time:'12:00',twiceDaily:false,daysOfWeek:[2]};
+  assert.equal(nextOccurrence(tuesday,date(4,12,0)),date(8,12,0));
+  assert.equal(nextOccurrence(tuesday,date(8,12,0)),date(8,12,0));
+  assert.equal(nextOccurrence(tuesday,date(8,12,1)),date(15,12,0));
+  assert.equal(nextOccurrence({...entry,daysOfWeek:[2]},date(8,1,16)),date(8,13,15));
+  assert.equal(nextOccurrence({...entry,daysOfWeek:[2]},date(8,13,16)),date(15,1,15));
+  for(const daysOfWeek of [[],[7],[-1],[2,2],['2'],[1.5]])assert.equal(validEntry({...entry,daysOfWeek}),false);
+  assert.equal(validEntry({...entry,daysOfWeek:[0,2,6]}),true);
+});
+test('a weekly cue in the spring DST gap waits for the next valid week',()=>{
+  const source=`import {nextOccurrence,INITIAL_ENTRIES} from './lib/clock.ts';
+    const song={...INITIAL_ENTRIES[0],time:'02:30',twiceDaily:false,daysOfWeek:[0]};
+    const result=new Date(nextOccurrence(song,new Date(2026,2,1,3,0).getTime()));
+    if(result.getDate()!==15||result.getMonth()!==2||result.getHours()!==2||result.getMinutes()!==30)process.exit(1);`;
+  const result=spawnSync(process.execPath,['--experimental-strip-types','--input-type=module','-e',source],{cwd:new URL('..',import.meta.url),env:{...process.env,TZ:'America/Toronto'},encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
 });
 test("the scheduled sample at the target is the lyric sample", () => {
   const target = date(2, 13, 15);

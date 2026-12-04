@@ -67,7 +67,10 @@
       "notes": "Ryder confirmed the proposed 0:19 lyric timestamp. Scheduled at 19:00 from evening context; album cue is unchanged.",
       "sourceUrl": "https://www.youtube.com/watch?v=AhnZEmnuzgM",
       "timingSourceUrl": "https://www.youtube.com/watch?v=AhnZEmnuzgM",
-      "checkedAt": "2026-12-04"
+      "checkedAt": "2026-12-04",
+      "daysOfWeek": [
+        6
+      ]
     },
     {
       "id": "8-05-moby-grape",
@@ -169,7 +172,10 @@
       "notes": "Ryder confirmed the lyric timestamp at 0:17 and the clock time is 07:00.",
       "sourceUrl": "https://www.youtube.com/watch?v=j7Z_o4eGsZg",
       "timingSourceUrl": "https://www.youtube.com/watch?v=j7Z_o4eGsZg",
-      "checkedAt": "2026-12-04"
+      "checkedAt": "2026-12-04",
+      "daysOfWeek": [
+        5
+      ]
     },
     {
       "id": "9-to-5-dolly-parton",
@@ -232,9 +238,9 @@
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-8202980-30110-0000",
       "youtubeLyricMs": 30000,
-      "timingStatus": "caption",
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the opening midnight line at 0:30. Original 1989 video, not Taylor’s Version. Rounded line start; listening confirmation and embed check pending.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:30. Album timestamps remain separate. Embedded playback still needs checking.",
       "sourceUrl": "https://www.youtube.com/watch?v=-CmadmM5cOk",
       "timingSourceUrl": "https://www.youtube.com/watch?v=-CmadmM5cOk",
       "checkedAt": "2026-12-04"
@@ -248,10 +254,10 @@
       "videoId": "XPBwXKgDTdE",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-7093872-139640-0230",
-      "youtubeLyricMs": 140000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 142000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the line mentioning the 2:30 AM fight at 2:20. Rounded line start; the time words occur within that line. Listening confirmation and embed check pending.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 2:22. Album timestamps remain separate. Embedded playback still needs checking.",
       "sourceUrl": "https://www.youtube.com/watch?v=XPBwXKgDTdE",
       "timingSourceUrl": "https://www.youtube.com/watch?v=XPBwXKgDTdE",
       "checkedAt": "2026-12-04"
@@ -265,12 +271,12 @@
       "videoId": "DIpQ4AZSAf8",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-7144554-32450-1900",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 34000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": true,
-      "notes": "Official artist upload. Album reference puts the seven-o’clock line near 0:32.45. No video captions retrieved; video timestamp and AM/PM require confirmation. Evening is a proposed schedule only.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:34. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing.",
       "sourceUrl": "https://www.youtube.com/watch?v=DIpQ4AZSAf8",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=DIpQ4AZSAf8",
       "checkedAt": "2026-12-04"
     },
     {
@@ -282,10 +288,10 @@
       "videoId": "Vjw92oUduEM",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-7567568-50670-2330",
-      "youtubeLyricMs": 50000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 51000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place a later eleven-thirty refrain at 0:50, selected instead of 0:07 to leave the full pre-roll. Nightclub context suggests 23:30. Rounded line start; listening confirmation and embed check pending.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:51. Album timestamps remain separate. Embedded playback still needs checking.",
       "sourceUrl": "https://www.youtube.com/watch?v=Vjw92oUduEM",
       "timingSourceUrl": "https://www.youtube.com/watch?v=Vjw92oUduEM",
       "checkedAt": "2026-12-04"
@@ -300,9 +306,9 @@
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-9039523-40430-0200",
       "youtubeLyricMs": 82000,
-      "timingStatus": "caption",
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the two-in-the-morning line at 1:22. The music video has an intro absent from the album timing. Rounded line start; listening confirmation and embed check pending.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:22. Album timestamps remain separate. Embedded playback still needs checking.",
       "sourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "timingSourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "checkedAt": "2026-12-04"
@@ -316,10 +322,10 @@
       "videoId": "fWCZse1iwE0",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-9039523-46710-0600",
-      "youtubeLyricMs": 88000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 91000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions place the six-in-the-morning line at 1:28. Separate cue for the same upload, retaining the 2 AM reference too. Rounded line start; listening confirmation and embed check pending.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:31. Album timestamps remain separate. Embedded playback still needs checking.",
       "sourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "timingSourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "checkedAt": "2026-12-04"
@@ -333,12 +339,12 @@
       "videoId": "J4j2Et6QtRA",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-7129773-33180-0315",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 36000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": true,
-      "notes": "Official artist HD upload. The first verse mentions quarter past three. Album reference is around 0:33.18, but this video’s lyric timestamp and AM/PM require confirmation; afternoon is a proposed schedule only.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:36. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing.",
       "sourceUrl": "https://www.youtube.com/watch?v=J4j2Et6QtRA",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=J4j2Et6QtRA",
       "checkedAt": "2026-12-04"
     },
     {
@@ -350,13 +356,16 @@
       "videoId": "ClbmWkbocoY",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-7749560-37990-1200",
-      "youtubeLyricMs": 37000,
-      "timingStatus": "caption",
+      "youtubeLyricMs": 39000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Exact-video English captions put the noon-on-Tuesday line at 0:37. Rounded line start; listening confirmation and embed check pending. This records noon without imposing a Tuesday-only restriction.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:39. Album timestamps remain separate. Embedded playback still needs checking. Tuesday at noon only, as requested.",
       "sourceUrl": "https://www.youtube.com/watch?v=ClbmWkbocoY",
       "timingSourceUrl": "https://www.youtube.com/watch?v=ClbmWkbocoY",
-      "checkedAt": "2026-12-04"
+      "checkedAt": "2026-12-04",
+      "daysOfWeek": [
+        2
+      ]
     },
     {
       "id": "5-oclock-t-pain",
@@ -366,13 +375,13 @@
       "twiceDaily": false,
       "videoId": "noLrCDzAp5M",
       "uploadKind": "music-video",
-      "referenceCueId": "lrclib-30217259-22560-0500",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "referenceCueId": "lrclib-30217259-870-0500",
+      "youtubeLyricMs": 7000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Official artist music video. Album reference selects a later five-in-the-morning refrain at 0:22.56 to leave pre-roll. No video captions retrieved; video timing and embed check pending.",
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:07. Album timestamps remain separate. Embedded playback still needs checking. Select the first refrain; the seven-second source intro limits pre-roll.",
       "sourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
       "checkedAt": "2026-12-04"
     }
   ]

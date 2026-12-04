@@ -2,6 +2,7 @@ import type { Recording } from "./lyrics";
 export type Entry = {
   id: string; title: string; artist: string; lyric: string; time: string;
   twiceDaily: boolean; videoId: string; lyricSeconds: number; enabled: boolean;
+  daysOfWeek?: number[];
   youtubeLyricSeconds?: number; source?: "local" | "youtube"; recording?: Recording;
   lineStartMs?: number; correctionMs?: number; verified?: boolean;
 };
@@ -13,6 +14,13 @@ export const INITIAL_ENTRIES: Entry[] = [{
 // Two seconds to fade in, then five full-volume seconds before the lyric.
 export const LEAD_SECONDS = 7;
 export const TAIL_SECONDS = 18;
+export const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as const;
+export function validDaysOfWeek(value:unknown):value is number[] {
+  return Array.isArray(value)&&value.length>0&&value.length<=7&&new Set(value).size===value.length&&value.every(day=>Number.isInteger(day)&&day>=0&&day<=6);
+}
+export function weekdayLabel(entry:Pick<Entry,'daysOfWeek'>):string {
+  return entry.daysOfWeek?.map(day=>WEEKDAYS[day]).join(', ')??'Every day';
+}
 export function validEntry(value: unknown): value is Entry {
   if (!value || typeof value !== "object") return false;
   const e = value as Entry;
@@ -22,6 +30,7 @@ export function validEntry(value: unknown): value is Entry {
     && (e.youtubeLyricSeconds === undefined || Number.isFinite(e.youtubeLyricSeconds) && e.youtubeLyricSeconds>=0 && e.youtubeLyricSeconds<=21600)
     && Number.isFinite(e.lyricSeconds) && e.lyricSeconds >= 0 && e.lyricSeconds <= 21600
     && typeof e.enabled === "boolean" && typeof e.twiceDaily === "boolean"
+    && (e.daysOfWeek === undefined || validDaysOfWeek(e.daysOfWeek))
     && (e.source === undefined || e.source === "local" || e.source === "youtube")
     && (e.verified === undefined || typeof e.verified === "boolean")
     && (e.recording === undefined || (e.source === "local" && !!e.recording && typeof e.recording === "object"
@@ -47,11 +56,12 @@ export function nextOccurrence(entry: Entry, now: number, graceMs = 0): number {
   const [hour, minute] = entry.time.split(":").map(Number);
   const hours = entry.twiceDaily ? [hour % 12, hour % 12 + 12] : [hour];
   const candidates: number[] = [];
-  for (let day = 0; day < 3; day++) for (const h of hours) {
+  // Two weeks also cover a weekly cue whose next wall time falls in a DST gap.
+  for (let day = 0; day < 15; day++) for (const h of hours) {
     const date = new Date(now);
     date.setDate(date.getDate() + day);
     date.setHours(h, minute, 0, 0);
-    if (date.getHours() === h && date.getMinutes() === minute && date.getTime() >= now - graceMs) candidates.push(date.getTime());
+    if ((!entry.daysOfWeek||entry.daysOfWeek.includes(date.getDay()))&&date.getHours() === h && date.getMinutes() === minute && date.getTime() >= now - graceMs) candidates.push(date.getTime());
   }
   return Math.min(...candidates);
 }

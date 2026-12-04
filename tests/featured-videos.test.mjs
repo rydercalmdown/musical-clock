@@ -11,7 +11,7 @@ test('all five official videos are enabled, have distinct clock times and allow 
  }
  const schedule=buildDebugSchedule([...FEATURED_VIDEO_ENTRIES,...INITIAL_ENTRIES],[]);
  let target=null;const visited=[];
- for(let i=0;i<schedule.length;i++){const next=nextDebugCue(schedule,new Date(2026,11,3,0,0).getTime(),target);visited.push(next.entry.title);target=next.at;}
+ for(let i=0;i<100&&!FEATURED_VIDEO_ENTRIES.every(e=>visited.includes(e.title));i++){const next=nextDebugCue(schedule,new Date(2026,11,3,0,0).getTime(),target);visited.push(next.entry.title);target=next.at;}
  for(const entry of FEATURED_VIDEO_ENTRIES)assert.ok(visited.includes(entry.title));
 });
 

@@ -1,12 +1,31 @@
 # musical-clock
 
-A floating, circular macOS clock that plays a short music-video clip when a
+**Downloads — release in preparation**
+
+[![View the clock](https://img.shields.io/badge/View_the_clock-111111?style=for-the-badge)](https://clock.rydercalmdown.com) [![macOS downloads](https://img.shields.io/badge/macOS-Downloads-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases) [![Windows downloads](https://img.shields.io/badge/Windows-Downloads-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases) [![Linux downloads](https://img.shields.io/badge/Linux-Downloads-555555?style=for-the-badge)](https://github.com/rydercalmdown/musical-clock/releases)
+
+| Platform | Installer | Availability |
+|---|---|---|
+| macOS 13+ · Apple Silicon & Intel | [DMG / ZIP](https://github.com/rydercalmdown/musical-clock/releases) | Pending first approved release |
+| Windows · x64 | [Setup EXE / ZIP](https://github.com/rydercalmdown/musical-clock/releases) | Pending first approved release |
+| Linux · x64 | [AppImage / Debian package](https://github.com/rydercalmdown/musical-clock/releases) | Pending first approved release |
+
+Version **1.4.0** is being prepared. The links above open the releases page;
+installers will be attached after the new songs are ready and the release is
+approved. No release has been published yet. See [release preparation](docs/RELEASING.md).
+
+A floating, circular desktop clock that plays a short music-video clip when a
 song lyric matches the time. At quarter past one, for example, Lady A's
 **Need You Now** plays with the lyric lined up to the clock.
 
-The Mac app bundles its clock and song cues. After installation it needs no
+The desktop apps bundle their clock and song cues. After installation they need no
 Node.js, local server, checkout, or Tailscale connection. The clock works
-offline; YouTube playback requires internet access.
+offline; YouTube playback requires internet access. macOS uses a native Swift
+app; the Windows and Linux versions use Electron.
+
+[View the full-page clock](https://clock.rydercalmdown.com) in your browser.
+During playback it shows the song, artist and a YouTube link below the clock;
+afterwards it keeps “Last Song” visible for ten minutes or until another song plays.
 
 [![Silent quarter-after-one demo](docs/assets/quarter-after-one.gif)](docs/assets/quarter-after-one.mp4)
 
@@ -20,6 +39,7 @@ offline; YouTube playback requires internet access.
 - Circular video playback behind the hands, with a fade and iris animation.
 - A ticking second hand, optional demo countdown, and always-on-top mode.
 - Saved preferences and calibrated video cue positions.
+- Weekday schedules for lyrics such as “noon on Tuesday.”
 
 The repository also includes a browser clock, remote controls, and an Android
 TV wrapper. The Mac app runs independently of those components.
@@ -34,39 +54,40 @@ the installed app currently includes the original six songs.
 Lyric timestamps are positions **within the linked video**, before playback
 lead-in is applied. “Listening confirmed” describes timing; it does not guarantee
 embedded playback availability. “AM/PM TBD” marks an unresolved clock-time choice.
+Weekday restrictions use the device's local timezone; unrestricted songs run every day.
 
 <!-- BEGIN GENERATED SONGS -->
 
-| Clock time | Artist | Song / YouTube | Lyric timestamp | Timing status |
-|---|---|---|---|---|
-| 12:00 AM | Taylor Swift | [Style](https://www.youtube.com/watch?v=-CmadmM5cOk) | 0:30 | Caption estimate |
-| 12:30 AM | ABBA | [Gimme! Gimme! Gimme! (A Man After Midnight)](https://www.youtube.com/watch?v=XEjLoHdbVeE) | 0:37.5 | Listening confirmed |
-| 12:30 AM | Alan Jackson &amp; Jimmy Buffett | [It’s Five O’Clock Somewhere](https://www.youtube.com/watch?v=BPCjC543llU) | 0:47 | Listening confirmed |
-| 1:15 AM / PM | Lady A | [Need You Now](https://www.youtube.com/watch?v=eM213aMKTHg) | 1:09 | Listening confirmed |
-| 2:00 AM | Anna Nalick | [Breathe (2 AM)](https://www.youtube.com/watch?v=FcvXr-9XtgA) | 2:40.92 | Listening confirmed |
-| 2:00 AM | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:22 | Caption estimate |
-| 2:30 AM | Taylor Swift | [Mine](https://www.youtube.com/watch?v=XPBwXKgDTdE) | 2:20 | Caption estimate |
-| 3:00 AM | Matchbox Twenty | [3AM](https://www.youtube.com/watch?v=C-Naa1HXeDQ) | 2:00 | Listening confirmed |
-| 4:00 AM | Gwen Stefani | [4 In The Morning](https://www.youtube.com/watch?v=_OLUSELxFok) | 1:34 | Listening confirmed |
-| 4:00 AM | Leonard Cohen | [Famous Blue Raincoat](https://www.youtube.com/watch?v=ohk3DP5fMCg) | 0:25 | Caption estimate |
-| 5:00 AM | T-Pain feat. Wiz Khalifa &amp; Lily Allen | [5 O’Clock](https://www.youtube.com/watch?v=noLrCDzAp5M) | — | Needs video timing |
-| 5:15 (AM/PM TBD) | The Who | [5:15](https://www.youtube.com/watch?v=cqkgNjI6h_g) | — | Needs video timing |
-| 6:00 AM | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:28 | Caption estimate |
-| 6:00 AM | The Bangles | [Manic Monday](https://www.youtube.com/watch?v=SsmVgoXDq2w) | 0:19 | Listening confirmed |
-| 7:00 AM | Rebecca Black | [Friday](https://www.youtube.com/watch?v=j7Z_o4eGsZg) | 0:17 | Listening confirmed |
-| 7:00 AM | Simple Plan | [I’m Just a Kid](https://www.youtube.com/watch?v=_GOR5gvQwDI) | 0:06 | Listening confirmed |
-| 8:05 (AM/PM TBD) | Moby Grape | [8:05](https://www.youtube.com/watch?v=0bRpakn3TZE) | — | Needs video timing |
-| 9:00 AM | Dolly Parton | [9 to 5](https://www.youtube.com/watch?v=UbxUSsFXYo4) | 0:29 | Listening confirmed |
-| 10:35 (AM/PM TBD) | Tiësto &amp; Tate McRae | [10:35](https://www.youtube.com/watch?v=EXIWlRrkjKE) | 0:19 | Listening confirmed |
-| 11:11 (AM/PM TBD) | Arkells | [11:11](https://www.youtube.com/watch?v=cHcQiEqjtzs) | 0:49 | Listening confirmed |
-| 11:11 AM | Rufus Wainwright | [11:11](https://www.youtube.com/watch?v=rdoMiZZi0AM) | — | Needs video timing |
-| 12:00 PM | Sheryl Crow | [All I Wanna Do](https://www.youtube.com/watch?v=ClbmWkbocoY) | 0:37 | Caption estimate |
-| 3:15 (AM/PM TBD) | Craig David | [7 Days](https://www.youtube.com/watch?v=J4j2Et6QtRA) | — | Needs video timing |
-| 7:00 PM | Elton John | [Saturday Night’s Alright (For Fighting)](https://www.youtube.com/watch?v=AhnZEmnuzgM) | 0:19 | Listening confirmed |
-| 7:00 (AM/PM TBD) | Usher | [Nice &amp; Slow](https://www.youtube.com/watch?v=DIpQ4AZSAf8) | — | Needs video timing |
-| 9:00 PM | Billy Joel | [Piano Man](https://www.youtube.com/watch?v=gxEPV4kolz0) | 0:32 | Listening confirmed |
-| 11:30 PM | Destiny’s Child | [Jumpin’ Jumpin’](https://www.youtube.com/watch?v=Vjw92oUduEM) | 0:50 | Caption estimate |
-| 11:58 PM | Iron Maiden | [2 Minutes to Midnight](https://www.youtube.com/watch?v=9qbRHY1l0vc) | 1:16 | Listening confirmed |
+| Clock time | Days | Artist | Song / YouTube | Lyric timestamp | Timing status |
+|---|---|---|---|---|---|
+| 12:00 AM | Every day | Taylor Swift | [Style](https://www.youtube.com/watch?v=-CmadmM5cOk) | 0:30 | Listening confirmed |
+| 12:30 AM | Every day | ABBA | [Gimme! Gimme! Gimme! (A Man After Midnight)](https://www.youtube.com/watch?v=XEjLoHdbVeE) | 0:37.5 | Listening confirmed |
+| 12:30 AM | Every day | Alan Jackson &amp; Jimmy Buffett | [It’s Five O’Clock Somewhere](https://www.youtube.com/watch?v=BPCjC543llU) | 0:47 | Listening confirmed |
+| 1:15 AM / PM | Every day | Lady A | [Need You Now](https://www.youtube.com/watch?v=eM213aMKTHg) | 1:09 | Listening confirmed |
+| 2:00 AM | Every day | Anna Nalick | [Breathe (2 AM)](https://www.youtube.com/watch?v=FcvXr-9XtgA) | 2:40.92 | Listening confirmed |
+| 2:00 AM | Every day | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:22 | Listening confirmed |
+| 2:30 AM | Every day | Taylor Swift | [Mine](https://www.youtube.com/watch?v=XPBwXKgDTdE) | 2:22 | Listening confirmed |
+| 3:00 AM | Every day | Matchbox Twenty | [3AM](https://www.youtube.com/watch?v=C-Naa1HXeDQ) | 2:00 | Listening confirmed |
+| 4:00 AM | Every day | Gwen Stefani | [4 In The Morning](https://www.youtube.com/watch?v=_OLUSELxFok) | 1:34 | Listening confirmed |
+| 4:00 AM | Every day | Leonard Cohen | [Famous Blue Raincoat](https://www.youtube.com/watch?v=ohk3DP5fMCg) | 0:25 | Caption estimate |
+| 5:00 AM | Every day | T-Pain feat. Wiz Khalifa &amp; Lily Allen | [5 O’Clock](https://www.youtube.com/watch?v=noLrCDzAp5M) | 0:07 | Listening confirmed |
+| 5:15 (AM/PM TBD) | Every day | The Who | [5:15](https://www.youtube.com/watch?v=cqkgNjI6h_g) | — | Needs video timing |
+| 6:00 AM | Every day | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:31 | Listening confirmed |
+| 6:00 AM | Monday | The Bangles | [Manic Monday](https://www.youtube.com/watch?v=SsmVgoXDq2w) | 0:19 | Listening confirmed |
+| 7:00 AM | Friday | Rebecca Black | [Friday](https://www.youtube.com/watch?v=j7Z_o4eGsZg) | 0:17 | Listening confirmed |
+| 7:00 AM | Every day | Simple Plan | [I’m Just a Kid](https://www.youtube.com/watch?v=_GOR5gvQwDI) | 0:06 | Listening confirmed |
+| 8:05 (AM/PM TBD) | Every day | Moby Grape | [8:05](https://www.youtube.com/watch?v=0bRpakn3TZE) | — | Needs video timing |
+| 9:00 AM | Every day | Dolly Parton | [9 to 5](https://www.youtube.com/watch?v=UbxUSsFXYo4) | 0:29 | Listening confirmed |
+| 10:35 (AM/PM TBD) | Every day | Tiësto &amp; Tate McRae | [10:35](https://www.youtube.com/watch?v=EXIWlRrkjKE) | 0:19 | Listening confirmed |
+| 11:11 (AM/PM TBD) | Every day | Arkells | [11:11](https://www.youtube.com/watch?v=cHcQiEqjtzs) | 0:49 | Listening confirmed |
+| 11:11 AM | Every day | Rufus Wainwright | [11:11](https://www.youtube.com/watch?v=rdoMiZZi0AM) | — | Needs video timing |
+| 12:00 PM | Tuesday | Sheryl Crow | [All I Wanna Do](https://www.youtube.com/watch?v=ClbmWkbocoY) | 0:39 | Listening confirmed |
+| 3:15 (AM/PM TBD) | Every day | Craig David | [7 Days](https://www.youtube.com/watch?v=J4j2Et6QtRA) | 0:36 | Listening confirmed |
+| 7:00 PM | Saturday | Elton John | [Saturday Night’s Alright (For Fighting)](https://www.youtube.com/watch?v=AhnZEmnuzgM) | 0:19 | Listening confirmed |
+| 7:00 (AM/PM TBD) | Every day | Usher | [Nice &amp; Slow](https://www.youtube.com/watch?v=DIpQ4AZSAf8) | 0:34 | Listening confirmed |
+| 9:00 PM | Saturday | Billy Joel | [Piano Man](https://www.youtube.com/watch?v=gxEPV4kolz0) | 0:32 | Listening confirmed |
+| 11:30 PM | Every day | Destiny’s Child | [Jumpin’ Jumpin’](https://www.youtube.com/watch?v=Vjw92oUduEM) | 0:51 | Listening confirmed |
+| 11:58 PM | Every day | Iron Maiden | [2 Minutes to Midnight](https://www.youtube.com/watch?v=9qbRHY1l0vc) | 1:16 | Listening confirmed |
 
 <!-- END GENERATED SONGS -->
 

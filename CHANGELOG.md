@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — in preparation, not released
+
+- Prepared branded Windows and Linux desktop installers alongside the native Mac app.
+- Added a manual installer build workflow that never publishes a release.
+- Added weekday scheduling, confirmed song timings, and a generated catalog table.
+- Added the hosted full-page clock and Now playing / Last Song credits with YouTube links.
+
 ## 1.3.0
 
 - Named the project musical-clock and prepared the public source repository.

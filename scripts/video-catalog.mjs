@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openCatalog } from './catalog-db.mjs';
-import { INITIAL_ENTRIES } from '../lib/clock.ts';
+import { INITIAL_ENTRIES, validDaysOfWeek } from '../lib/clock.ts';
 import { FEATURED_VIDEO_ENTRIES } from '../lib/featured-videos.ts';
 import { updateReadmeSongs } from './readme-songs.mjs';
 
@@ -13,10 +13,11 @@ export function saveVideoMatch(db, match) {
       || match.sourceUrl !== `https://www.youtube.com/watch?v=${match.videoId}`
       || !['pending','caption','listening-corrected'].includes(match.timingStatus)
       || (match.youtubeLyricMs !== null && (!Number.isSafeInteger(match.youtubeLyricMs) || match.youtubeLyricMs < 0))
-      || (match.timingStatus !== 'pending' && match.youtubeLyricMs === null)) throw Error(`Invalid video match: ${match.id}`);
+      || (match.timingStatus !== 'pending' && match.youtubeLyricMs === null)
+      || (match.daysOfWeek!==undefined&&!validDaysOfWeek(match.daysOfWeek))) throw Error(`Invalid video match: ${match.id}`);
   // Preserve a listening correction on reimport, but never carry it across to
   // a different upload of the song.
-  db.prepare(`INSERT INTO youtube_cues VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+  db.prepare(`INSERT INTO youtube_cues (id,title,artist,clock_time,twice_daily,video_id,upload_kind,youtube_lyric_ms,timing_status,reference_cue_id,source_url,timing_source_url,checked_at,time_needs_review,notes,days_of_week) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(id) DO UPDATE SET
       title=excluded.title,artist=excluded.artist,clock_time=excluded.clock_time,
       twice_daily=excluded.twice_daily,upload_kind=excluded.upload_kind,
@@ -25,10 +26,10 @@ export function saveVideoMatch(db, match) {
       timing_source_url=CASE WHEN youtube_cues.video_id=excluded.video_id AND youtube_cues.timing_status='listening-corrected' THEN youtube_cues.timing_source_url ELSE excluded.timing_source_url END,
       video_id=excluded.video_id,reference_cue_id=excluded.reference_cue_id,
       source_url=excluded.source_url,checked_at=excluded.checked_at,
-      time_needs_review=excluded.time_needs_review,notes=excluded.notes`).run(
+      time_needs_review=excluded.time_needs_review,notes=excluded.notes,days_of_week=excluded.days_of_week`).run(
       match.id,match.title,match.artist,match.clockTime,Number(match.twiceDaily),match.videoId,match.uploadKind,
       match.youtubeLyricMs,match.timingStatus,match.referenceCueId,match.sourceUrl,match.timingSourceUrl,
-      match.checkedAt,Number(match.timeNeedsReview),match.notes);
+      match.checkedAt,Number(match.timeNeedsReview),match.notes,match.daysOfWeek===undefined?null:JSON.stringify(match.daysOfWeek));
 }
 
 export function exportVideoMatches(db, path) {
@@ -40,6 +41,7 @@ export function exportVideoMatches(db, path) {
     referenceLyricMs:r.line_start_ms===null?null:r.line_start_ms+r.correction_ms,
     lyric:r.excerpt??null,sourceUrl:r.source_url,timingSourceUrl:r.timing_source_url,
     checkedAt:r.checked_at,timeNeedsReview:!!r.time_needs_review,notes:r.notes,
+    ...(r.days_of_week?{daysOfWeek:JSON.parse(r.days_of_week)}:{}),
   }));
   writeFileSync(path,JSON.stringify({version:1,matches},null,2)+'\n');
   return matches;
@@ -55,7 +57,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1]))
         id:entry.id,title:entry.title,artist:entry.artist,clockTime:entry.time,twiceDaily:entry.twiceDaily,
         videoId:entry.videoId,uploadKind:'music-video',youtubeLyricMs:Math.round((entry.youtubeLyricSeconds??entry.lyricSeconds)*1000),
         timingStatus:'listening-corrected',referenceCueId:null,sourceUrl:`https://www.youtube.com/watch?v=${entry.videoId}`,
-        timingSourceUrl:null,checkedAt:'2026-12-04',timeNeedsReview:false,notes:'Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.',
+        timingSourceUrl:null,checkedAt:'2026-12-04',timeNeedsReview:false,notes:'Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.',daysOfWeek:entry.daysOfWeek,
       });
       for (const match of seeds.matches) saveVideoMatch(db,match);
       db.exec('COMMIT');

@@ -2,7 +2,7 @@ import type { Entry } from "./clock.ts";
 import { LEAD_SECONDS } from "./clock.ts";
 import { entryFromCue, type Candidate } from "./lyrics.ts";
 
-/** One stop per clock time; saved choices take precedence over catalog suggestions. */
+/** One stop per clock time/day pattern; saved choices override matching suggestions. */
 export function buildDebugSchedule(saved: Entry[], catalog: Candidate[]): Entry[] {
   const slots = new Map<string, Entry | null>();
   function add(entry: Entry, savedChoice: boolean) {
@@ -10,7 +10,8 @@ export function buildDebugSchedule(saved: Entry[], catalog: Candidate[]): Entry[
     const hours = entry.twiceDaily ? [h % 12, h % 12 + 12] : [h];
     for (const hour of hours) {
       const time = `${String(hour).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
-      if (savedChoice || !slots.has(time)) slots.set(time, entry.enabled ? {...entry,time,twiceDaily:false} : null);
+      const key=time+':'+(entry.daysOfWeek?[...entry.daysOfWeek].sort().join(','):'daily');
+      if (savedChoice || !slots.has(key)) slots.set(key, entry.enabled ? {...entry,time,twiceDaily:false} : null);
     }
   }
   for (const entry of saved) add(entry,true);

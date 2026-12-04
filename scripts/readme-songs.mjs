@@ -21,11 +21,12 @@ function videoTime(ms) {
 }
 
 export function renderSongTable(matches) {
+  const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const status={pending:'Needs video timing',caption:'Caption estimate','listening-corrected':'Listening confirmed'};
   const rows=[...matches].sort((a,b)=>a.clockTime.localeCompare(b.clockTime)||a.artist.localeCompare(b.artist)||a.id.localeCompare(b.id));
-  return ['| Clock time | Artist | Song / YouTube | Lyric timestamp | Timing status |',
-    '|---|---|---|---|---|',
-    ...rows.map(match=>`| ${clockTime(match)} | ${cell(match.artist)} | [${cell(match.title)}](${match.sourceUrl}) | ${videoTime(match.youtubeLyricMs)} | ${status[match.timingStatus]} |`)].join('\n');
+  return ['| Clock time | Days | Artist | Song / YouTube | Lyric timestamp | Timing status |',
+    '|---|---|---|---|---|---|',
+    ...rows.map(match=>`| ${clockTime(match)} | ${match.daysOfWeek?.map(day=>weekdays[day]).join(', ')??'Every day'} | ${cell(match.artist)} | [${cell(match.title)}](${match.sourceUrl}) | ${videoTime(match.youtubeLyricMs)} | ${status[match.timingStatus]} |`)].join('\n');
 }
 
 export function updateReadmeSongs(readme,matches) {

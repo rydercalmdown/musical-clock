@@ -8,6 +8,7 @@ struct ClockSong: Codable, Identifiable {
     var lyric: String
     var time: String
     var twiceDaily: Bool
+    var daysOfWeek: [Int]?
     var videoId: String
     var lyricSeconds: Double
     var youtubeLyricSeconds: Double?
@@ -43,12 +44,19 @@ final class ClockModel: ObservableObject {
         let data = (try? Data(contentsOf: Bundle.main.url(forResource: "songs", withExtension: "json")!)) ?? Data()
         defaults = (try? JSONDecoder().decode([ClockSong].self, from: data)) ?? []
         if let saved = UserDefaults.standard.data(forKey: key), let value = try? JSONDecoder().decode(ClockPreferences.self, from: saved), Self.valid(value) {
-            settings = value
+            let packaged = defaults
+            var restored = value
+            restored.entries = restored.entries.map { song in
+                var copy = song
+                if copy.daysOfWeek == nil, let preset = packaged.first(where: { $0.id == song.id && $0.videoId == song.videoId }) { copy.daysOfWeek = preset.daysOfWeek }
+                return copy
+            }
+            settings = restored
         } else { settings = ClockPreferences(entries: defaults) }
     }
     static func valid(_ value: ClockPreferences) -> Bool {
         value.volume.isFinite && (0...100).contains(value.volume) && value.windowSize.isFinite && (260...800).contains(value.windowSize) && !value.entries.isEmpty && value.entries.count <= 1000 && value.entries.allSatisfy { song in
-            song.time.range(of: "^([01][0-9]|2[0-3]):[0-5][0-9]$", options: .regularExpression) != nil && song.videoId.range(of: "^[A-Za-z0-9_-]{11}$", options: .regularExpression) != nil && song.lyricSeconds.isFinite && (0...21600).contains(song.lyricSeconds) && (song.youtubeLyricSeconds.map { $0.isFinite && (0...21600).contains($0) } ?? true)
+            (song.daysOfWeek.map { !$0.isEmpty && $0.count <= 7 && Set($0).count == $0.count && $0.allSatisfy { (0...6).contains($0) } } ?? true) && song.time.range(of: "^([01][0-9]|2[0-3]):[0-5][0-9]$", options: .regularExpression) != nil && song.videoId.range(of: "^[A-Za-z0-9_-]{11}$", options: .regularExpression) != nil && song.lyricSeconds.isFinite && (0...21600).contains(song.lyricSeconds) && (song.youtubeLyricSeconds.map { $0.isFinite && (0...21600).contains($0) } ?? true)
         }
     }
     private func saveAndApply() {
@@ -96,7 +104,7 @@ struct ClockSettingsView: View {
                             Toggle(isOn: $song.enabled) {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(song.title).lineLimit(1)
-                                    Text("\(song.artist) · \(song.time)").font(.caption).foregroundStyle(.secondary)
+                                    Text("\(song.artist) · \(song.time)\(song.daysOfWeek.map { " · " + $0.map { ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][$0] }.joined(separator: ", ") } ?? "")").font(.caption).foregroundStyle(.secondary)
                                 }
                             }
                             Button("Demo") { model.demoSong(song.id) }

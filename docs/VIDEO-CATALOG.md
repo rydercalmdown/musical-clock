@@ -26,12 +26,29 @@ The next chart-hit batch adds Taylor Swift's **Style** and **Mine**, Usher's
 **Nice & Slow**, Destiny's Child's **Jumpin’ Jumpin’**, Snoop Dogg's **Gin and
 Juice**, Craig David's **7 Days**, Sheryl Crow's **All I Wanna Do**, and T-Pain's
 **5 O’Clock**. Snoop has separate 2 AM and 6 AM cues for the same upload.
-Five of these uploads have English caption estimates; three await video timing.
-The music-video intros can differ substantially from the album references.
-For Jumpin’ Jumpin’ and 5 O’Clock, later repetitions leave room for the pre-roll.
-All new entries still need listening/embedded-player checks. Usher's 7:00 and
-Craig David's 3:15 also need AM/PM confirmation. Only metadata and short timing
+Ryder subsequently confirmed all nine video cues: Style 0:30, Mine 2:22,
+Nice & Slow 0:34, Jumpin’ Jumpin’ 0:51, Gin and Juice 1:22 and 1:31,
+7 Days 0:36, All I Wanna Do 0:39, and 5 O’Clock 0:07. The last song now
+uses its first refrain; its short intro limits pre-roll. Embedded-player checks
+remain outstanding. Usher's 7:00 and Craig David's 3:15 still need AM/PM
+confirmation. Only metadata and short timing
 observations are stored; no media or full transcripts are added to the repo.
+
+## Weekday schedules
+
+`daysOfWeek` optionally restricts a cue to local calendar weekdays, using
+JavaScript's convention: Sunday = 0 through Saturday = 6. Omit it for every day;
+an empty list is invalid. It is stored in SQLite, the seed/export JSON, browser
+backups, and native preferences. The browser song editor can select weekdays;
+desktop settings display them alongside each song without adding detailed
+timing controls. Scheduling checks the local date and keeps the specified wall
+time across DST, skipping nonexistent wall times rather than shifting the lyric.
+
+All I Wanna Do is Tuesday at noon. Friday is Friday at 7 AM, Manic Monday is
+Monday at 6 AM, and Piano Man / Saturday Night’s Alright are Saturday at
+9 PM / 7 PM. Existing song switches and custom timing corrections survive the
+weekday migration. Unrestricted songs remain daily. This is weekday support;
+annual month/day rules are not currently part of the schema.
 
 Leonard Cohen's caption estimate is 0:25. Only short timestamped observations
 are stored, not full transcripts. Ryder's subsequent listening checks confirmed:

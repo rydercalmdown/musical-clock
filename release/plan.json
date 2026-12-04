@@ -1,0 +1,12 @@
+{
+  "version": "1.4.0",
+  "status": "preparation-only",
+  "publishApproved": false,
+  "blockers": [
+    "Finish listening calibration and scheduling choices for the new songs.",
+    "Promote ready song cues into the packaged apps, preserving saved preferences.",
+    "Verify video playback and installation on Windows and Linux, and the native Mac app.",
+    "Resolve or assess remaining installer-tool dependency advisories before distribution.",
+    "Ryder explicitly approves the release."
+  ]
+}

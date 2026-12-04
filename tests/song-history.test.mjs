@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {INITIAL_ENTRIES} from '../lib/clock.ts';
+import {updateSongHistory,visibleSong,LAST_SONG_MS} from '../lib/song-history.ts';
+const cue={entry:INITIAL_ENTRIES[0],target:10000};
+test('song credit appears with the reveal, becomes Last Song after playback, and expires after ten real minutes',()=>{
+  assert.equal(updateSongHistory(null,cue,false,0),null);
+  const playing=updateSongHistory(null,cue,true,1000);
+  assert.equal(playing.endedAt,null);
+  assert.equal(visibleSong(playing,999999),playing,'does not expire during playback');
+  const finished=updateSongHistory(playing,null,false,5000);
+  assert.equal(finished.endedAt,5000);
+  assert.equal(updateSongHistory(finished,null,false,6000),finished,'rerenders do not extend retention');
+  assert.equal(visibleSong(finished,5000+LAST_SONG_MS-1),finished);
+  assert.equal(visibleSong(finished,5000+LAST_SONG_MS),null);
+  const next={entry:{...cue.entry,id:'next',title:'Next song'},target:20000};
+  assert.equal(updateSongHistory(finished,next,false,7000),finished,'keep last credit during hidden warmup');
+  const replaced=updateSongHistory(finished,next,true,8000);
+  assert.equal(replaced.entry.id,'next');assert.equal(replaced.endedAt,null);
+});

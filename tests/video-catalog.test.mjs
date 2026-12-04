@@ -11,6 +11,9 @@ test('research imports preserve listening corrections only for the same video',(
   try {
     const match={...seed,referenceCueId:null};
     saveVideoMatch(db,match);
+    saveVideoMatch(db,{...match,daysOfWeek:[2]});
+    assert.equal(db.prepare('SELECT days_of_week FROM youtube_cues').get().days_of_week,'[2]');
+    assert.throws(()=>saveVideoMatch(db,{...match,daysOfWeek:[]}),/Invalid video match/);
     db.prepare("UPDATE youtube_cues SET youtube_lyric_ms=93250,timing_status='listening-corrected' WHERE id=?").run(match.id);
     saveVideoMatch(db,match);
     assert.equal(db.prepare('SELECT youtube_lyric_ms FROM youtube_cues').get().youtube_lyric_ms,93250);

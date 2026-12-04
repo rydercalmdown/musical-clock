@@ -32,11 +32,12 @@ export function openCatalog(path) {
       reference_cue_id TEXT REFERENCES cues(id),
       source_url TEXT NOT NULL, timing_source_url TEXT,
       checked_at TEXT NOT NULL, time_needs_review INTEGER NOT NULL,
-      notes TEXT NOT NULL,
+      notes TEXT NOT NULL, days_of_week TEXT,
       CHECK(timing_status='pending' OR youtube_lyric_ms IS NOT NULL)
     );
     CREATE INDEX IF NOT EXISTS cues_clock_time ON cues(clock_time);
     CREATE INDEX IF NOT EXISTS cues_recording ON cues(recording_id);`);
+  if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='days_of_week'))db.exec('ALTER TABLE youtube_cues ADD COLUMN days_of_week TEXT');
   return db;
 }
 export function importCandidate(db,candidate) {

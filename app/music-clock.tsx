@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import AnalogClock from "./analog-clock";
-import { INITIAL_ENTRIES, audioKey, nextDebugCue, nextOccurrence, playbackPlan, shortTime, validEntry, type Entry } from "../lib/clock";
+import { INITIAL_ENTRIES, WEEKDAYS, weekdayLabel, audioKey, nextDebugCue, nextOccurrence, playbackPlan, shortTime, validEntry, type Entry } from "../lib/clock";
 import { readAudio, storeAudio } from "../lib/audio-store";
 import { loadYouTube, type Player } from "../lib/youtube";
 import { cacheCandidates, mergeCatalog, loadEntries, installFeaturedVideos, parseBackup, readCatalog, readSetting, saveSetting, saveDebugMode, saveEntries } from "../lib/catalog-store";
@@ -14,13 +14,15 @@ import { IRIS_SECONDS, videoPlaybackPlan, videoWarmupSeconds } from "../lib/vide
 import {previewLeadSeconds,countdownDigit,parseRemoteAction,type PreviewOptions} from "../lib/remote-control";
 import {parseNativeSettings,CLOCK_STYLES,type ClockStyle} from "../lib/native-desktop";
 import { buildDebugSchedule } from "../lib/debug";
+import SongCard from './song-card';
+import {updateSongHistory,visibleSong,type SongHistory} from '../lib/song-history';
 
 const Discovery = dynamic(() => import("./discovery"), { loading: () => <p className="note">Opening the timed lyrics catalog…</p> });
 
 const STORAGE_KEY = "song-oclock.entries.v1";
 const newEntry = (): Entry => ({ ...INITIAL_ENTRIES[0], id: crypto.randomUUID(), title: "", artist: "", lyric: "", time: "12:00", twiceDaily: true });
 
-export default function MusicClock({displayOnly=false,desktopWidget=false,nativeDesktop=false}:{displayOnly?:boolean;desktopWidget?:boolean;nativeDesktop?:boolean}) {
+export default function MusicClock({displayOnly=false,desktopWidget=false,nativeDesktop=false,hostedWeb=false}:{displayOnly?:boolean;desktopWidget?:boolean;nativeDesktop?:boolean;hostedWeb?:boolean}) {
   const [now, setNow] = useState<number | null>(null);
   const [entries, setEntries] = useState<Entry[]>(INITIAL_ENTRIES);
   const [armed, setArmed] = useState(false);
@@ -52,6 +54,8 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   const matchRetryAt=useRef(0);
   const [videoCue,setVideoCue]=useState<{entry:Entry;target:number}|null>(null);
   const [videoRevealed,setVideoRevealed]=useState(false);
+  const [songHistory,setSongHistory]=useState<SongHistory|null>(null);
+  useEffect(()=>{if(hostedWeb)setSongHistory(previous=>updateSongHistory(previous,videoCue,videoRevealed,Date.now()));},[hostedWeb,videoCue,videoRevealed]);
   const videoCloseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const videoSession=useRef<{entry:Entry;warmupSeconds:number;playingSince?:number;revealed:boolean;countdown:boolean}|null>(null);
   const [autoplayBlocked,setAutoplayBlocked]=useState(false);
@@ -543,7 +547,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     };
   });
   useEffect(()=>{
-    if(!displayOnly||nativeDesktop||!loaded)return;
+    if(!displayOnly||nativeDesktop||hostedWeb||!loaded)return;
     let cancelled=false;let running=false;let cursor:number|null=null;
     const poll=async()=>{
       if(running)return;running=true;
@@ -556,7 +560,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     };
     void poll();const timer=setInterval(()=>void poll(),250);
     return()=>{cancelled=true;clearInterval(timer);};
-  },[displayOnly,nativeDesktop,loaded]);
+  },[displayOnly,nativeDesktop,hostedWeb,loaded]);
 
   useEffect(()=>{
     if(!nativeDesktop||!loaded)return;
@@ -606,20 +610,20 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     "--clock-hand-color":skin.hand,"--clock-outline-color":skin.outline,"--clock-tick-color":skin.tick,
     "--clock-minor-color":skin.minor,"--clock-font":skin.font,"--clock-font-weight":skin.weight,
     "--red":skin.second,"--paper":skin.face,
-  } as CSSProperties:undefined} className={displayOnly?`clock-page tv-mode${desktopWidget?" desktop-widget":""}`:"clock-page"}>
+  } as CSSProperties:undefined} className={displayOnly?`clock-page tv-mode${desktopWidget?" desktop-widget":""}${hostedWeb?" hosted-clock":""}`:"clock-page"}>
     {!displayOnly&&<button className="settings-cog" aria-label="Settings" aria-haspopup="dialog" aria-expanded={panel} onClick={() => {if(videoCue)stopPlayback();setPanel(true);}}>
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M9.6 3.3 10.2 2h3.6l.6 1.3.5 1.7 1.7 1 1.8-.4 1.5.1 1.8 3.1-.8 1.2-1.3 1.3v2l1.3 1.3.8 1.2-1.8 3.1-1.5.1-1.8-.4-1.7 1-.5 1.7-.6 1.3h-3.6l-.6-1.3-.5-1.7-1.7-1-1.8.4-1.5-.1-1.8-3.1.8-1.2 1.3-1.3v-2L2.4 10 1.6 8.8l1.8-3.1 1.5-.1 1.8.4 1.7-1 .5-1.7Z" transform="translate(1 0) scale(.92)"/><circle cx="12" cy="12" r="3.3"/></svg>
     </button>}
     <section className="clock-stage" aria-label="Music clock">
       {!nativeDesktop&&countdown!==null&&<div className="preview-countdown" aria-hidden="true"><span key={countdown}>{countdown}</span></div>}
       <AnalogClock offset={virtualOffset} ticking={nativeTicking}>
-        {!displayOnly&&armed&&needsAudioGesture&&<button className="clock-sound-unlock" onClick={allowSound}>Tap to allow sound</button>}
+        {(!displayOnly||hostedWeb)&&armed&&needsAudioGesture&&<button className="clock-sound-unlock" onClick={allowSound}>Tap to allow sound</button>}
         <div className="clock-video" data-revealed={videoRevealed} hidden={!videoCue} aria-label={videoCue?`Playing ${videoCue.entry.title}`:"Song video"}>
           <div className="clock-video-viewport">
             <div ref={playerHost} className="clock-video-player" />
           </div>
           <div className="clock-video-cover" aria-hidden="true" />
-          {!displayOnly&&autoplayBlocked&&<button className="video-allow" onClick={()=>{
+          {(!displayOnly||hostedWeb)&&autoplayBlocked&&<button className="video-allow" onClick={()=>{
             if(!videoCue)return;
             const wall=Date.now()+virtualOffset.current;const plan=videoPlaybackPlan(videoCue.entry,videoCue.target,wall);
             if(wall>=plan.end){stopPlayback();return;}
@@ -631,6 +635,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
         </div>
         {nativeDesktop&&countdown!==null&&<div className="native-countdown" aria-hidden="true"><span key={countdown}>{countdown}</span></div>}
       </AnalogClock>
+      {hostedWeb&&<div className="hosted-song-slot"><SongCard song={visibleSong(songHistory,Date.now())}/></div>}
       {!displayOnly&&debugMode && <section className="debug-controls" aria-label="Debug controls">
         <div className="debug-buttons"><button className="outline" disabled={!loaded || !debugCatalogReady || busy || !debugSchedule.length} onClick={()=>void previewSong()}>{busy ? "Preparing…" : "Next song →"}</button><button className="outline" disabled={!loaded||busy} onClick={()=>void previewSong(true)}>Next video →</button><button className="outline" disabled={!preview || busy} onClick={returnToNow}>Return to now</button></div>
         <p>{preview ? "Simulated time" : "Local time"} · {date?.toLocaleTimeString() ?? "—"}{!armed && " · Music is off"}</p>
@@ -667,7 +672,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     <section className="songs-panel" aria-label="Songs and settings">
       <div className="panel-heading"><div><span className="eyebrow">COLLECTION</span><h2>Songs</h2></div><button className="outline" disabled={armed || !loaded || saving} onClick={() => { setEditing(newEntry()); setFile(null); }}>+ Add a song</button></div>
       {armed && <p className="note">Turn music off to edit the collection.</p>}
-      {entries.map(entry => <div className="song-row" key={entry.id}><span className="row-time">{shortTime(entry.time)}<small>{entry.twiceDaily ? "AM & PM" : entry.time}</small></span><div><h3>{entry.title} <span>— {entry.artist}</span></h3><p>{entry.lyric}</p><small>{localIds.includes(entry.id) ? "Local audio · precise scheduling" : entry.source === "local" ? "Attach matching audio to play" : "YouTube · tune the lyric timestamp"}{entry.recording && ` · ${entry.recording.album} · ${formatMs(Math.round(entry.lyricSeconds*1000))} · ${entry.verified ? "Verified" : "Needs listening check"}`}</small></div><label className="switch"><input aria-label={`Enable ${entry.title}`} type="checkbox" checked={entry.enabled} disabled={armed || !loaded || saving} onChange={async e => { try {await persist(entries.map(s => s.id === entry.id ? {...s,enabled:e.target.checked} : s));} catch {setMessage("Could not save settings.");} }} /><span /></label><button className="text-button" disabled={armed || !loaded || saving} onClick={() => void editEntry(entry)}>Tune ↗</button></div>)}
+      {entries.map(entry => <div className="song-row" key={entry.id}><span className="row-time">{shortTime(entry.time)}<small>{entry.twiceDaily ? "AM & PM" : entry.time}{entry.daysOfWeek&&` · ${weekdayLabel(entry)}`}</small></span><div><h3>{entry.title} <span>— {entry.artist}</span></h3><p>{entry.lyric}</p><small>{localIds.includes(entry.id) ? "Local audio · precise scheduling" : entry.source === "local" ? "Attach matching audio to play" : "YouTube · tune the lyric timestamp"}{entry.recording && ` · ${entry.recording.album} · ${formatMs(Math.round(entry.lyricSeconds*1000))} · ${entry.verified ? "Verified" : "Needs listening check"}`}</small></div><label className="switch"><input aria-label={`Enable ${entry.title}`} type="checkbox" checked={entry.enabled} disabled={armed || !loaded || saving} onChange={async e => { try {await persist(entries.map(s => s.id === entry.id ? {...s,enabled:e.target.checked} : s));} catch {setMessage("Could not save settings.");} }} /><span /></label><button className="text-button" disabled={armed || !loaded || saving} onClick={() => void editEntry(entry)}>Tune ↗</button></div>)}
       <div className="settings-footer"><label>Volume <input type="range" min="0" max="100" value={volume} onChange={e => setVolume(Number(e.target.value))} /> {volume}%</label><p>Times follow your device. Keep this page open and your device awake.<br/>Local audio and cue settings stay in this device’s database.</p></div>
       <div className="backup-controls"><button className="outline" disabled={!loaded || armed || saving} onClick={() => void exportBackup()}>Export catalog & cues</button><label className="outline import-backup">Import backup<input type="file" accept="application/json,.json" disabled={!loaded || armed || saving} onChange={e=>{void importBackup(e.target.files?.[0]);e.target.value="";}} /></label><span>JSON backups include timings and recording links, without audio.</span></div>
       {panel && !armed && loaded && <Discovery onAdd={addCue} addedIds={addedIds} />}
@@ -683,6 +688,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
       <label className="wide">The time lyric<input required maxLength={200} value={editing.lyric} onChange={e => setEditing({...editing,lyric:e.target.value})} /></label>
       <label>Clock time<input required type="time" value={editing.time} onChange={e => setEditing({...editing,time:e.target.value})} /></label>
       <label className="check-label"><input type="checkbox" checked={editing.twiceDaily} onChange={e => setEditing({...editing,twiceDaily:e.target.checked})} /> Play at both AM & PM</label>
+      <fieldset><legend>Play on</legend>{WEEKDAYS.map((day,index)=><label className="check-label" key={day}><input type="checkbox" checked={!editing.daysOfWeek||editing.daysOfWeek.includes(index)} disabled={editing.daysOfWeek?.length===1&&editing.daysOfWeek[0]===index} onChange={e=>{const selected=editing.daysOfWeek??[0,1,2,3,4,5,6];const days=e.target.checked?[...selected,index].sort():selected.filter(d=>d!==index);setEditing({...editing,daysOfWeek:days.length===7?undefined:days});}}/>{day}</label>)}</fieldset>
       <label>YouTube video link or ID<input value={editing.videoId} onChange={e=>setEditing({...editing,videoId:parseYouTubeId(e.target.value)||e.target.value,source:e.target.value?editing.source:"local",verified:false})} /><small>Use a matching video. Its lyric timing can differ from the album.</small></label>
       <label>YouTube lyric at (seconds)<input type="number" min="0" max="21600" step="0.001" value={editing.youtubeLyricSeconds??editing.lyricSeconds} onChange={e=>setEditing({...editing,youtubeLyricSeconds:Number(e.target.value),verified:false})}/><small>Saved separately from the album lyric timestamp.</small></label>
       <label>Lyric cue at (seconds)<input required type="text" inputMode="decimal" pattern="[0-9]+([.][0-9]{1,3})?" value={timestampDraft} onChange={e => changeTimestamp(e.target.value)} /></label>

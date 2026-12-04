@@ -12,6 +12,7 @@ test('README shows wall-clock ambiguity, precise video timestamps, and pending t
   assert.ok(table.includes('A &#124; &#91;title&#93; extra'));
   assert.ok(table.includes('— | Needs video timing'));
   assert.ok(renderSongTable([{...song,youtubeLyricMs:60500}]).includes('1:00.5'));
+  assert.ok(renderSongTable([{...song,daysOfWeek:[2]}]).includes('| Tuesday |'));
 });
 test('generation replaces only the bounded table and is repeatable',()=>{
   const before=`Intro paragraphs\n![demo](demo.gif)\n${SONGS_START}\nold\n${SONGS_END}\nBuild instructions\n`;

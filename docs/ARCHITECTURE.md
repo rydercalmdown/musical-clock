@@ -52,3 +52,20 @@ service. Its remote commands do not control the self-contained Mac app.
 `public/human-clock.json` are browser snapshots. Catalog import and matching
 scripts live in `scripts/`; source details and timing provenance are retained in
 [DEVELOPMENT.md](DEVELOPMENT.md).
+
+## Hosted clock and other desktops
+
+The explicitly authorized Vercel deployment serves the full-page clock at
+`clock.rydercalmdown.com`. The root page selects a standalone display on Vercel;
+it does not poll the local TV controller, and the remote API returns 404 there.
+`/view` provides the same view for local testing. A revealed clip shows its song
+credit; after playback the credit remains for ten minutes or until a new reveal.
+The desktop app retains its circular clock-only presentation.
+
+Windows/Linux packaging lives in `desktop/`. Its Electron shell serves bundled
+assets at the native app's HTTPS origin using an exact-path protocol handler,
+with no HTTP server. Isolated, sandboxed renderers have narrow validated IPC
+bridges; YouTube frames never receive a Node API. Only packaged page main frames
+can send preferences/demo commands. The settings window updates the shared clock
+through the existing native event protocol. Installers are build artifacts only;
+publishing remains gated in `release/plan.json` until Ryder approves.
