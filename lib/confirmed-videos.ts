@@ -30,6 +30,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "last-kiss-taylor-swift",
+    "title": "Last Kiss",
+    "artist": "Taylor Swift",
+    "lyric": "Lit through the darkness at 1:58",
+    "time": "01:58",
+    "twiceDaily": false,
+    "videoId": "idWma942CUI",
+    "lyricSeconds": 35,
+    "youtubeLyricSeconds": 35,
+    "enabled": true,
+    "source": "youtube",
+    "verified": true
+  },
+  {
     "id": "gin-and-juice-2am",
     "title": "Gin and Juice",
     "artist": "Snoop Dogg",
@@ -39,6 +53,34 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "videoId": "fWCZse1iwE0",
     "lyricSeconds": 82,
     "youtubeLyricSeconds": 82,
+    "enabled": true,
+    "source": "youtube",
+    "verified": true
+  },
+  {
+    "id": "enchanted-taylor-swift",
+    "title": "Enchanted",
+    "artist": "Taylor Swift",
+    "lyric": "2 a.m., who do you love?",
+    "time": "02:00",
+    "twiceDaily": false,
+    "videoId": "igIfiqqVHtA",
+    "lyricSeconds": 127,
+    "youtubeLyricSeconds": 127,
+    "enabled": true,
+    "source": "youtube",
+    "verified": true
+  },
+  {
+    "id": "i-wish-you-would-taylor-swift",
+    "title": "I Wish You Would",
+    "artist": "Taylor Swift",
+    "lyric": "It's 2:00 a.m. in your car",
+    "time": "02:00",
+    "twiceDaily": false,
+    "videoId": "89aQIli8aVU",
+    "lyricSeconds": 9,
+    "youtubeLyricSeconds": 9,
     "enabled": true,
     "source": "youtube",
     "verified": true
@@ -58,6 +100,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "3am-eminem",
+    "title": "3 a.m.",
+    "artist": "Eminem",
+    "lyric": "It's three a.m. in the morning",
+    "time": "03:00",
+    "twiceDaily": false,
+    "videoId": "AC1ksHQk5J4",
+    "lyricSeconds": 82,
+    "youtubeLyricSeconds": 82,
+    "enabled": true,
+    "source": "youtube",
+    "verified": true
+  },
+  {
     "id": "4-in-the-morning",
     "title": "4 In The Morning",
     "artist": "Gwen Stefani",
@@ -67,6 +123,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "videoId": "_OLUSELxFok",
     "lyricSeconds": 94,
     "youtubeLyricSeconds": 94,
+    "enabled": true,
+    "source": "youtube",
+    "verified": true
+  },
+  {
+    "id": "sober-pink",
+    "title": "Sober",
+    "artist": "P!nk",
+    "lyric": "I don't wanna be that call at four o'clock in the mornin'",
+    "time": "04:00",
+    "twiceDaily": false,
+    "videoId": "nJ3ZM8FDBlg",
+    "lyricSeconds": 28,
+    "youtubeLyricSeconds": 28,
     "enabled": true,
     "source": "youtube",
     "verified": true

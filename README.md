@@ -50,7 +50,7 @@ TV wrapper. The Mac app runs independently of those components.
 The central catalog is [data/catalog.sqlite](data/catalog.sqlite). It stores
 the full lyric catalog and a `youtube_cues` table of matched uploads. The table
 below lists all matched YouTube songs, including entries still being calibrated;
-the current source and web clock include 20 confirmed songs (21 cues). The
+the current source and web clock include 25 confirmed songs (26 cues). The
 published v1.4.0 desktop installers include the original six; the expanded set
 will ship in the next desktop release.
 
@@ -67,18 +67,18 @@ Weekday restrictions use the device's local timezone; unrestricted songs run eve
 | 12:30 AM | Every day | ABBA | [Gimme! Gimme! Gimme! (A Man After Midnight)](https://www.youtube.com/watch?v=XEjLoHdbVeE) | 0:37.5 | Listening confirmed |
 | 12:30 AM | Every day | Alan Jackson &amp; Jimmy Buffett | [It’s Five O’Clock Somewhere](https://www.youtube.com/watch?v=BPCjC543llU) | 0:47 | Listening confirmed |
 | 1:15 AM / PM | Every day | Lady A | [Need You Now](https://www.youtube.com/watch?v=eM213aMKTHg) | 1:09 | Listening confirmed |
-| 1:58 AM | Every day | Taylor Swift | [Last Kiss](https://www.youtube.com/watch?v=idWma942CUI) | — | Needs video timing |
+| 1:58 AM | Every day | Taylor Swift | [Last Kiss](https://www.youtube.com/watch?v=idWma942CUI) | 0:35 | Listening confirmed |
 | 2:00 AM | Every day | Anna Nalick | [Breathe (2 AM)](https://www.youtube.com/watch?v=FcvXr-9XtgA) | 2:40.92 | Listening confirmed |
 | 2:00 AM | Every day | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:22 | Listening confirmed |
-| 2:00 AM | Every day | Taylor Swift | [Enchanted](https://www.youtube.com/watch?v=igIfiqqVHtA) | — | Needs video timing |
-| 2:00 AM | Every day | Taylor Swift | [I Wish You Would](https://www.youtube.com/watch?v=89aQIli8aVU) | — | Needs video timing |
-| 2:30 (AM/PM TBD) | Every day | Drake feat. Giveon | [Chicago Freestyle](https://www.youtube.com/watch?v=p9pf5EyOgcs) | — | Needs video timing |
+| 2:00 AM | Every day | Taylor Swift | [Enchanted](https://www.youtube.com/watch?v=igIfiqqVHtA) | 2:07 | Listening confirmed |
+| 2:00 AM | Every day | Taylor Swift | [I Wish You Would](https://www.youtube.com/watch?v=89aQIli8aVU) | 0:09 | Listening confirmed |
+| 2:30 (AM/PM TBD) | Every day | Drake feat. Giveon | [Chicago Freestyle](https://www.youtube.com/watch?v=p9pf5EyOgcs) | 0:01 | Listening confirmed |
 | 2:30 AM | Every day | Taylor Swift | [Mine](https://www.youtube.com/watch?v=XPBwXKgDTdE) | 2:22 | Listening confirmed |
-| 3:00 AM | Every day | Eminem | [3 a.m.](https://www.youtube.com/watch?v=hAuo8IOFNuE) | — | Needs video timing |
+| 3:00 AM | Every day | Eminem | [3 a.m.](https://www.youtube.com/watch?v=AC1ksHQk5J4) | 1:22 | Listening confirmed |
 | 3:00 AM | Every day | Matchbox Twenty | [3AM](https://www.youtube.com/watch?v=C-Naa1HXeDQ) | 2:00 | Listening confirmed |
 | 4:00 AM | Every day | Gwen Stefani | [4 In The Morning](https://www.youtube.com/watch?v=_OLUSELxFok) | 1:34 | Listening confirmed |
 | 4:00 AM | Every day | Leonard Cohen | [Famous Blue Raincoat](https://www.youtube.com/watch?v=ohk3DP5fMCg) | 0:25 | Caption estimate |
-| 4:00 AM | Every day | P!nk | [Sober](https://www.youtube.com/watch?v=nJ3ZM8FDBlg) | — | Needs video timing |
+| 4:00 AM | Every day | P!nk | [Sober](https://www.youtube.com/watch?v=nJ3ZM8FDBlg) | 0:28 | Listening confirmed |
 | 5:00 AM | Every day | T-Pain feat. Wiz Khalifa &amp; Lily Allen | [5 O’Clock](https://www.youtube.com/watch?v=noLrCDzAp5M) | 0:07 | Listening confirmed |
 | 5:15 (AM/PM TBD) | Every day | The Who | [5:15](https://www.youtube.com/watch?v=cqkgNjI6h_g) | — | Needs video timing |
 | 6:00 AM | Every day | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:31 | Listening confirmed |

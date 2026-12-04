@@ -20,7 +20,7 @@ test('desktop upgrades add only newly bundled songs and retain saved settings an
   const saved={...defaults(INITIAL_ENTRIES),entries:[{...INITIAL_ENTRIES[0],enabled:false,youtubeLyricSeconds:70.25}],volume:12};
   delete saved.bundledSongIds;
   const updated=migratePreferences(saved,songs);
-  assert.equal(updated.entries.length,16);assert.equal(updated.volume,12);
+  assert.equal(updated.entries.length,21);assert.equal(updated.volume,12);
   assert.deepEqual(updated.entries.at(-1),saved.entries[0]);assert.ok(validPreferences(updated));
   const removed={...updated,entries:updated.entries.filter(e=>e.id!=='style-taylor-swift')};
   assert.deepEqual(migratePreferences(removed,songs),removed);

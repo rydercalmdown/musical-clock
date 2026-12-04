@@ -68,21 +68,36 @@ test('Lady A calibration updates existing defaults once without changing album t
 test('the requested official-video pack installs once and preserves existing choices and removals',async()=>{
  const previous=[{...INITIAL_ENTRIES[0],youtubeLyricSeconds:70.5}, {...INITIAL_ENTRIES[0],id:'custom-slot',title:'My custom choice',time:'06:00',twiceDaily:false}];
  await saveEntries(previous);const installed=await installFeaturedVideos(previous);
- assert.equal(installed.length,22);assert.deepEqual(installed.slice(-2),previous);
- assert.equal(new Set(installed.map(e=>e.id)).size,22);
+ assert.equal(installed.length,27);assert.deepEqual(installed.slice(-2),previous);
+ assert.equal(new Set(installed.map(e=>e.id)).size,27);
  assert.deepEqual(await loadEntries(null,[]),installed);
  assert.deepEqual(await installFeaturedVideos(installed),installed,'reload must not duplicate imported videos');
  await saveEntries(previous);assert.deepEqual(await installFeaturedVideos(previous),previous,'removed videos must not reappear on reload');
 });
 
 test('confirmed collection reaches existing installations once, preserving disabled songs, removals and both Snoop cues',async()=>{
- await saveSetting('featured-videos.v1',true);await saveSetting('confirmed-videos.v1',false);
+ await saveSetting('featured-videos.v1',true);await saveSetting('confirmed-videos.v1',false);await saveSetting('confirmed-videos.knownIds',[]);
+ await saveSetting('confirmed-videos.manifest:'+CONFIRMED_VIDEO_ENTRIES.map(e=>e.id).sort().join(','),false);
  const saved=[{...INITIAL_ENTRIES[0],enabled:false,youtubeLyricSeconds:70.25}];
  await saveEntries(saved);
  const updated=await installFeaturedVideos(saved);
- assert.equal(updated.length,16);assert.deepEqual(updated.at(-1),saved[0]);
+ assert.equal(updated.length,21);assert.deepEqual(updated.at(-1),saved[0]);
  assert.equal(updated.filter(e=>e.videoId==='fWCZse1iwE0').length,2);
  assert.ok(!updated.some(e=>e.id==='piano-man'),'deleted original pack songs stay removed');
  for(const entry of CONFIRMED_VIDEO_ENTRIES)assert.ok(updated.some(e=>e.id===entry.id));
  await saveEntries(saved);assert.deepEqual(await installFeaturedVideos(saved),saved,'removed additions stay removed');
+});
+
+test('later confirmed additions reach an installed first pack without resurrecting removed entries',async()=>{
+ const newIds=['last-kiss-taylor-swift','enchanted-taylor-swift','i-wish-you-would-taylor-swift','sober-pink','3am-eminem'];
+ const firstIds=CONFIRMED_VIDEO_ENTRIES.filter(e=>!newIds.includes(e.id)).map(e=>e.id);
+ // A different manifest represents the installation before these confirmations.
+ await saveSetting('confirmed-videos.knownIds',firstIds);
+ await saveSetting('confirmed-videos.manifest:'+CONFIRMED_VIDEO_ENTRIES.map(e=>e.id).sort().join(','),false);
+ const saved=[{...INITIAL_ENTRIES[0],enabled:false}];
+ const updated=await installFeaturedVideos(saved);
+ assert.equal(updated.length,6);
+ assert.deepEqual(updated.at(-1),saved[0]);
+ for(const id of newIds)assert.ok(updated.some(e=>e.id===id));
+ assert.ok(!updated.some(e=>e.id==='style-taylor-swift'));
 });

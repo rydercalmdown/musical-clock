@@ -100,7 +100,7 @@ database timing. A replacement upload requires new timing. Album cues are untouc
 settled clock schedules. `npm run catalog:videos` generates
 `lib/confirmed-videos.ts` from those SQLite rows for browser and desktop builds.
 The six legacy defaults retain their original IDs and calibration migrations.
-The additional collection currently contains 14 songs / 15 cues; Gin and Juice
+The additional collection currently contains 19 songs / 20 cues; Gin and Juice
 has separate 2 AM and 6 AM cues. Ambiguous AM/PM choices and caption estimates
 stay in the research catalog. Store short lyric excerpts in seed `lyric` when
 there is no linked lyric-reference cue.

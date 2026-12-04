@@ -63,7 +63,7 @@ Electron installers go in its `installers/` subdirectory. The packaging scripts
 read the version from `package.json`. Rebuild candidates after every song change.
 
 The published v1.4.0 installers include the six original playable defaults.
-The next source build includes 20 confirmed songs (21 cues), generated from the
+The next source build includes 25 confirmed songs (26 cues), generated from the
 central catalog. Research rows with pending timings or AM/PM choices remain
 excluded. Finish listening corrections, AM/PM choices,
 embed playback checks, and saved-preference migration before promoting the new

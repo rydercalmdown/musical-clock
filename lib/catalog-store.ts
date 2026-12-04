@@ -57,7 +57,15 @@ export async function loadEntries(legacy: string | null, initial: Entry[]): Prom
 /** Install requested videos once, without replacing saved choices or audio. */
 export async function installFeaturedVideos(entries:Entry[]):Promise<Entry[]> {
   const original=await installVideoPack(entries,ORIGINAL_FEATURED_VIDEO_ENTRIES,FEATURED_VIDEO_PACK_KEY);
-  return installVideoPack(original,CONFIRMED_VIDEO_ENTRIES,'confirmed-videos.v1');
+  const ids=CONFIRMED_VIDEO_ENTRIES.map(e=>e.id).sort();
+  const previous=await readSetting<string[]>('confirmed-videos.knownIds');
+  // Migrate the first confirmed pack without resurrecting songs removed from it.
+  const firstPack=['style-taylor-swift','five-oclock-somewhere','gin-and-juice-2am','mine-taylor-swift','4-in-the-morning','5-oclock-t-pain','gin-and-juice-6am','im-just-a-kid','9-to-5-dolly-parton','trap-queen-fetty-wap','jumpin-jumpin-destinys-child','2-minutes-to-midnight','friday-rebecca-black','all-i-wanna-do-sheryl-crow','saturday-nights-alright'];
+  const known=new Set(previous??(await readSetting('confirmed-videos.v1')===true?firstPack:[]));
+  const updated=await installVideoPack(original,CONFIRMED_VIDEO_ENTRIES.filter(e=>!known.has(e.id)),'confirmed-videos.manifest:'+ids.join(','));
+  await saveSetting('confirmed-videos.knownIds',ids);
+  await saveSetting('confirmed-videos.v1',true);
+  return updated;
 }
 async function installVideoPack(entries:Entry[],videos:Entry[],key:string):Promise<Entry[]> {
   if(await readSetting(key)===true)return entries;

@@ -413,12 +413,12 @@
       "videoId": "idWma942CUI",
       "uploadKind": "lyric-video",
       "referenceCueId": "lrclib-3844066-32160-0158",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 35000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 25s is navigation only, not a lyric cue. Taylor’s Version lyric video; do not reuse the original recording timestamp.",
+      "notes": "Ryder confirmed the time phrase at 0:35 in this exact upload. Video timestamp is separate from any referenced album or live recording.",
       "sourceUrl": "https://www.youtube.com/watch?v=idWma942CUI",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=idWma942CUI",
       "checkedAt": "2026-12-04"
     },
     {
@@ -430,12 +430,12 @@
       "videoId": "igIfiqqVHtA",
       "uploadKind": "lyric-video",
       "referenceCueId": "lrclib-7038420-97690-0200",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 127000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 120s is navigation only, not a lyric cue. Taylor’s Version lyric video; do not reuse the original recording timestamp.",
+      "notes": "Ryder confirmed the time phrase at 2:07 in this exact upload. Video timestamp is separate from any referenced album or live recording.",
       "sourceUrl": "https://www.youtube.com/watch?v=igIfiqqVHtA",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=igIfiqqVHtA",
       "checkedAt": "2026-12-04"
     },
     {
@@ -447,12 +447,12 @@
       "videoId": "89aQIli8aVU",
       "uploadKind": "lyric-video",
       "referenceCueId": "lrclib-8177306-8990-0200",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 9000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 3s is navigation only, not a lyric cue. Taylor’s Version lyric video; do not reuse the original recording timestamp.",
+      "notes": "Ryder confirmed the time phrase at 0:09 in this exact upload. Video timestamp is separate from any referenced album or live recording.",
       "sourceUrl": "https://www.youtube.com/watch?v=89aQIli8aVU",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=89aQIli8aVU",
       "checkedAt": "2026-12-04"
     },
     {
@@ -464,13 +464,14 @@
       "videoId": "p9pf5EyOgcs",
       "uploadKind": "official-audio",
       "referenceCueId": null,
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 1000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": true,
-      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 0s is navigation only, not a lyric cue. Choose AM/PM as well. ",
+      "notes": "Ryder confirmed the video phrase at 0:01. AM/PM choice remains unconfirmed. Short intro uses the available lead-in without moving the lyric cue.",
       "sourceUrl": "https://www.youtube.com/watch?v=p9pf5EyOgcs",
-      "timingSourceUrl": null,
-      "checkedAt": "2026-12-04"
+      "timingSourceUrl": "https://www.youtube.com/watch?v=p9pf5EyOgcs",
+      "checkedAt": "2026-12-04",
+      "lyric": "Two thirty"
     },
     {
       "id": "sober-pink",
@@ -481,12 +482,12 @@
       "videoId": "nJ3ZM8FDBlg",
       "uploadKind": "music-video",
       "referenceCueId": "lrclib-7503142-14130-0400",
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 28000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 5s is navigation only, not a lyric cue. ",
+      "notes": "Ryder confirmed the time phrase at 0:28 in this exact upload. Video timestamp is separate from any referenced album or live recording.",
       "sourceUrl": "https://www.youtube.com/watch?v=nJ3ZM8FDBlg",
-      "timingSourceUrl": null,
+      "timingSourceUrl": "https://www.youtube.com/watch?v=nJ3ZM8FDBlg",
       "checkedAt": "2026-12-04"
     },
     {
@@ -495,16 +496,17 @@
       "title": "3 a.m.",
       "clockTime": "03:00",
       "twiceDaily": false,
-      "videoId": "hAuo8IOFNuE",
+      "videoId": "AC1ksHQk5J4",
       "uploadKind": "music-video",
       "referenceCueId": null,
-      "youtubeLyricMs": null,
-      "timingStatus": "pending",
+      "youtubeLyricMs": 82000,
+      "timingStatus": "listening-corrected",
       "timeNeedsReview": false,
-      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 0s is navigation only, not a lyric cue. ",
-      "sourceUrl": "https://www.youtube.com/watch?v=hAuo8IOFNuE",
-      "timingSourceUrl": null,
-      "checkedAt": "2026-12-04"
+      "notes": "Ryder confirmed the time phrase at 1:22 in this exact upload. Video timestamp is separate from any referenced album or live recording.",
+      "sourceUrl": "https://www.youtube.com/watch?v=AC1ksHQk5J4",
+      "timingSourceUrl": "https://www.youtube.com/watch?v=AC1ksHQk5J4",
+      "checkedAt": "2026-12-04",
+      "lyric": "It's three a.m. in the morning"
     }
   ]
 }
