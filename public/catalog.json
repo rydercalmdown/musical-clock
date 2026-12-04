@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T07:05:26.741Z",
+  "generatedAt": "2026-12-04T17:12:16.935Z",
   "candidates": [
     {
       "recording": {
@@ -13933,6 +13933,30 @@
           "correctionMs": 0,
           "verified": false,
           "excerpt": "It's four a.m.,"
+        }
+      ]
+    },
+    {
+      "recording": {
+        "id": "lrclib-7129773",
+        "lrclibId": 7129773,
+        "title": "7 Days",
+        "artist": "Craig David",
+        "album": "Classic R&B",
+        "durationMs": 235000,
+        "sourceUrl": "https://lrclib.net/api/get/7129773",
+        "fetchedAt": "2026-12-04T17:12:16.453Z"
+      },
+      "cues": [
+        {
+          "id": "lrclib-7129773-33180-0315",
+          "recordingId": "lrclib-7129773",
+          "clockTime": "03:15",
+          "twiceDaily": true,
+          "lineStartMs": 33180,
+          "correctionMs": 0,
+          "verified": false,
+          "excerpt": "It must have been about quarter past three"
         }
       ]
     },
@@ -57445,6 +57469,102 @@
           "correctionMs": 0,
           "verified": false,
           "excerpt": "Lit through the darkness at 1:58"
+        }
+      ]
+    },
+    {
+      "recording": {
+        "id": "lrclib-7093872",
+        "lrclibId": 7093872,
+        "title": "Mine",
+        "artist": "Taylor Swift",
+        "album": "Speak Now [Deluxe] [WEB]",
+        "durationMs": 231000,
+        "sourceUrl": "https://lrclib.net/api/get/7093872",
+        "fetchedAt": "2026-12-04T17:11:51.209Z"
+      },
+      "cues": [
+        {
+          "id": "lrclib-7093872-139640-0230",
+          "recordingId": "lrclib-7093872",
+          "clockTime": "02:30",
+          "twiceDaily": false,
+          "lineStartMs": 139640,
+          "correctionMs": 0,
+          "verified": false,
+          "excerpt": "And I remember that fight, 2:30 a.m."
+        }
+      ]
+    },
+    {
+      "recording": {
+        "id": "lrclib-8202980",
+        "lrclibId": 8202980,
+        "title": "Style",
+        "artist": "Taylor Swift",
+        "album": "1989 (Deluxe Edition)",
+        "durationMs": 243000,
+        "sourceUrl": "https://lrclib.net/api/get/8202980",
+        "fetchedAt": "2026-12-04T17:10:46.779Z"
+      },
+      "cues": [
+        {
+          "id": "lrclib-8202980-30110-0000",
+          "recordingId": "lrclib-8202980",
+          "clockTime": "00:00",
+          "twiceDaily": false,
+          "lineStartMs": 30110,
+          "correctionMs": 0,
+          "verified": false,
+          "excerpt": "Midnight"
+        }
+      ]
+    },
+    {
+      "recording": {
+        "id": "lrclib-5988179",
+        "lrclibId": 5988179,
+        "title": "Style",
+        "artist": "Taylor Swift",
+        "album": "1989 (Taylor's Version)",
+        "durationMs": 236000,
+        "sourceUrl": "https://lrclib.net/api/get/5988179",
+        "fetchedAt": "2026-12-04T17:10:46.788Z"
+      },
+      "cues": [
+        {
+          "id": "lrclib-5988179-19820-0000",
+          "recordingId": "lrclib-5988179",
+          "clockTime": "00:00",
+          "twiceDaily": false,
+          "lineStartMs": 19820,
+          "correctionMs": 0,
+          "verified": false,
+          "excerpt": "Midnight"
+        }
+      ]
+    },
+    {
+      "recording": {
+        "id": "lrclib-7309917",
+        "lrclibId": 7309917,
+        "title": "Style",
+        "artist": "Taylor Swift",
+        "album": "1989 (Taylor's Version)",
+        "durationMs": 231000,
+        "sourceUrl": "https://lrclib.net/api/get/7309917",
+        "fetchedAt": "2026-12-04T17:10:46.784Z"
+      },
+      "cues": [
+        {
+          "id": "lrclib-7309917-20310-0000",
+          "recordingId": "lrclib-7309917",
+          "clockTime": "00:00",
+          "twiceDaily": false,
+          "lineStartMs": 20310,
+          "correctionMs": 0,
+          "verified": false,
+          "excerpt": "Midnight"
         }
       ]
     },

@@ -39,14 +39,19 @@ embedded playback availability. “AM/PM TBD” marks an unresolved clock-time c
 
 | Clock time | Artist | Song / YouTube | Lyric timestamp | Timing status |
 |---|---|---|---|---|
+| 12:00 AM | Taylor Swift | [Style](https://www.youtube.com/watch?v=-CmadmM5cOk) | 0:30 | Caption estimate |
 | 12:30 AM | ABBA | [Gimme! Gimme! Gimme! (A Man After Midnight)](https://www.youtube.com/watch?v=XEjLoHdbVeE) | 0:37.5 | Listening confirmed |
 | 12:30 AM | Alan Jackson &amp; Jimmy Buffett | [It’s Five O’Clock Somewhere](https://www.youtube.com/watch?v=BPCjC543llU) | 0:47 | Listening confirmed |
 | 1:15 AM / PM | Lady A | [Need You Now](https://www.youtube.com/watch?v=eM213aMKTHg) | 1:09 | Listening confirmed |
 | 2:00 AM | Anna Nalick | [Breathe (2 AM)](https://www.youtube.com/watch?v=FcvXr-9XtgA) | 2:40.92 | Listening confirmed |
+| 2:00 AM | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:22 | Caption estimate |
+| 2:30 AM | Taylor Swift | [Mine](https://www.youtube.com/watch?v=XPBwXKgDTdE) | 2:20 | Caption estimate |
 | 3:00 AM | Matchbox Twenty | [3AM](https://www.youtube.com/watch?v=C-Naa1HXeDQ) | 2:00 | Listening confirmed |
 | 4:00 AM | Gwen Stefani | [4 In The Morning](https://www.youtube.com/watch?v=_OLUSELxFok) | 1:34 | Listening confirmed |
 | 4:00 AM | Leonard Cohen | [Famous Blue Raincoat](https://www.youtube.com/watch?v=ohk3DP5fMCg) | 0:25 | Caption estimate |
+| 5:00 AM | T-Pain feat. Wiz Khalifa &amp; Lily Allen | [5 O’Clock](https://www.youtube.com/watch?v=noLrCDzAp5M) | — | Needs video timing |
 | 5:15 (AM/PM TBD) | The Who | [5:15](https://www.youtube.com/watch?v=cqkgNjI6h_g) | — | Needs video timing |
+| 6:00 AM | Snoop Dogg | [Gin and Juice](https://www.youtube.com/watch?v=fWCZse1iwE0) | 1:28 | Caption estimate |
 | 6:00 AM | The Bangles | [Manic Monday](https://www.youtube.com/watch?v=SsmVgoXDq2w) | 0:19 | Listening confirmed |
 | 7:00 AM | Rebecca Black | [Friday](https://www.youtube.com/watch?v=j7Z_o4eGsZg) | 0:17 | Listening confirmed |
 | 7:00 AM | Simple Plan | [I’m Just a Kid](https://www.youtube.com/watch?v=_GOR5gvQwDI) | 0:06 | Listening confirmed |
@@ -55,8 +60,12 @@ embedded playback availability. “AM/PM TBD” marks an unresolved clock-time c
 | 10:35 (AM/PM TBD) | Tiësto &amp; Tate McRae | [10:35](https://www.youtube.com/watch?v=EXIWlRrkjKE) | 0:19 | Listening confirmed |
 | 11:11 (AM/PM TBD) | Arkells | [11:11](https://www.youtube.com/watch?v=cHcQiEqjtzs) | 0:49 | Listening confirmed |
 | 11:11 AM | Rufus Wainwright | [11:11](https://www.youtube.com/watch?v=rdoMiZZi0AM) | — | Needs video timing |
+| 12:00 PM | Sheryl Crow | [All I Wanna Do](https://www.youtube.com/watch?v=ClbmWkbocoY) | 0:37 | Caption estimate |
+| 3:15 (AM/PM TBD) | Craig David | [7 Days](https://www.youtube.com/watch?v=J4j2Et6QtRA) | — | Needs video timing |
 | 7:00 PM | Elton John | [Saturday Night’s Alright (For Fighting)](https://www.youtube.com/watch?v=AhnZEmnuzgM) | 0:19 | Listening confirmed |
+| 7:00 (AM/PM TBD) | Usher | [Nice &amp; Slow](https://www.youtube.com/watch?v=DIpQ4AZSAf8) | — | Needs video timing |
 | 9:00 PM | Billy Joel | [Piano Man](https://www.youtube.com/watch?v=gxEPV4kolz0) | 0:32 | Listening confirmed |
+| 11:30 PM | Destiny’s Child | [Jumpin’ Jumpin’](https://www.youtube.com/watch?v=Vjw92oUduEM) | 0:50 | Caption estimate |
 | 11:58 PM | Iron Maiden | [2 Minutes to Midnight](https://www.youtube.com/watch?v=9qbRHY1l0vc) | 1:16 | Listening confirmed |
 
 <!-- END GENERATED SONGS -->
