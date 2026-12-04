@@ -23,10 +23,9 @@ below the dial. After playback, that credit becomes Last Song for ten real
 minutes, or until the next revealed song replaces it. This card is exclusive
 to the hosted view; desktop windows remain clock-only.
 
-DNS and the Vercel domain are tracked in the infrastructure repository:
-`digital_ocean/musical_clock.tf` and `vercel/music_clock.tf`. DNS activation
-requires the prepared CNAME to be applied. A successful Vercel build or domain
-ownership verification alone does not mean DNS is serving the site yet.
+Domain configuration is managed separately from this public app repository.
+A successful Vercel build or domain ownership verification alone does not mean
+DNS is serving the site yet. No infrastructure state or credentials belong here.
 
 The web deployment is independent of native installer publishing. Desktop
 version 1.4.0 remains in preparation and must not be released until Ryder

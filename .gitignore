@@ -17,3 +17,11 @@ dist/
 xcuserdata/
 
 !.env.example
+
+# Infrastructure belongs in the separate private repository.
+.terraform/
+.terraform.lock.hcl
+*.tf
+*.tfvars*
+*.tfstate*
+*.tfplan
