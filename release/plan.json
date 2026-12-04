@@ -1,6 +1,6 @@
 {
   "version": "1.4.0",
-  "status": "approved-for-publication",
+  "status": "published",
   "publishApproved": true,
   "scope": "The existing six playable songs; additional catalog songs are deferred to the next release.",
   "approvalDate": "2026-12-04",
@@ -9,5 +9,8 @@
     "macOS is ad-hoc signed, not notarized. Windows is unsigned.",
     "Manual installation and video playback have not been verified on every platform."
   ],
-  "dependencyAssessment": "Remaining minimatch and tar advisories are in installer tooling only. The shipped Electron app has an empty dependency set; build tools and repository node_modules are excluded. Builds use pinned dependencies and trusted packaging inputs. Reassess before future releases."
+  "dependencyAssessment": "Remaining minimatch and tar advisories are in installer tooling only. The shipped Electron app has an empty dependency set; build tools and repository node_modules are excluded. Builds use pinned dependencies and trusted packaging inputs. Reassess before future releases.",
+  "releaseUrl": "https://github.com/rydercalmdown/musical-clock/releases/tag/v1.4.0",
+  "sourceCommit": "56249e67ab3a77f8649502d8421841f08e279aa5",
+  "buildRun": "https://github.com/rydercalmdown/musical-clock/actions/runs/47400185118"
 }
