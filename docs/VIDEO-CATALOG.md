@@ -2,7 +2,11 @@
 
 Run `npm run catalog:videos` to import the curated research from
 `data/video-matches.json` and the six existing playable defaults into the local
-SQLite `youtube_cues` table, then export `public/video-matches.json`.
+SQLite `youtube_cues` table, then export `public/video-matches.json` and refresh
+the generated song table in `README.md`. The SQLite database is the central
+combined catalog; the JSON export and README are generated views. Edit research
+in the seed file or reviewed SQLite rows using the workflow below, then regenerate
+both views. Do not edit the README table by hand.
 This command makes no network requests and uses no paid API.
 
 The first batch added eight official artist/label uploads. Each match records

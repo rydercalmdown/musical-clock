@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { openCatalog } from './catalog-db.mjs';
 import { INITIAL_ENTRIES } from '../lib/clock.ts';
 import { FEATURED_VIDEO_ENTRIES } from '../lib/featured-videos.ts';
+import { updateReadmeSongs } from './readme-songs.mjs';
 
 // Research matches stay separate from playable defaults. An album timestamp is
 // a reference only: it is never substituted for a missing YouTube timestamp.
@@ -60,6 +61,8 @@ if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1]))
       db.exec('COMMIT');
     } catch(error) { db.exec('ROLLBACK');throw error; }
     const matches=exportVideoMatches(db,'public/video-matches.json');
+    const readme=readFileSync('README.md','utf8');
+    writeFileSync('README.md',updateReadmeSongs(readme,matches));
     console.log(`${matches.length} YouTube matches: ${matches.filter(m=>m.timingStatus==='pending').length} awaiting video timing, ${matches.filter(m=>m.timingStatus==='caption').length} caption estimates, ${matches.filter(m=>m.timingStatus==='listening-corrected').length} listening-corrected.`);
   } finally { db.close(); }
 }
