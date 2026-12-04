@@ -471,6 +471,26 @@
       "notes": "Ryder confirmed the exact-video lyric timestamp at 0:36. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing."
     },
     {
+      "id": "trap-queen-fetty-wap",
+      "title": "Trap Queen",
+      "artist": "Fetty Wap",
+      "clockTime": "17:38",
+      "twiceDaily": false,
+      "videoId": "i_kF4zLNKio",
+      "uploadKind": "music-video",
+      "youtubeLyricMs": 17000,
+      "timingStatus": "listening-corrected",
+      "referenceCueId": null,
+      "referenceRecordingId": null,
+      "referenceLyricMs": null,
+      "lyric": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=i_kF4zLNKio",
+      "timingSourceUrl": "https://www.youtube.com/watch?v=i_kF4zLNKio",
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": false,
+      "notes": "Ryder supplied this video and confirmed the spoken 1738 tag at 0:17, explicitly mapping it to 17:38 on the clock. This is a requested playful time mapping, not an inferred literal time lyric. Embedded playback still needs checking."
+    },
+    {
       "id": "saturday-nights-alright",
       "title": "Saturday Night’s Alright (For Fighting)",
       "artist": "Elton John",

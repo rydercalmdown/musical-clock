@@ -83,6 +83,7 @@ Weekday restrictions use the device's local timezone; unrestricted songs run eve
 | 11:11 AM | Every day | Rufus Wainwright | [11:11](https://www.youtube.com/watch?v=rdoMiZZi0AM) | — | Needs video timing |
 | 12:00 PM | Tuesday | Sheryl Crow | [All I Wanna Do](https://www.youtube.com/watch?v=ClbmWkbocoY) | 0:39 | Listening confirmed |
 | 3:15 (AM/PM TBD) | Every day | Craig David | [7 Days](https://www.youtube.com/watch?v=J4j2Et6QtRA) | 0:36 | Listening confirmed |
+| 5:38 PM | Every day | Fetty Wap | [Trap Queen](https://www.youtube.com/watch?v=i_kF4zLNKio) | 0:17 | Listening confirmed |
 | 7:00 PM | Saturday | Elton John | [Saturday Night’s Alright (For Fighting)](https://www.youtube.com/watch?v=AhnZEmnuzgM) | 0:19 | Listening confirmed |
 | 7:00 (AM/PM TBD) | Every day | Usher | [Nice &amp; Slow](https://www.youtube.com/watch?v=DIpQ4AZSAf8) | 0:34 | Listening confirmed |
 | 9:00 PM | Saturday | Billy Joel | [Piano Man](https://www.youtube.com/watch?v=gxEPV4kolz0) | 0:32 | Listening confirmed |

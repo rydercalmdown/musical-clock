@@ -383,6 +383,23 @@
       "sourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
       "timingSourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
       "checkedAt": "2026-12-04"
+    },
+    {
+      "id": "trap-queen-fetty-wap",
+      "artist": "Fetty Wap",
+      "title": "Trap Queen",
+      "clockTime": "17:38",
+      "twiceDaily": false,
+      "videoId": "i_kF4zLNKio",
+      "uploadKind": "music-video",
+      "referenceCueId": null,
+      "youtubeLyricMs": 17000,
+      "timingStatus": "listening-corrected",
+      "timeNeedsReview": false,
+      "notes": "Ryder supplied this video and confirmed the spoken 1738 tag at 0:17, explicitly mapping it to 17:38 on the clock. This is a requested playful time mapping, not an inferred literal time lyric. Embedded playback still needs checking.",
+      "sourceUrl": "https://www.youtube.com/watch?v=i_kF4zLNKio",
+      "timingSourceUrl": "https://www.youtube.com/watch?v=i_kF4zLNKio",
+      "checkedAt": "2026-12-04"
     }
   ]
 }
