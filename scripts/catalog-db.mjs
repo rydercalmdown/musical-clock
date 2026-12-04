@@ -38,6 +38,8 @@ export function openCatalog(path) {
     CREATE INDEX IF NOT EXISTS cues_clock_time ON cues(clock_time);
     CREATE INDEX IF NOT EXISTS cues_recording ON cues(recording_id);`);
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='days_of_week'))db.exec('ALTER TABLE youtube_cues ADD COLUMN days_of_week TEXT');
+  if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='playable'))db.exec('ALTER TABLE youtube_cues ADD COLUMN playable INTEGER NOT NULL DEFAULT 0');
+  if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='lyric_excerpt'))db.exec('ALTER TABLE youtube_cues ADD COLUMN lyric_excerpt TEXT');
   return db;
 }
 export function importCandidate(db,candidate) {

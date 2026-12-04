@@ -1,8 +1,9 @@
 import type { Entry } from './clock.ts';
+import { CONFIRMED_VIDEO_ENTRIES } from './confirmed-videos.ts';
 
 // Official artist uploads found through search. Captions give line-level,
 // rounded timings, not verified word boundaries; these remain adjustable.
-export const FEATURED_VIDEO_ENTRIES:Entry[]=[
+export const ORIGINAL_FEATURED_VIDEO_ENTRIES:Entry[]=[
  {id:'gimme-gimme-gimme',title:'Gimme! Gimme! Gimme! (A Man After Midnight)',artist:'ABBA',
   lyric:'Half past twelve',time:'00:30',twiceDaily:false,videoId:'XEjLoHdbVeE',lyricSeconds:36,youtubeLyricSeconds:37.5,enabled:true,source:'youtube',verified:false},
  {id:'breathe-2am',title:'Breathe (2 AM)',artist:'Anna Nalick',
@@ -14,6 +15,8 @@ export const FEATURED_VIDEO_ENTRIES:Entry[]=[
  {id:'piano-man',title:'Piano Man',artist:'Billy Joel',
   lyric:"It's nine o'clock on a Saturday",time:'21:00',twiceDaily:false,daysOfWeek:[6],videoId:'gxEPV4kolz0',lyricSeconds:30,youtubeLyricSeconds:32,enabled:true,source:'youtube',verified:false},
 ];
+// Existing defaults keep priority when a new song shares their clock time.
+export const FEATURED_VIDEO_ENTRIES:Entry[]=[...CONFIRMED_VIDEO_ENTRIES,...ORIGINAL_FEATURED_VIDEO_ENTRIES];
 export const FEATURED_VIDEO_PACK_KEY='featured-videos.v1';
 
 // Corrections from Ryder's TV/listening test. Replace only the old defaults.

@@ -1,4 +1,5 @@
-import { calibrateFeaturedVideos, FEATURED_VIDEO_ENTRIES, FEATURED_VIDEO_PACK_KEY } from "./featured-videos.ts";
+import { calibrateFeaturedVideos, ORIGINAL_FEATURED_VIDEO_ENTRIES, FEATURED_VIDEO_PACK_KEY } from "./featured-videos.ts";
+import { CONFIRMED_VIDEO_ENTRIES } from './confirmed-videos.ts';
 import { openMusicDatabase } from "./audio-store.ts";
 import { validEntry, type Entry } from "./clock.ts";
 import { validCandidate, type Candidate } from "./lyrics.ts";
@@ -55,17 +56,21 @@ export async function loadEntries(legacy: string | null, initial: Entry[]): Prom
 }
 /** Install requested videos once, without replacing saved choices or audio. */
 export async function installFeaturedVideos(entries:Entry[]):Promise<Entry[]> {
-  if(await readSetting(FEATURED_VIDEO_PACK_KEY)===true)return entries;
+  const original=await installVideoPack(entries,ORIGINAL_FEATURED_VIDEO_ENTRIES,FEATURED_VIDEO_PACK_KEY);
+  return installVideoPack(original,CONFIRMED_VIDEO_ENTRIES,'confirmed-videos.v1');
+}
+async function installVideoPack(entries:Entry[],videos:Entry[],key:string):Promise<Entry[]> {
+  if(await readSetting(key)===true)return entries;
   const normalize=(value:string)=>value.toLowerCase().replace(/\([^)]*\)/g,'').replace(/\bthe\b/g,'').replace(/[^a-z0-9]/g,'');
-  const additions=FEATURED_VIDEO_ENTRIES.filter(video=>!entries.some(entry=>entry.id===video.id||entry.videoId===video.videoId
-    ||normalize(entry.title)===normalize(video.title)&&normalize(entry.artist)===normalize(video.artist)));
+  const additions=videos.filter(video=>!entries.some(entry=>entry.id===video.id
+    ||entry.time===video.time&&normalize(entry.title)===normalize(video.title)&&normalize(entry.artist)===normalize(video.artist)));
   // Existing choices come last so they retain priority at occupied clock times.
   const merged=[...additions,...entries];
   if(merged.length>1000||!merged.every(validEntry))throw Error('The song collection cannot accept these videos.');
   const db=await openMusicDatabase();
   try{await new Promise<void>((resolve,reject)=>{
     const tx=db.transaction('settings','readwrite');const settings=tx.objectStore('settings');
-    settings.put(merged,'entries');settings.put(true,FEATURED_VIDEO_PACK_KEY);
+    settings.put(merged,'entries');settings.put(true,key);
     tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });}finally{db.close();}
   return merged;

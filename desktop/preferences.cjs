@@ -1,9 +1,19 @@
 const STYLES = ['classic', 'midnight', 'heritage', 'minimal'];
 const ORIGIN = 'https://dev.ryder.musicclock.desktop';
 const pages = new Set([ORIGIN + '/clock', ORIGIN + '/settings']);
+const ORIGINAL_SONG_IDS=['need-you-now','gimme-gimme-gimme','breathe-2am','3am-matchbox-twenty','manic-monday','piano-man'];
 function trustedPage(url) { return pages.has(url); }
 function defaults(entries) {
-  return {musicEnabled:true, volume:65, windowSize:320, style:'classic', ticking:true, alwaysOnTop:true, entries};
+  return {musicEnabled:true, volume:65, windowSize:320, style:'classic', ticking:true, alwaysOnTop:true, entries, bundledSongIds:entries.map(e=>e.id)};
+}
+function migratePreferences(saved,songs) {
+  const known=new Set(Array.isArray(saved.bundledSongIds)?saved.bundledSongIds:ORIGINAL_SONG_IDS);
+  const entries=saved.entries.map(song=>{
+    const preset=songs.find(s=>s.id===song.id&&s.videoId===song.videoId);
+    return song.daysOfWeek===undefined&&preset?.daysOfWeek?{...song,daysOfWeek:preset.daysOfWeek}:song;
+  });
+  const additions=songs.filter(song=>!known.has(song.id)&&!entries.some(e=>e.id===song.id));
+  return {...saved,entries:[...additions,...entries],bundledSongIds:songs.map(s=>s.id)};
 }
 function validSong(song) {
   return song && ['id','title','artist','lyric'].every(k=>typeof song[k]==='string' && song[k].length>0 && song[k].length<=200)
@@ -40,4 +50,4 @@ function circleShape(size) {
     return {x,y,width:Math.max(1,size-2*x),height:1};
   });
 }
-module.exports={ORIGIN,STYLES,trustedPage,defaults,validPreferences,patchPreferences,circleShape};
+module.exports={ORIGIN,STYLES,trustedPage,defaults,migratePreferences,validPreferences,patchPreferences,circleShape};

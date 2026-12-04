@@ -19,7 +19,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=-CmadmM5cOk",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:30. Album timestamps remain separate. Embedded playback still needs checking."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:30. Album timestamps remain separate. Embedded playback still needs checking.",
+      "playable": true
     },
     {
       "id": "gimme-gimme-gimme",
@@ -34,12 +35,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "Half past twelve",
       "sourceUrl": "https://www.youtube.com/watch?v=XEjLoHdbVeE",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts."
+      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "playable": true
     },
     {
       "id": "five-oclock-somewhere",
@@ -59,7 +61,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=BPCjC543llU",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the half-past-twelve phrase at 0:47 and explicitly chose 00:30 (AM). The album reference remains at its original 12:30; it is provenance, not the schedule. No 17:00 cue is configured."
+      "notes": "Ryder confirmed the half-past-twelve phrase at 0:47 and explicitly chose 00:30 (AM). The album reference remains at its original 12:30; it is provenance, not the schedule. No 17:00 cue is configured.",
+      "playable": true
     },
     {
       "id": "need-you-now",
@@ -74,12 +77,34 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "It’s a quarter after one",
       "sourceUrl": "https://www.youtube.com/watch?v=eM213aMKTHg",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts."
+      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "playable": true
+    },
+    {
+      "id": "last-kiss-taylor-swift",
+      "title": "Last Kiss",
+      "artist": "Taylor Swift",
+      "clockTime": "01:58",
+      "twiceDaily": false,
+      "videoId": "idWma942CUI",
+      "uploadKind": "lyric-video",
+      "youtubeLyricMs": null,
+      "timingStatus": "pending",
+      "referenceCueId": "lrclib-3844066-32160-0158",
+      "referenceRecordingId": "lrclib-3844066",
+      "referenceLyricMs": 32160,
+      "lyric": "Lit through the darkness at 1:58",
+      "sourceUrl": "https://www.youtube.com/watch?v=idWma942CUI",
+      "timingSourceUrl": null,
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": false,
+      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 25s is navigation only, not a lyric cue. Taylor’s Version lyric video; do not reuse the original recording timestamp.",
+      "playable": false
     },
     {
       "id": "breathe-2am",
@@ -94,12 +119,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "2 AM and I'm still awake",
       "sourceUrl": "https://www.youtube.com/watch?v=FcvXr-9XtgA",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts."
+      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "playable": true
     },
     {
       "id": "gin-and-juice-2am",
@@ -119,7 +145,71 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:22. Album timestamps remain separate. Embedded playback still needs checking."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:22. Album timestamps remain separate. Embedded playback still needs checking.",
+      "playable": true
+    },
+    {
+      "id": "enchanted-taylor-swift",
+      "title": "Enchanted",
+      "artist": "Taylor Swift",
+      "clockTime": "02:00",
+      "twiceDaily": false,
+      "videoId": "igIfiqqVHtA",
+      "uploadKind": "lyric-video",
+      "youtubeLyricMs": null,
+      "timingStatus": "pending",
+      "referenceCueId": "lrclib-7038420-97690-0200",
+      "referenceRecordingId": "lrclib-7038420",
+      "referenceLyricMs": 97690,
+      "lyric": "2 a.m., who do you love?",
+      "sourceUrl": "https://www.youtube.com/watch?v=igIfiqqVHtA",
+      "timingSourceUrl": null,
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": false,
+      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 120s is navigation only, not a lyric cue. Taylor’s Version lyric video; do not reuse the original recording timestamp.",
+      "playable": false
+    },
+    {
+      "id": "i-wish-you-would-taylor-swift",
+      "title": "I Wish You Would",
+      "artist": "Taylor Swift",
+      "clockTime": "02:00",
+      "twiceDaily": false,
+      "videoId": "89aQIli8aVU",
+      "uploadKind": "lyric-video",
+      "youtubeLyricMs": null,
+      "timingStatus": "pending",
+      "referenceCueId": "lrclib-8177306-8990-0200",
+      "referenceRecordingId": "lrclib-8177306",
+      "referenceLyricMs": 8990,
+      "lyric": "It's 2:00 a.m. in your car",
+      "sourceUrl": "https://www.youtube.com/watch?v=89aQIli8aVU",
+      "timingSourceUrl": null,
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": false,
+      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 3s is navigation only, not a lyric cue. Taylor’s Version lyric video; do not reuse the original recording timestamp.",
+      "playable": false
+    },
+    {
+      "id": "chicago-freestyle-drake",
+      "title": "Chicago Freestyle",
+      "artist": "Drake feat. Giveon",
+      "clockTime": "02:30",
+      "twiceDaily": false,
+      "videoId": "p9pf5EyOgcs",
+      "uploadKind": "official-audio",
+      "youtubeLyricMs": null,
+      "timingStatus": "pending",
+      "referenceCueId": null,
+      "referenceRecordingId": null,
+      "referenceLyricMs": null,
+      "lyric": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=p9pf5EyOgcs",
+      "timingSourceUrl": null,
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": true,
+      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 0s is navigation only, not a lyric cue. Choose AM/PM as well. ",
+      "playable": false
     },
     {
       "id": "mine-taylor-swift",
@@ -139,7 +229,29 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=XPBwXKgDTdE",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 2:22. Album timestamps remain separate. Embedded playback still needs checking."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 2:22. Album timestamps remain separate. Embedded playback still needs checking.",
+      "playable": true
+    },
+    {
+      "id": "3am-eminem",
+      "title": "3 a.m.",
+      "artist": "Eminem",
+      "clockTime": "03:00",
+      "twiceDaily": false,
+      "videoId": "hAuo8IOFNuE",
+      "uploadKind": "music-video",
+      "youtubeLyricMs": null,
+      "timingStatus": "pending",
+      "referenceCueId": null,
+      "referenceRecordingId": null,
+      "referenceLyricMs": null,
+      "lyric": null,
+      "sourceUrl": "https://www.youtube.com/watch?v=hAuo8IOFNuE",
+      "timingSourceUrl": null,
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": false,
+      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 0s is navigation only, not a lyric cue. ",
+      "playable": false
     },
     {
       "id": "3am-matchbox-twenty",
@@ -154,12 +266,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "It's 3 AM, I must be lonely",
       "sourceUrl": "https://www.youtube.com/watch?v=C-Naa1HXeDQ",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts."
+      "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "playable": true
     },
     {
       "id": "4-in-the-morning",
@@ -179,7 +292,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=_OLUSELxFok",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the time phrase at 1:34 in this upload; replaces the 1:32 caption estimate."
+      "notes": "Ryder confirmed the time phrase at 1:34 in this upload; replaces the 1:32 caption estimate.",
+      "playable": true
     },
     {
       "id": "famous-blue-raincoat",
@@ -199,7 +313,29 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=ohk3DP5fMCg",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "English video captions place the opening line at 0:25. Rounded line start, not a verified word boundary."
+      "notes": "English video captions place the opening line at 0:25. Rounded line start, not a verified word boundary.",
+      "playable": false
+    },
+    {
+      "id": "sober-pink",
+      "title": "Sober",
+      "artist": "P!nk",
+      "clockTime": "04:00",
+      "twiceDaily": false,
+      "videoId": "nJ3ZM8FDBlg",
+      "uploadKind": "music-video",
+      "youtubeLyricMs": null,
+      "timingStatus": "pending",
+      "referenceCueId": "lrclib-7503142-14130-0400",
+      "referenceRecordingId": "lrclib-7503142",
+      "referenceLyricMs": 14130,
+      "lyric": "I don't wanna be that call at four o'clock in the mornin'",
+      "sourceUrl": "https://www.youtube.com/watch?v=nJ3ZM8FDBlg",
+      "timingSourceUrl": null,
+      "checkedAt": "2026-12-04",
+      "timeNeedsReview": false,
+      "notes": "Official artist upload found for Ryder to review. Exact video timestamp is unconfirmed; suggested review jump 5s is navigation only, not a lyric cue. ",
+      "playable": false
     },
     {
       "id": "5-oclock-t-pain",
@@ -219,7 +355,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=noLrCDzAp5M",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:07. Album timestamps remain separate. Embedded playback still needs checking. Select the first refrain; the seven-second source intro limits pre-roll."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:07. Album timestamps remain separate. Embedded playback still needs checking. Select the first refrain; the seven-second source intro limits pre-roll.",
+      "playable": true
     },
     {
       "id": "5-15-the-who",
@@ -239,7 +376,8 @@
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Ryder reported previous upload x8RwPNEmslw unavailable. Replacement: official Universal/Polydor 1973 Quadrophenia upload, released on YouTube in 2018. Replacement availability, lyric timestamp and AM/PM need confirmation; do not reuse the old estimate as a video cue."
+      "notes": "Ryder reported previous upload x8RwPNEmslw unavailable. Replacement: official Universal/Polydor 1973 Quadrophenia upload, released on YouTube in 2018. Replacement availability, lyric timestamp and AM/PM need confirmation; do not reuse the old estimate as a video cue.",
+      "playable": false
     },
     {
       "id": "gin-and-juice-6am",
@@ -259,7 +397,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=fWCZse1iwE0",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:31. Album timestamps remain separate. Embedded playback still needs checking."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 1:31. Album timestamps remain separate. Embedded playback still needs checking.",
+      "playable": true
     },
     {
       "id": "manic-monday",
@@ -274,12 +413,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "Six o'clock already",
       "sourceUrl": "https://www.youtube.com/watch?v=SsmVgoXDq2w",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
       "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "playable": true,
       "daysOfWeek": [
         1
       ]
@@ -303,6 +443,7 @@
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
       "notes": "Ryder confirmed the lyric timestamp at 0:17 and the clock time is 07:00.",
+      "playable": true,
       "daysOfWeek": [
         5
       ]
@@ -320,12 +461,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "I woke up, it was seven",
       "sourceUrl": "https://www.youtube.com/watch?v=_GOR5gvQwDI",
       "timingSourceUrl": "https://www.youtube.com/watch?v=_GOR5gvQwDI",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Video identified by Ryder as Simple Plan — I’m Just a Kid. Ryder confirmed 0:06 and explicitly chose 07:00. The cue has only six seconds of source material before the lyric, so a future playback entry must clamp pre-roll to the beginning of the video."
+      "notes": "Video identified by Ryder as Simple Plan — I’m Just a Kid. Ryder confirmed 0:06 and explicitly chose 07:00. The cue has only six seconds of source material before the lyric, so a future playback entry must clamp pre-roll to the beginning of the video.",
+      "playable": true
     },
     {
       "id": "8-05-moby-grape",
@@ -345,7 +487,8 @@
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "AM/PM needs choosing. Album line starts around 0:08.32; video timing and embed playback need checking."
+      "notes": "AM/PM needs choosing. Album line starts around 0:08.32; video timing and embed playback need checking.",
+      "playable": false
     },
     {
       "id": "9-to-5-dolly-parton",
@@ -360,12 +503,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "Working nine to five",
       "sourceUrl": "https://www.youtube.com/watch?v=UbxUSsFXYo4",
       "timingSourceUrl": "https://www.youtube.com/watch?v=UbxUSsFXYo4",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the lyric timestamp at 0:29 for 09:00 specifically. No 17:00 cue is configured."
+      "notes": "Ryder confirmed the lyric timestamp at 0:29 for 09:00 specifically. No 17:00 cue is configured.",
+      "playable": true
     },
     {
       "id": "10-35-tiesto",
@@ -385,7 +529,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=EXIWlRrkjKE",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Ryder confirmed the time phrase at 0:19 in this upload. AM/PM still needs choosing; album timing is unchanged."
+      "notes": "Ryder confirmed the time phrase at 0:19 in this upload. AM/PM still needs choosing; album timing is unchanged.",
+      "playable": false
     },
     {
       "id": "11-11-arkells",
@@ -405,7 +550,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=cHcQiEqjtzs",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Video supplied by Ryder, who confirmed the time phrase at 0:49. AM/PM needs choosing. Separate song from Rufus Wainwright’s 11:11; no matching album lyric cue has been imported."
+      "notes": "Video supplied by Ryder, who confirmed the time phrase at 0:49. AM/PM needs choosing. Separate song from Rufus Wainwright’s 11:11; no matching album lyric cue has been imported.",
+      "playable": false
     },
     {
       "id": "11-11-rufus",
@@ -425,7 +571,8 @@
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Morning lyric. Album line starts around 0:20.49; video timing and embed playback need checking."
+      "notes": "Morning lyric. Album line starts around 0:20.49; video timing and embed playback need checking.",
+      "playable": false
     },
     {
       "id": "all-i-wanna-do-sheryl-crow",
@@ -446,6 +593,7 @@
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
       "notes": "Ryder confirmed the exact-video lyric timestamp at 0:39. Album timestamps remain separate. Embedded playback still needs checking. Tuesday at noon only, as requested.",
+      "playable": true,
       "daysOfWeek": [
         2
       ]
@@ -468,7 +616,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=J4j2Et6QtRA",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:36. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:36. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing.",
+      "playable": false
     },
     {
       "id": "trap-queen-fetty-wap",
@@ -483,12 +632,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "Seventeen thirty-eight",
       "sourceUrl": "https://www.youtube.com/watch?v=i_kF4zLNKio",
       "timingSourceUrl": "https://www.youtube.com/watch?v=i_kF4zLNKio",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder supplied this video and confirmed the spoken 1738 tag at 0:17, explicitly mapping it to 17:38 on the clock. This is a requested playful time mapping, not an inferred literal time lyric. Embedded playback still needs checking."
+      "notes": "Ryder supplied this video and confirmed the spoken 1738 tag at 0:17, explicitly mapping it to 17:38 on the clock. This is a requested playful time mapping, not an inferred literal time lyric. Embedded playback still needs checking.",
+      "playable": true
     },
     {
       "id": "saturday-nights-alright",
@@ -509,6 +659,7 @@
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
       "notes": "Ryder confirmed the proposed 0:19 lyric timestamp. Scheduled at 19:00 from evening context; album cue is unchanged.",
+      "playable": true,
       "daysOfWeek": [
         6
       ]
@@ -531,7 +682,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=DIpQ4AZSAf8",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": true,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:34. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:34. Album timestamps remain separate. Embedded playback still needs checking. AM/PM needs choosing.",
+      "playable": false
     },
     {
       "id": "piano-man",
@@ -546,12 +698,13 @@
       "referenceCueId": null,
       "referenceRecordingId": null,
       "referenceLyricMs": null,
-      "lyric": null,
+      "lyric": "It's nine o'clock on a Saturday",
       "sourceUrl": "https://www.youtube.com/watch?v=gxEPV4kolz0",
       "timingSourceUrl": null,
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
       "notes": "Existing clock default, corrected through listening tests. See lib/featured-videos.ts and lib/clock.ts.",
+      "playable": true,
       "daysOfWeek": [
         6
       ]
@@ -574,7 +727,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=Vjw92oUduEM",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:51. Album timestamps remain separate. Embedded playback still needs checking."
+      "notes": "Ryder confirmed the exact-video lyric timestamp at 0:51. Album timestamps remain separate. Embedded playback still needs checking.",
+      "playable": true
     },
     {
       "id": "2-minutes-to-midnight",
@@ -594,7 +748,8 @@
       "timingSourceUrl": "https://www.youtube.com/watch?v=9qbRHY1l0vc",
       "checkedAt": "2026-12-04",
       "timeNeedsReview": false,
-      "notes": "Ryder confirmed the time phrase at 1:16 in this upload. Target time is 23:58."
+      "notes": "Ryder confirmed the time phrase at 1:16 in this upload. Target time is 23:58.",
+      "playable": true
     }
   ]
 }

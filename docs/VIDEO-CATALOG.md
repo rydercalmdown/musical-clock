@@ -93,3 +93,20 @@ research imports preserve an existing listening correction for the same
 upload. To refine an already listening-corrected cue, update its SQLite row
 as well as the seed: research imports intentionally do not overwrite reviewed
 database timing. A replacement upload requires new timing. Album cues are untouched.
+
+## Playable confirmed collection
+
+`youtube_cues.playable` marks cues with listening-confirmed video timings and
+settled clock schedules. `npm run catalog:videos` generates
+`lib/confirmed-videos.ts` from those SQLite rows for browser and desktop builds.
+The six legacy defaults retain their original IDs and calibration migrations.
+The additional collection currently contains 14 songs / 15 cues; Gin and Juice
+has separate 2 AM and 6 AM cues. Ambiguous AM/PM choices and caption estimates
+stay in the research catalog. Store short lyric excerpts in seed `lyric` when
+there is no linked lyric-reference cue.
+
+Browser and desktop upgrades add new songs once, preserving toggles, custom
+cue corrections, and removals. At shared clock times, existing saved choices
+retain priority; individual Demo buttons can play each song. Calendar-specific
+new defaults follow daily new defaults so Friday wins its 7 AM slot on Fridays.
+No later desktop release is published automatically.

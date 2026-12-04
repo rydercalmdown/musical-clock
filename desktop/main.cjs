@@ -2,7 +2,7 @@ const {app,BrowserWindow,Menu,Tray,ipcMain,net,session,nativeImage}=require('ele
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
-const {ORIGIN,trustedPage,defaults,validPreferences,patchPreferences,circleShape}=require('./preferences.cjs');
+const {ORIGIN,trustedPage,defaults,migratePreferences,validPreferences,patchPreferences,circleShape}=require('./preferences.cjs');
 let clock,settingsWindow,tray,preferences,ready=false,playerReady=false,status='Starting clock…',quitting=false;
 const resources=path.join(__dirname,'resources');
 const prefsPath=()=>path.join(app.getPath('userData'),'preferences.json');
@@ -60,10 +60,7 @@ else {
     const songs=JSON.parse(fs.readFileSync(path.join(resources,'songs.json'),'utf8'));
     preferences=defaults(songs);
     try {const saved=JSON.parse(fs.readFileSync(prefsPath(),'utf8'));if(validPreferences(saved)){
-      preferences=saved;preferences.entries=preferences.entries.map(song=>{
-        const preset=songs.find(s=>s.id===song.id&&s.videoId===song.videoId);
-        return song.daysOfWeek===undefined&&preset?.daysOfWeek?{...song,daysOfWeek:preset.daysOfWeek}:song;
-      });
+      preferences=migratePreferences(saved,songs);
     }}catch{/* First launch or unreadable preferences: keep packaged defaults. */}
     const html=fs.readFileSync(path.join(resources,'clock.html'),'utf8');
     const hashes=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+crypto.createHash('sha256').update(m[1]).digest('base64')+"'");

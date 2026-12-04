@@ -28,6 +28,7 @@ struct ClockPreferences: Codable {
     var ticking = true
     var alwaysOnTop = true
     var entries: [ClockSong]
+    var bundledSongIds: [String]?
 }
 @MainActor
 final class ClockModel: ObservableObject {
@@ -51,8 +52,12 @@ final class ClockModel: ObservableObject {
                 if copy.daysOfWeek == nil, let preset = packaged.first(where: { $0.id == song.id && $0.videoId == song.videoId }) { copy.daysOfWeek = preset.daysOfWeek }
                 return copy
             }
+            let known = Set(restored.bundledSongIds ?? ["need-you-now", "gimme-gimme-gimme", "breathe-2am", "3am-matchbox-twenty", "manic-monday", "piano-man"])
+            let existing = Set(restored.entries.map { $0.id })
+            restored.entries = packaged.filter { !known.contains($0.id) && !existing.contains($0.id) } + restored.entries
+            restored.bundledSongIds = packaged.map { $0.id }
             settings = restored
-        } else { settings = ClockPreferences(entries: defaults) }
+        } else { settings = ClockPreferences(entries: defaults, bundledSongIds: defaults.map { $0.id }) }
     }
     static func valid(_ value: ClockPreferences) -> Bool {
         value.volume.isFinite && (0...100).contains(value.volume) && value.windowSize.isFinite && (260...800).contains(value.windowSize) && !value.entries.isEmpty && value.entries.count <= 1000 && value.entries.allSatisfy { song in

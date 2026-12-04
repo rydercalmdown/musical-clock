@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {FEATURED_VIDEO_ENTRIES,calibrateFeaturedVideos} from '../lib/featured-videos.ts';
+import {ORIGINAL_FEATURED_VIDEO_ENTRIES as FEATURED_VIDEO_ENTRIES,calibrateFeaturedVideos} from '../lib/featured-videos.ts';
 import {INITIAL_ENTRIES,validEntry,nextDebugCue} from '../lib/clock.ts';
 import {buildDebugSchedule} from '../lib/debug.ts';import {videoPlaybackPlan,videoWarmupSeconds} from '../lib/video-reveal.ts';
 test('all five official videos are enabled, have distinct clock times and allow the complete pre-roll',()=>{

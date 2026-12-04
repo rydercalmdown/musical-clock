@@ -62,8 +62,10 @@ storage. The native package scripts and Electron staging share this output root;
 Electron installers go in its `installers/` subdirectory. The packaging scripts
 read the version from `package.json`. Rebuild candidates after every song change.
 
-Only the six original playable defaults are currently bundled. Catalog research
-rows are not release-ready songs. Finish listening corrections, AM/PM choices,
+The published v1.4.0 installers include the six original playable defaults.
+The next source build includes 20 confirmed songs (21 cues), generated from the
+central catalog. Research rows with pending timings or AM/PM choices remain
+excluded. Finish listening corrections, AM/PM choices,
 embed playback checks, and saved-preference migration before promoting the new
 song set. Test install/uninstall, clock dragging/transparency, restart persistence,
 styles, music, every demo, and lyric alignment on all three operating systems.
