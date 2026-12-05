@@ -30,6 +30,48 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "comments-thursday-understanding-in-a-car-crash-0003",
+    "title": "Understanding in a Car Crash",
+    "artist": "Thursday",
+    "lyric": "twelve oh three",
+    "time": "00:03",
+    "twiceDaily": true,
+    "videoId": "Lrxk7wBSG_g",
+    "lyricSeconds": 110.097,
+    "youtubeLyricSeconds": 110.097,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-juice-newton-queen-of-hearts-0005",
+    "title": "Queen of Hearts",
+    "artist": "Juice Newton",
+    "lyric": "twelve oh five",
+    "time": "00:05",
+    "twiceDaily": false,
+    "videoId": "74HJld1nG1w",
+    "lyricSeconds": 17.18,
+    "youtubeLyricSeconds": 17.18,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-bastille-quarter-past-midnight-0015",
+    "title": "Quarter Past Midnight",
+    "artist": "Bastille",
+    "lyric": "quarter past midnight",
+    "time": "00:15",
+    "twiceDaily": false,
+    "videoId": "gjIe05MFmyE",
+    "lyricSeconds": 62.67,
+    "youtubeLyricSeconds": 62.67,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "five-oclock-somewhere",
     "title": "It’s Five O’Clock Somewhere",
     "artist": "Alan Jackson & Jimmy Buffett",
@@ -42,6 +84,34 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-the-band-camino-12-34-0034",
+    "title": "12:34",
+    "artist": "The Band CAMINO",
+    "lyric": "twelve thirty four",
+    "time": "00:34",
+    "twiceDaily": true,
+    "videoId": "RSSOw4JkHwM",
+    "lyricSeconds": 43.927,
+    "youtubeLyricSeconds": 43.927,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-they-might-be-giants-four-of-two-0156",
+    "title": "Four of Two",
+    "artist": "They Might Be Giants",
+    "lyric": "four minutes of two",
+    "time": "01:56",
+    "twiceDaily": true,
+    "videoId": "UxtoHMJ-glY",
+    "lyricSeconds": 20.1,
+    "youtubeLyricSeconds": 20.1,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
   },
   {
     "id": "last-kiss-taylor-swift",
@@ -114,6 +184,34 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "comments-ajr-3-o-clock-things-0300",
+    "title": "3 O'Clock Things",
+    "artist": "AJR",
+    "lyric": "its three am",
+    "time": "03:00",
+    "twiceDaily": false,
+    "videoId": "4OgyPJmTtuo",
+    "lyricSeconds": 68.45,
+    "youtubeLyricSeconds": 68.45,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-alyssa-grace-spilling-guts-0300",
+    "title": "spilling guts",
+    "artist": "Alyssa Grace",
+    "lyric": "three and youre drunk",
+    "time": "03:00",
+    "twiceDaily": true,
+    "videoId": "qA5mM3r0cBw",
+    "lyricSeconds": 110.42,
+    "youtubeLyricSeconds": 110.42,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "balanced-arctic-monkeys-high",
     "title": "Why'd You Only Call Me When You're High?",
     "artist": "Arctic Monkeys",
@@ -140,6 +238,104 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-halsey-3am-0300",
+    "title": "3am",
+    "artist": "Halsey",
+    "lyric": "its three am",
+    "time": "03:00",
+    "twiceDaily": false,
+    "videoId": "3ORIunjwHbk",
+    "lyricSeconds": 44.783,
+    "youtubeLyricSeconds": 44.783,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-waterparks-snow-globe-0300",
+    "title": "Snow Globe",
+    "artist": "Waterparks",
+    "lyric": "three am",
+    "time": "03:00",
+    "twiceDaily": false,
+    "videoId": "5uR66dNRVBg",
+    "lyricSeconds": 71.85,
+    "youtubeLyricSeconds": 71.85,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-jax-jones-breathe-0315",
+    "title": "Breathe",
+    "artist": "Jax Jones",
+    "lyric": "quarter after three",
+    "time": "03:15",
+    "twiceDaily": false,
+    "videoId": "K6sTNztQ0PY",
+    "lyricSeconds": 50.427,
+    "youtubeLyricSeconds": 50.427,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-blackstreet-no-diggity-0330",
+    "title": "No Diggity",
+    "artist": "Blackstreet",
+    "lyric": "around three thirty",
+    "time": "03:30",
+    "twiceDaily": true,
+    "videoId": "Ezu17qJeZfM",
+    "lyricSeconds": 234.41,
+    "youtubeLyricSeconds": 234.41,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-tinashe-shy-guy-0333",
+    "title": "Shy Guy",
+    "artist": "Tinashe",
+    "lyric": "three thirty three",
+    "time": "03:33",
+    "twiceDaily": true,
+    "videoId": "RR1oBB9oTQo",
+    "lyricSeconds": 16.83,
+    "youtubeLyricSeconds": 16.83,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-u2-unknown-caller-0333",
+    "title": "Unknown Caller",
+    "artist": "U2",
+    "lyric": "three thirty three",
+    "time": "03:33",
+    "twiceDaily": false,
+    "videoId": "6G2TDoyKYyQ",
+    "lyricSeconds": 125.81,
+    "youtubeLyricSeconds": 125.81,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-towa-bird-all-gone-0345",
+    "title": "All Gone",
+    "artist": "Towa Bird",
+    "lyric": "quarter to four",
+    "time": "03:45",
+    "twiceDaily": true,
+    "videoId": "uE-cZ2h0omg",
+    "lyricSeconds": 57.34,
+    "youtubeLyricSeconds": 57.34,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
   },
   {
     "id": "4-in-the-morning",
@@ -170,6 +366,48 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "comments-the-mowgli-s-4am-0400",
+    "title": "4am",
+    "artist": "The Mowgli's",
+    "lyric": "four am",
+    "time": "04:00",
+    "twiceDaily": false,
+    "videoId": "umPT0aa10PA",
+    "lyricSeconds": 40.493,
+    "youtubeLyricSeconds": 40.493,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-balu-brigada-4-25-0425",
+    "title": "4:25",
+    "artist": "Balu Brigada",
+    "lyric": "four twenty five",
+    "time": "04:25",
+    "twiceDaily": false,
+    "videoId": "TNANAq9aPwc",
+    "lyricSeconds": 81.04,
+    "youtubeLyricSeconds": 81.04,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-5-seconds-of-summer-you-don-t-go-to-parties-0500",
+    "title": "You Don't Go to Parties",
+    "artist": "5 Seconds of Summer",
+    "lyric": "its five am",
+    "time": "05:00",
+    "twiceDaily": false,
+    "videoId": "rCS40be66HA",
+    "lyricSeconds": 1.878,
+    "youtubeLyricSeconds": 1.878,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "balanced-george-michael",
     "title": "Spinning the Wheel",
     "artist": "George Michael",
@@ -196,6 +434,51 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-matt-wertz-5-19-0519",
+    "title": "5:19",
+    "artist": "Matt Wertz",
+    "lyric": "five nineteen",
+    "time": "05:19",
+    "twiceDaily": true,
+    "videoId": "HqI0DBoMgJU",
+    "lyricSeconds": 37.753,
+    "youtubeLyricSeconds": 37.753,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-dream-theater-6-00-0600",
+    "title": "6:00",
+    "artist": "Dream Theater",
+    "lyric": "six oclock on a christmas morning",
+    "time": "06:00",
+    "twiceDaily": false,
+    "videoId": "ElgXCB4exGU",
+    "lyricSeconds": 44.957,
+    "youtubeLyricSeconds": 44.957,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "datesOfYear": [
+      "12-25"
+    ]
+  },
+  {
+    "id": "comments-george-michael-spinning-the-wheel-0600",
+    "title": "Spinning the Wheel",
+    "artist": "George Michael",
+    "lyric": "six oclock in the morning",
+    "time": "06:00",
+    "twiceDaily": false,
+    "videoId": "pDzm6AOjcU4",
+    "lyricSeconds": 166.033,
+    "youtubeLyricSeconds": 166.033,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
   },
   {
     "id": "balanced-sheryl-crow",
@@ -226,6 +509,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "comments-naika-6-45-0645",
+    "title": "6:45",
+    "artist": "Naika",
+    "lyric": "its six forty five",
+    "time": "06:45",
+    "twiceDaily": true,
+    "videoId": "fBOS8_J8W1c",
+    "lyricSeconds": 46.12,
+    "youtubeLyricSeconds": 46.12,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "11am-incubus-7am",
     "title": "11 am",
     "artist": "Incubus",
@@ -252,6 +549,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-bloc-party-waiting-for-the-7-18-0718",
+    "title": "Waiting for the 7.18",
+    "artist": "Bloc Party",
+    "lyric": "waiting for the seven eighteen",
+    "time": "07:18",
+    "twiceDaily": false,
+    "videoId": "WlMC2MuV9Q4",
+    "lyricSeconds": 20.973,
+    "youtubeLyricSeconds": 20.973,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
   },
   {
     "id": "commander-kelly-rowland",
@@ -352,6 +663,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": false
   },
   {
+    "id": "comments-kanye-west-saint-pablo-0908",
+    "title": "Saint Pablo",
+    "artist": "Kanye West",
+    "lyric": "nine oh eight",
+    "time": "09:08",
+    "twiceDaily": true,
+    "videoId": "ppsTjmgTncM",
+    "lyricSeconds": 3.669,
+    "youtubeLyricSeconds": 3.669,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "balanced-norah-jones",
     "title": "Sunrise",
     "artist": "Norah Jones",
@@ -380,6 +705,23 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": true
   },
   {
+    "id": "comments-sabrina-carpenter-emails-i-can-t-send-1015",
+    "title": "emails i can't send",
+    "artist": "Sabrina Carpenter",
+    "lyric": "ten fifteen",
+    "time": "10:15",
+    "twiceDaily": true,
+    "videoId": "5pu0g_xyJKY",
+    "lyricSeconds": 13.73,
+    "youtubeLyricSeconds": 13.73,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "datesOfYear": [
+      "10-13"
+    ]
+  },
+  {
     "id": "10-20-am-spoon",
     "title": "10:20 AM",
     "artist": "Spoon",
@@ -392,6 +734,62 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-incubus-11am-1100",
+    "title": "11 am",
+    "artist": "Incubus",
+    "lyric": "eleven am",
+    "time": "11:00",
+    "twiceDaily": false,
+    "videoId": "w2oqoER6bkM",
+    "lyricSeconds": 101.887,
+    "youtubeLyricSeconds": 101.887,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-ben-barnes-11-11-1111",
+    "title": "11:11",
+    "artist": "Ben Barnes",
+    "lyric": "eleven minutes past eleven",
+    "time": "11:11",
+    "twiceDaily": true,
+    "videoId": "iAO5DIiXAl8",
+    "lyricSeconds": 2.39,
+    "youtubeLyricSeconds": 2.39,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-conan-gray-eleven-eleven-1111",
+    "title": "Eleven Eleven",
+    "artist": "Conan Gray",
+    "lyric": "eleven eleven",
+    "time": "11:11",
+    "twiceDaily": true,
+    "videoId": "FLLVJY6gojQ",
+    "lyricSeconds": 58.573,
+    "youtubeLyricSeconds": 58.573,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-the-band-camino-12-34-1111",
+    "title": "12:34",
+    "artist": "The Band CAMINO",
+    "lyric": "eleven eleven",
+    "time": "11:11",
+    "twiceDaily": true,
+    "videoId": "RSSOw4JkHwM",
+    "lyricSeconds": 61.51,
+    "youtubeLyricSeconds": 61.51,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
   },
   {
     "id": "big-iron-marty-robbins",
@@ -487,6 +885,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "videoId": "d1YP7u1wTnA",
     "lyricSeconds": 39.49,
     "youtubeLyricSeconds": 39.49,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-harry-styles-she-0132",
+    "title": "She",
+    "artist": "Harry Styles",
+    "lyric": "one thirty two",
+    "time": "13:32",
+    "twiceDaily": false,
+    "videoId": "CCHP8uLy7iU",
+    "lyricSeconds": 51.707,
+    "youtubeLyricSeconds": 51.707,
     "enabled": true,
     "source": "youtube",
     "verified": false
@@ -646,6 +1058,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": false
   },
   {
+    "id": "comments-the-kinks-a-well-respected-man-1730",
+    "title": "A Well Respected Man",
+    "artist": "The Kinks",
+    "lyric": "at five thirty",
+    "time": "17:30",
+    "twiceDaily": false,
+    "videoId": "N8LFXEfbxdw",
+    "lyricSeconds": 10.161,
+    "youtubeLyricSeconds": 10.161,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "trap-queen-fetty-wap",
     "title": "Trap Queen",
     "artist": "Fetty Wap",
@@ -744,6 +1170,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": false
   },
   {
+    "id": "comments-tony-bennett-firefly-2000",
+    "title": "Firefly",
+    "artist": "Tony Bennett",
+    "lyric": "eight pm",
+    "time": "20:00",
+    "twiceDaily": false,
+    "videoId": "ItfDPIvZKGU",
+    "lyricSeconds": 16.04,
+    "youtubeLyricSeconds": 16.04,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "balanced-bruce-springsteen",
     "title": "Highway Patrolman",
     "artist": "Bruce Springsteen",
@@ -767,6 +1207,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "videoId": "AvCM3tPSHio",
     "lyricSeconds": 51.52,
     "youtubeLyricSeconds": 51.52,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-robbie-williams-mixed-signals-2100",
+    "title": "Mixed Signals",
+    "artist": "Robbie Williams",
+    "lyric": "at nine",
+    "time": "21:00",
+    "twiceDaily": false,
+    "videoId": "NZXgeT7yRmk",
+    "lyricSeconds": 9.157,
+    "youtubeLyricSeconds": 9.157,
     "enabled": true,
     "source": "youtube",
     "verified": false
@@ -814,6 +1268,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": false
   },
   {
+    "id": "comments-waterparks-funeral-grey-2300",
+    "title": "Funeral Grey",
+    "artist": "Waterparks",
+    "lyric": "eleven pm",
+    "time": "23:00",
+    "twiceDaily": false,
+    "videoId": "ikSt7Wiu4AE",
+    "lyricSeconds": 6.381,
+    "youtubeLyricSeconds": 6.381,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
     "id": "jumpin-jumpin-destinys-child",
     "title": "Jumpin’ Jumpin’",
     "artist": "Destiny’s Child",
@@ -826,6 +1294,20 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-rachel-chinouriri-23-42-2342",
+    "title": "23:42",
+    "artist": "Rachel Chinouriri",
+    "lyric": "twenty three forty two",
+    "time": "23:42",
+    "twiceDaily": false,
+    "videoId": "0U1OXv1LVMY",
+    "lyricSeconds": 23.38,
+    "youtubeLyricSeconds": 23.38,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
   },
   {
     "id": "balanced-boys-like-girls",
@@ -854,6 +1336,51 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "enabled": true,
     "source": "youtube",
     "verified": true
+  },
+  {
+    "id": "comments-lady-gaga-the-beast-2359",
+    "title": "The Beast",
+    "artist": "Lady Gaga",
+    "lyric": "eleven fifty nine",
+    "time": "23:59",
+    "twiceDaily": false,
+    "videoId": "GMIIpxW-7Zw",
+    "lyricSeconds": 45.187,
+    "youtubeLyricSeconds": 45.187,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-mcbusted-23-59-2359",
+    "title": "23:59",
+    "artist": "McBusted",
+    "lyric": "twenty three fifty nine",
+    "time": "23:59",
+    "twiceDaily": false,
+    "videoId": "GPgl08u1kcY",
+    "lyricSeconds": 90.813,
+    "youtubeLyricSeconds": 90.813,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false
+  },
+  {
+    "id": "comments-etham-12-45-0045",
+    "title": "12:45",
+    "artist": "Etham",
+    "lyric": "its twelve forty five",
+    "time": "00:45",
+    "twiceDaily": true,
+    "videoId": "GhWnG7YhcEE",
+    "lyricSeconds": 5.444,
+    "youtubeLyricSeconds": 5.444,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "daysOfWeek": [
+      2
+    ]
   },
   {
     "id": "balanced-the-beatles",
@@ -907,6 +1434,23 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     ]
   },
   {
+    "id": "comments-freya-skye-why-d-you-have-to-call-0902",
+    "title": "why'd you have to call",
+    "artist": "Freya Skye",
+    "lyric": "nine oh two on a thursday",
+    "time": "09:02",
+    "twiceDaily": true,
+    "videoId": "75o0FuwCdaA",
+    "lyricSeconds": 105.487,
+    "youtubeLyricSeconds": 105.487,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "daysOfWeek": [
+      4
+    ]
+  },
+  {
     "id": "all-i-wanna-do-sheryl-crow",
     "title": "All I Wanna Do",
     "artist": "Sheryl Crow",
@@ -924,6 +1468,23 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     ]
   },
   {
+    "id": "comments-tame-impala-past-life-1230",
+    "title": "Past Life",
+    "artist": "Tame Impala",
+    "lyric": "twelve thirty",
+    "time": "12:30",
+    "twiceDaily": false,
+    "videoId": "MtPu-fujy5I",
+    "lyricSeconds": 19.05,
+    "youtubeLyricSeconds": 19.05,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "daysOfWeek": [
+      4
+    ]
+  },
+  {
     "id": "baz-1600",
     "title": "Everybody's Free (To Wear Sunscreen)",
     "artist": "Baz Luhrmann",
@@ -938,6 +1499,26 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": false,
     "daysOfWeek": [
       2
+    ]
+  },
+  {
+    "id": "comments-ride-the-cyclone-the-uranium-suite-1819",
+    "title": "The Uranium Suite",
+    "artist": "Ride the Cyclone World Premiere Cast",
+    "lyric": "six nineteen",
+    "time": "18:19",
+    "twiceDaily": false,
+    "videoId": "_9M6SVv2J8E",
+    "lyricSeconds": 108.53,
+    "youtubeLyricSeconds": 108.53,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "daysOfWeek": [
+      1
+    ],
+    "datesOfYear": [
+      "09-14"
     ]
   },
   {
@@ -989,6 +1570,23 @@ export const CONFIRMED_VIDEO_ENTRIES: Entry[] = [
     "verified": false,
     "daysOfWeek": [
       2
+    ]
+  },
+  {
+    "id": "comments-the-cure-10-15-saturday-night-2215",
+    "title": "10:15 Saturday Night",
+    "artist": "The Cure",
+    "lyric": "ten fifteen on a saturday night",
+    "time": "22:15",
+    "twiceDaily": false,
+    "videoId": "z4Vs_kMZEzs",
+    "lyricSeconds": 44.4,
+    "youtubeLyricSeconds": 44.4,
+    "enabled": true,
+    "source": "youtube",
+    "verified": false,
+    "daysOfWeek": [
+      6
     ]
   }
 ];

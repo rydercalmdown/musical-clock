@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openCatalog } from './catalog-db.mjs';
-import { INITIAL_ENTRIES, validDaysOfWeek } from '../lib/clock.ts';
+import { INITIAL_ENTRIES, validDaysOfWeek, validDatesOfYear } from '../lib/clock.ts';
 import { ORIGINAL_FEATURED_VIDEO_ENTRIES } from '../lib/featured-videos.ts';
 import { updateReadmeSongs } from './readme-songs.mjs';
 
@@ -15,10 +15,11 @@ export function saveVideoMatch(db, match) {
       || (match.youtubeLyricMs !== null && (!Number.isSafeInteger(match.youtubeLyricMs) || match.youtubeLyricMs < 0))
       || (match.timingStatus !== 'pending' && match.youtubeLyricMs === null)
       || (match.daysOfWeek!==undefined&&!validDaysOfWeek(match.daysOfWeek))
+      || (match.datesOfYear!==undefined&&!validDatesOfYear(match.datesOfYear))
       || (match.lyric!==undefined&&(typeof match.lyric!=='string'||!match.lyric.trim()||match.lyric.length>200))) throw Error(`Invalid video match: ${match.id}`);
   // Preserve a listening correction on reimport, but never carry it across to
   // a different upload of the song.
-  db.prepare(`INSERT INTO youtube_cues (id,title,artist,clock_time,twice_daily,video_id,upload_kind,youtube_lyric_ms,timing_status,reference_cue_id,source_url,timing_source_url,checked_at,time_needs_review,notes,days_of_week,lyric_excerpt) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+  db.prepare(`INSERT INTO youtube_cues (id,title,artist,clock_time,twice_daily,video_id,upload_kind,youtube_lyric_ms,timing_status,reference_cue_id,source_url,timing_source_url,checked_at,time_needs_review,notes,days_of_week,lyric_excerpt,dates_of_year) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(id) DO UPDATE SET
       title=excluded.title,artist=excluded.artist,clock_time=excluded.clock_time,
       twice_daily=excluded.twice_daily,upload_kind=excluded.upload_kind,
@@ -27,10 +28,10 @@ export function saveVideoMatch(db, match) {
       timing_source_url=CASE WHEN youtube_cues.video_id=excluded.video_id AND youtube_cues.timing_status='listening-corrected' THEN youtube_cues.timing_source_url ELSE excluded.timing_source_url END,
       video_id=excluded.video_id,reference_cue_id=excluded.reference_cue_id,
       source_url=excluded.source_url,checked_at=excluded.checked_at,
-      time_needs_review=excluded.time_needs_review,notes=excluded.notes,days_of_week=excluded.days_of_week,lyric_excerpt=excluded.lyric_excerpt`).run(
+      time_needs_review=excluded.time_needs_review,notes=excluded.notes,days_of_week=excluded.days_of_week,lyric_excerpt=excluded.lyric_excerpt,dates_of_year=excluded.dates_of_year`).run(
       match.id,match.title,match.artist,match.clockTime,Number(match.twiceDaily),match.videoId,match.uploadKind,
       match.youtubeLyricMs,match.timingStatus,match.referenceCueId,match.sourceUrl,match.timingSourceUrl,
-      match.checkedAt,Number(match.timeNeedsReview),match.notes,match.daysOfWeek===undefined?null:JSON.stringify(match.daysOfWeek),match.lyric??null);
+      match.checkedAt,Number(match.timeNeedsReview),match.notes,match.daysOfWeek===undefined?null:JSON.stringify(match.daysOfWeek),match.lyric??null,match.datesOfYear===undefined?null:JSON.stringify(match.datesOfYear));
 }
 
 export function exportVideoMatches(db, path) {
@@ -43,6 +44,7 @@ export function exportVideoMatches(db, path) {
     lyric:r.lyric_excerpt??r.excerpt??null,sourceUrl:r.source_url,timingSourceUrl:r.timing_source_url,
     checkedAt:r.checked_at,timeNeedsReview:!!r.time_needs_review,notes:r.notes,playable:!!r.playable,
     ...(r.days_of_week?{daysOfWeek:JSON.parse(r.days_of_week)}:{}),
+    ...(r.dates_of_year?{datesOfYear:JSON.parse(r.dates_of_year)}:{}),
   }));
   writeFileSync(path,JSON.stringify({version:1,matches},null,2)+'\n');
   return matches;
@@ -55,7 +57,7 @@ export function confirmedVideoEntries(matches) {
     if(!lyric)throw Error(`Confirmed cue needs a lyric excerpt: ${m.id}`);
     return {id:m.id,title:m.title,artist:m.artist,lyric,time:m.clockTime,twiceDaily:m.twiceDaily,
       videoId:m.videoId,lyricSeconds:m.youtubeLyricMs/1000,youtubeLyricSeconds:m.youtubeLyricMs/1000,
-      enabled:true,source:'youtube',verified:m.timingStatus==='listening-corrected',...(m.daysOfWeek?{daysOfWeek:m.daysOfWeek}:{})};
+      enabled:true,source:'youtube',verified:m.timingStatus==='listening-corrected',...(m.daysOfWeek?{daysOfWeek:m.daysOfWeek}:{}),...(m.datesOfYear?{datesOfYear:m.datesOfYear}:{})};
   }).sort((a,b)=>Number(!!a.daysOfWeek)-Number(!!b.daysOfWeek));
 }
 

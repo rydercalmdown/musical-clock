@@ -32,7 +32,7 @@ export function openCatalog(path) {
       reference_cue_id TEXT REFERENCES cues(id),
       source_url TEXT NOT NULL, timing_source_url TEXT,
       checked_at TEXT NOT NULL, time_needs_review INTEGER NOT NULL,
-      notes TEXT NOT NULL, days_of_week TEXT,
+      notes TEXT NOT NULL, days_of_week TEXT, dates_of_year TEXT,
       CHECK(timing_status='pending' OR youtube_lyric_ms IS NOT NULL)
     );
     CREATE INDEX IF NOT EXISTS cues_clock_time ON cues(clock_time);
@@ -40,6 +40,7 @@ export function openCatalog(path) {
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='days_of_week'))db.exec('ALTER TABLE youtube_cues ADD COLUMN days_of_week TEXT');
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='playable'))db.exec('ALTER TABLE youtube_cues ADD COLUMN playable INTEGER NOT NULL DEFAULT 0');
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='lyric_excerpt'))db.exec('ALTER TABLE youtube_cues ADD COLUMN lyric_excerpt TEXT');
+  if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='dates_of_year'))db.exec('ALTER TABLE youtube_cues ADD COLUMN dates_of_year TEXT');
   const videoSchema=db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='youtube_cues'").get().sql;
   if(!videoSchema.includes("'machine-estimated'")) {
     // SQLite cannot alter a CHECK constraint. Rebuild with the same columns so

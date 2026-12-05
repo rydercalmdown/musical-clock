@@ -16,13 +16,34 @@ export function buildDebugSchedule(saved: Entry[], catalog: Candidate[]): Entry[
       }
     }
   }
-  for (const entry of saved) add(entry,true);
+  for (const entry of saved.filter(entry=>!entry.datesOfYear)) add(entry,true);
   const suggestions = catalog.flatMap(candidate => candidate.cues.map(cue => entryFromCue(candidate,cue)));
   suggestions.sort((a,b) => Number(b.lyricSeconds >= LEAD_SECONDS) - Number(a.lyricSeconds >= LEAD_SECONDS));
   for (const entry of suggestions) add(entry,false);
+  // Resolve annual choices separately: their date must never suppress the
+  // ordinary song at the same time during the rest of the year.
+  const annualSlots=new Map<string,Entry|null>();
+  for(const entry of saved.filter(entry=>entry.datesOfYear)){
+    const [h,m]=entry.time.split(':').map(Number);
+    for(const hour of entry.twiceDaily?[h%12,h%12+12]:[h]){
+      const time=`${String(hour).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+      for(const date of entry.datesOfYear!)for(const day of entry.daysOfWeek??[0,1,2,3,4,5,6]){
+        annualSlots.set(`${date}:${time}:${day}`,entry.enabled?{...entry,time,twiceDaily:false,datesOfYear:[date],daysOfWeek:[day]}:null);
+      }
+    }
+  }
+  const annualGrouped=new Map<string,Entry>();
+  for(const entry of annualSlots.values())if(entry){
+    const slot=slots.get(`${entry.time}:${entry.daysOfWeek![0]}`);
+    if(slot)slot.excludedDatesOfYear=[...new Set([...(slot.excludedDatesOfYear??[]),...entry.datesOfYear!])].sort();
+    const key=`${entry.id}:${entry.time}:${entry.daysOfWeek![0]}`;
+    const previous=annualGrouped.get(key);
+    if(previous)previous.datesOfYear=[...new Set([...previous.datesOfYear!,...entry.datesOfYear!])].sort();
+    else annualGrouped.set(key,{...entry,datesOfYear:[...entry.datesOfYear!]});
+  }
   const grouped=new Map<string,Entry>();
-  for(const entry of slots.values())if(entry){
-    const key=entry.id+':'+entry.time,existing=grouped.get(key);
+  for(const entry of [...slots.values(),...annualGrouped.values()])if(entry){
+    const key=entry.id+':'+entry.time+':'+JSON.stringify(entry.datesOfYear??[])+':'+JSON.stringify(entry.excludedDatesOfYear??[]),existing=grouped.get(key);
     if(existing)existing.daysOfWeek!.push(...entry.daysOfWeek!);
     else grouped.set(key,{...entry,daysOfWeek:[...entry.daysOfWeek!]});
   }

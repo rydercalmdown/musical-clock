@@ -2,7 +2,9 @@ import type { Recording } from "./lyrics";
 export type Entry = {
   id: string; title: string; artist: string; lyric: string; time: string;
   twiceDaily: boolean; videoId: string; lyricSeconds: number; enabled: boolean;
-  daysOfWeek?: number[];
+  daysOfWeek?: number[]; datesOfYear?: string[];
+  /** Derived schedule exclusions; never stored in the catalog or saved preferences. */
+  excludedDatesOfYear?: string[];
   youtubeLyricSeconds?: number; source?: "local" | "youtube"; recording?: Recording;
   lineStartMs?: number; correctionMs?: number; verified?: boolean;
 };
@@ -18,8 +20,19 @@ export const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Fri
 export function validDaysOfWeek(value:unknown):value is number[] {
   return Array.isArray(value)&&value.length>0&&value.length<=7&&new Set(value).size===value.length&&value.every(day=>Number.isInteger(day)&&day>=0&&day<=6);
 }
-export function weekdayLabel(entry:Pick<Entry,'daysOfWeek'>):string {
-  return entry.daysOfWeek?.map(day=>WEEKDAYS[day]).join(', ')??'Every day';
+export function validDatesOfYear(value:unknown):value is string[] {
+  return Array.isArray(value)&&value.length>0&&value.length<=366&&new Set(value).size===value.length&&value.every(item=>{
+    if(typeof item!=='string'||!/^\d{2}-\d{2}$/.test(item))return false;
+    const [month,day]=item.split('-').map(Number),date=new Date(2000,month-1,day);
+    return date.getMonth()===month-1&&date.getDate()===day;
+  });
+}
+export function monthDay(date:Date):string {
+  return `${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+}
+export function weekdayLabel(entry:Pick<Entry,'daysOfWeek'|'datesOfYear'>):string {
+  const dates=entry.datesOfYear?.map(value=>{const [month,day]=value.split('-').map(Number);return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][month-1]} ${day}`;}).join(', ');
+  return [entry.daysOfWeek?.map(day=>WEEKDAYS[day]).join(', '),dates].filter(Boolean).join(' · ')||'Every day';
 }
 export function validEntry(value: unknown): value is Entry {
   if (!value || typeof value !== "object") return false;
@@ -31,6 +44,8 @@ export function validEntry(value: unknown): value is Entry {
     && Number.isFinite(e.lyricSeconds) && e.lyricSeconds >= 0 && e.lyricSeconds <= 21600
     && typeof e.enabled === "boolean" && typeof e.twiceDaily === "boolean"
     && (e.daysOfWeek === undefined || validDaysOfWeek(e.daysOfWeek))
+    && (e.datesOfYear === undefined || validDatesOfYear(e.datesOfYear))
+    && (e.excludedDatesOfYear === undefined || validDatesOfYear(e.excludedDatesOfYear))
     && (e.source === undefined || e.source === "local" || e.source === "youtube")
     && (e.verified === undefined || typeof e.verified === "boolean")
     && (e.recording === undefined || (e.source === "local" && !!e.recording && typeof e.recording === "object"
@@ -55,15 +70,36 @@ export function nextDebugCue(entries: Entry[], now: number, afterTarget: number 
 export function nextOccurrence(entry: Entry, now: number, graceMs = 0): number {
   const [hour, minute] = entry.time.split(":").map(Number);
   const hours = entry.twiceDaily ? [hour % 12, hour % 12 + 12] : [hour];
-  const candidates: number[] = [];
-  // Two weeks also cover a weekly cue whose next wall time falls in a DST gap.
-  for (let day = 0; day < 15; day++) for (const h of hours) {
-    const date = new Date(now);
-    date.setDate(date.getDate() + day);
-    date.setHours(h, minute, 0, 0);
-    if ((!entry.daysOfWeek||entry.daysOfWeek.includes(date.getDay()))&&date.getHours() === h && date.getMinutes() === minute && date.getTime() >= now - graceMs) candidates.push(date.getTime());
+  const eligible=(date:Date)=> (!entry.daysOfWeek||entry.daysOfWeek.includes(date.getDay()))
+    && !entry.excludedDatesOfYear?.includes(monthDay(date)) && date.getTime()>=now-graceMs;
+  if(entry.datesOfYear){
+    // Search annual dates directly. A full Gregorian cycle also covers leap-day
+    // cues restricted to a weekday, which can be decades apart.
+    const year=new Date(now).getFullYear();
+    for(let offset=0;offset<=400;offset++){
+      const candidates:number[]=[];
+      for(const value of entry.datesOfYear){
+        const [month,day]=value.split('-').map(Number);
+        for(const h of hours){
+          const date=new Date(now);date.setFullYear(year+offset,month-1,day);date.setHours(h,minute,0,0);
+          if(date.getMonth()===month-1&&date.getDate()===day&&date.getHours()===h&&date.getMinutes()===minute&&eligible(date))candidates.push(date.getTime());
+        }
+      }
+      if(candidates.length)return Math.min(...candidates);
+    }
+    return Infinity;
   }
-  return Math.min(...candidates);
+  // Two weeks cover weekly cues and a DST gap. Derived date exclusions can
+  // cover a full year, so allow the next year's first available day as well.
+  for(let day=0;day<(entry.excludedDatesOfYear?381:15);day++){
+    const candidates:number[]=[];
+    for(const h of hours){
+      const date=new Date(now);date.setDate(date.getDate()+day);date.setHours(h,minute,0,0);
+      if(date.getHours()===h&&date.getMinutes()===minute&&eligible(date))candidates.push(date.getTime());
+    }
+    if(candidates.length)return Math.min(...candidates);
+  }
+  return Infinity;
 }
 export function playbackPlan(entry: Entry, target: number, now: number) {
   const lead = Math.min(LEAD_SECONDS, entry.lyricSeconds);
