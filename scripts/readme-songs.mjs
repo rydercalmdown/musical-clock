@@ -22,7 +22,7 @@ function videoTime(ms) {
 
 export function renderSongTable(matches) {
   const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const status={pending:'Needs video timing',caption:'Caption estimate','listening-corrected':'Listening confirmed'};
+  const status={pending:'Needs video timing',caption:'Caption estimate','machine-estimated':'Machine estimate','listening-corrected':'Listening confirmed'};
   const rows=[...matches].sort((a,b)=>a.clockTime.localeCompare(b.clockTime)||a.artist.localeCompare(b.artist)||a.id.localeCompare(b.id));
   return ['| Clock time | Days | Artist | Song / YouTube | Lyric timestamp | Timing status |',
     '|---|---|---|---|---|---|',

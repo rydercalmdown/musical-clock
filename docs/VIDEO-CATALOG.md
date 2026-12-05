@@ -18,6 +18,8 @@ edits and arrangements. Even matching durations do not establish sync.
 Timing states:
 
 - `pending`: video found; YouTube timestamp remains null.
+- `machine-estimated`: an estimated onset from this exact upload, approved for playback;
+  not a listening confirmation. These entries keep `verified: false` in the app.
 - `caption`: a rounded line timestamp from this exact video's English captions.
   It still needs a listening check for the desired word boundary.
 - `listening-corrected`: a cue adjusted through a listening test.
@@ -96,11 +98,11 @@ database timing. A replacement upload requires new timing. Album cues are untouc
 
 ## Playable confirmed collection
 
-`youtube_cues.playable` marks cues with listening-confirmed video timings and
+`youtube_cues.playable` marks approved listening-confirmed or machine-estimated timings and
 settled clock schedules. `npm run catalog:videos` generates
 `lib/confirmed-videos.ts` from those SQLite rows for browser and desktop builds.
 The six legacy defaults retain their original IDs and calibration migrations.
-The additional collection currently contains 30 songs / 31 cues; Gin and Juice
+The additional collection now contains 66 songs / 69 cues; Gin and Juice
 has separate 2 AM and 6 AM cues. Ambiguous AM/PM choices and caption estimates
 stay in the research catalog. Store short lyric excerpts in seed `lyric` when
 there is no linked lyric-reference cue.
@@ -110,3 +112,25 @@ cue corrections, and removals. At shared clock times, existing saved choices
 retain priority; individual Demo buttons can play each song. Calendar-specific
 new defaults follow daily new defaults so Friday wins its 7 AM slot on Fridays.
 No later desktop release is published automatically.
+
+## Approved estimated collection
+
+The 2026-12-05 update adds 36 songs / 38 cues from both requested shortlists.
+Their exact-upload onset estimates use `machine-estimated`, so the README and
+SQLite retain the distinction from listening corrections. The generated
+`CONFIRMED_VIDEO_ENTRIES` identifier is retained for compatibility; it now
+contains both kinds of approved playable timing. The complete source/web
+collection has 72 songs / 75 cues. Existing desktop installers remain v1.4.0;
+the new defaults are included when a subsequent installer is built.
+
+The proposed PM schedules for R.E.M., Del Amitri, Lost Boyz and CHIC were
+accepted with the request to add the collection; the contextual inference is
+retained in their catalog notes. Beatles Wednesday, Barenaked Ladies Tuesday,
+Baz Luhrmann Tuesday and Bowling for Soup Monday restrictions remain intact.
+Existing unapproved AM/PM choices in the older research collection stay pending.
+
+Only public song metadata, short lyric phrases and video offsets are included.
+Verification scripts, cloud configuration, credentials, audio and transcripts
+remain outside this repository. Later listening corrections replace estimates;
+reimporting an estimate cannot overwrite a saved listening correction for the
+same upload. The SQLite status migration preserves all existing video rows.

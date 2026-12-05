@@ -101,3 +101,20 @@ test('later confirmed additions reach an installed first pack without resurrecti
  for(const id of newIds)assert.ok(updated.some(e=>e.id===id));
  assert.ok(!updated.some(e=>e.id==='style-taylor-swift'));
 });
+
+test('estimated collection upgrades an existing reviewed pack without changing saved choices or audio',async()=>{
+ const previousIds=CONFIRMED_VIDEO_ENTRIES.filter(e=>e.verified).map(e=>e.id);
+ const estimates=CONFIRMED_VIDEO_ENTRIES.filter(e=>!e.verified);
+ assert.equal(estimates.length,38);
+ await saveSetting('featured-videos.v1',true);
+ await saveSetting('confirmed-videos.knownIds',previousIds);
+ await saveSetting('confirmed-videos.manifest:'+CONFIRMED_VIDEO_ENTRIES.map(e=>e.id).sort().join(','),false);
+ const saved=[{...INITIAL_ENTRIES[0],enabled:false,youtubeLyricSeconds:70.125}];
+ await saveEntries(saved);await storeAudio('need-you-now',new Blob(['kept audio']));
+ const updated=await installFeaturedVideos(saved);
+ assert.equal(updated.length,39);assert.deepEqual(updated.at(-1),saved[0]);
+ for(const entry of estimates)assert.ok(updated.some(e=>e.id===entry.id&&e.verified===false));
+ assert.ok(!updated.some(e=>e.id==='style-taylor-swift'),'deleted reviewed songs stay deleted');
+ assert.equal(await(await readAudio('need-you-now')).text(),'kept audio');
+ assert.deepEqual(await installFeaturedVideos(updated),updated,'new pack installs once');
+});

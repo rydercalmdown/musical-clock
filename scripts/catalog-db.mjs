@@ -28,7 +28,7 @@ export function openCatalog(path) {
       clock_time TEXT NOT NULL, twice_daily INTEGER NOT NULL,
       video_id TEXT NOT NULL, upload_kind TEXT NOT NULL,
       youtube_lyric_ms INTEGER CHECK(youtube_lyric_ms>=0),
-      timing_status TEXT NOT NULL CHECK(timing_status IN ('pending','caption','listening-corrected')),
+      timing_status TEXT NOT NULL CHECK(timing_status IN ('pending','caption','machine-estimated','listening-corrected')),
       reference_cue_id TEXT REFERENCES cues(id),
       source_url TEXT NOT NULL, timing_source_url TEXT,
       checked_at TEXT NOT NULL, time_needs_review INTEGER NOT NULL,
@@ -40,6 +40,18 @@ export function openCatalog(path) {
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='days_of_week'))db.exec('ALTER TABLE youtube_cues ADD COLUMN days_of_week TEXT');
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='playable'))db.exec('ALTER TABLE youtube_cues ADD COLUMN playable INTEGER NOT NULL DEFAULT 0');
   if(!db.prepare('PRAGMA table_info(youtube_cues)').all().some(column=>column.name==='lyric_excerpt'))db.exec('ALTER TABLE youtube_cues ADD COLUMN lyric_excerpt TEXT');
+  const videoSchema=db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='youtube_cues'").get().sql;
+  if(!videoSchema.includes("'machine-estimated'")) {
+    // SQLite cannot alter a CHECK constraint. Rebuild with the same columns so
+    // existing corrections, schedules and playback flags survive the migration.
+    db.exec('BEGIN');
+    try {
+      db.exec('ALTER TABLE youtube_cues RENAME TO youtube_cues_previous');
+      db.exec(videoSchema.replace("'listening-corrected'", "'machine-estimated','listening-corrected'"));
+      db.exec('INSERT INTO youtube_cues SELECT * FROM youtube_cues_previous');
+      db.exec('DROP TABLE youtube_cues_previous; COMMIT');
+    } catch(error) {db.exec('ROLLBACK');throw error;}
+  }
   return db;
 }
 export function importCandidate(db,candidate) {

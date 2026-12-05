@@ -7,18 +7,40 @@ import {confirmedVideoEntries} from '../scripts/video-catalog.mjs';
 import {FEATURED_VIDEO_ENTRIES} from '../lib/featured-videos.ts';
 import {buildDebugSchedule} from '../lib/debug.ts';
 
-test('only listening-confirmed cues with settled schedules are promoted from the central catalog',()=>{
+test('approved listening and machine-timed cues with settled schedules are promoted from the central catalog',()=>{
  const matches=JSON.parse(readFileSync('public/video-matches.json','utf8')).matches;
  assert.deepEqual(CONFIRMED_VIDEO_ENTRIES,confirmedVideoEntries(matches));
- assert.equal(CONFIRMED_VIDEO_ENTRIES.length,31);
- assert.equal(new Set(CONFIRMED_VIDEO_ENTRIES.map(e=>e.title)).size,30);
+ assert.equal(CONFIRMED_VIDEO_ENTRIES.length,69);
+ assert.equal(new Set(CONFIRMED_VIDEO_ENTRIES.map(e=>e.title)).size,66);
  for(const entry of CONFIRMED_VIDEO_ENTRIES){
   assert.ok(validEntry(entry));
   const match=matches.find(m=>m.id===entry.id);
-  assert.equal(match.playable,true);assert.equal(entry.youtubeLyricSeconds*1000,match.youtubeLyricMs);
+  assert.equal(match.playable,true);assert.equal(Math.round(entry.youtubeLyricSeconds*1000),match.youtubeLyricMs);
   assert.deepEqual(entry.daysOfWeek,match.daysOfWeek);
+  assert.equal(entry.verified,match.timingStatus==='listening-corrected');
  }
  assert.ok(!CONFIRMED_VIDEO_ENTRIES.some(e=>['10-35-tiesto','11-11-arkells','nice-and-slow-usher','7-days-craig-david','famous-blue-raincoat'].includes(e.id)));
+});
+
+test('all requested new songs are playable estimates with their weekdays and precise video offsets',()=>{
+ const matches=JSON.parse(readFileSync('public/video-matches.json','utf8')).matches;
+ const added=matches.filter(m=>m.timingStatus==='machine-estimated');
+ assert.equal(added.length,38);
+ assert.equal(new Set(added.map(m=>`${m.artist}:${m.title}`)).size,36);
+ for(const match of added){
+  assert.equal(match.playable,true);assert.equal(match.timeNeedsReview,false);
+  const entry=CONFIRMED_VIDEO_ENTRIES.find(e=>e.id===match.id);
+  assert.ok(entry,match.id);assert.equal(entry.verified,false);
+  assert.equal(Math.round(entry.youtubeLyricSeconds*1000),match.youtubeLyricMs);
+ }
+ const find=id=>CONFIRMED_VIDEO_ENTRIES.find(e=>e.id===id);
+ assert.deepEqual(find('balanced-the-beatles').daysOfWeek,[3]);
+ assert.deepEqual(find('balanced-barenaked-ladies').daysOfWeek,[2]);
+ assert.deepEqual(find('bowling-2000').daysOfWeek,[1]);
+ assert.deepEqual(find('baz-1600').daysOfWeek,[2]);
+ assert.equal(find('balanced-merle-haggard').time,'17:01');
+ assert.equal(find('balanced-lost-boyz').time,'18:34');
+ assert.equal(find('balanced-lost-boyz').youtubeLyricSeconds,105.61);
 });
 
 test('latest reviewed batch preserves exact timings, Friday restriction, selected phrases, and skipped song',()=>{
