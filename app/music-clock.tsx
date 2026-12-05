@@ -38,6 +38,8 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   const [editing, setEditing] = useState<Entry | null>(null);
   const [message, setMessage] = useState("Starting the music clock…");
   const [needsAudioGesture,setNeedsAudioGesture]=useState(false);
+  const [webSoundReady,setWebSoundReady]=useState(false);
+  const [webSoundHelp,setWebSoundHelp]=useState(false);
   const startedAutomatically=useRef(false);
   const remoteAction=useRef<(action:string,entryId?:string,options?:PreviewOptions)=>void>(()=>{});
   const previewCountdown=useRef(false);
@@ -58,7 +60,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   const [songHistory,setSongHistory]=useState<SongHistory|null>(null);
   useEffect(()=>{if(hostedWeb)setSongHistory(previous=>updateSongHistory(previous,videoCue,videoRevealed,Date.now()));},[hostedWeb,videoCue,videoRevealed]);
   const videoCloseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
-  const videoSession=useRef<{entry:Entry;warmupSeconds:number;playingSince?:number;revealed:boolean;countdown:boolean}|null>(null);
+  const videoSession=useRef<{entry:Entry;target:number;permissionCheck:boolean;warmupSeconds:number;playingSince?:number;revealed:boolean;countdown:boolean}|null>(null);
   const [autoplayBlocked,setAutoplayBlocked]=useState(false);
   const [playbackError,setPlaybackError]=useState<string|null>(null);
   const [calibrationReady,setCalibrationReady]=useState(false);
@@ -110,9 +112,9 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
       setCountdown(session.countdown?countdownDigit(remaining):null);
       const settled=remaining<=0;
       if(!settled){player.current?.setVolume(0);return;}
-      if(!session.revealed){session.revealed=true;setVideoRevealed(true);player.current?.unMute();}
+      if(!session.revealed){session.revealed=true;setVideoRevealed(true);if(!hostedWeb)player.current?.unMute();}
       const fade=cueFade(session.entry,player.current?.getCurrentTime()??0);
-      player.current?.setVolume(Math.round(volumeRef.current*fade.initialGain));
+      player.current?.setVolume(session.permissionCheck?volumeRef.current:Math.round(volumeRef.current*fade.initialGain));
     };
     youtubeFadeTimer.current=setInterval(tick,50);tick();
   }
@@ -123,7 +125,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     sources.current.forEach(source => { try { source.stop(); } catch { /* Already ended. */ } });
     sources.current = [];
     player.current?.pauseVideo();
-    player.current?.setVolume(volumeRef.current);
+    player.current?.setVolume(hostedWeb?0:volumeRef.current);
     playing.current = false;
     setActive(null); setVideoCue(null); setAutoplayBlocked(false);
     endAt.current = 0;
@@ -132,7 +134,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   function finishVideo() {
     if(videoCloseTimer.current!==null)return;
     clearYouTubeFade();playing.current=false;endAt.current=0;
-    player.current?.pauseVideo();player.current?.mute();setVideoRevealed(false);
+    player.current?.pauseVideo();if(hostedWeb)player.current?.setVolume(0);else player.current?.mute();setVideoRevealed(false);
     // Hold the last frame while the iris closes, then remove the player.
     videoCloseTimer.current=setTimeout(()=>{videoCloseTimer.current=null;stopPlayback();},IRIS_SECONDS*1000);
   }
@@ -212,13 +214,21 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
           onApiChange: () => {instance?.setOption?.("captions","track",{});if(instance?.getOptions?.().includes("captions"))instance.unloadModule?.("captions");},
           onReady: () => { if (!cancelled) { playerHost.current?.querySelector("iframe")?.setAttribute("tabindex","-1");instance?.setVolume(volumeRef.current); setReady(true); } },
           onError: event => { console.warn("Clock YouTube playback error",event.data); if (!cancelled) {if(playing.current)setPlaybackError("YouTube could not play this clip here. Try opening the clock in Safari or Chrome.");stopPlayback();setMessage("This video cannot play here. Choose another video in settings.");} },
-          onAutoplayBlocked: () => { if (!cancelled) {clearYouTubeFade();setCountdown(null);setVideoRevealed(false);if(videoSession.current){videoSession.current.revealed=false;videoSession.current.playingSince=undefined;}setAutoplayBlocked(true);setMessage("Tap Play video in the clock to allow sound.");} },
+          onAutoplayBlocked: () => { if (!cancelled) {if(hostedWeb){setWebSoundReady(false);setWebSoundHelp(true);}clearYouTubeFade();setCountdown(null);setVideoRevealed(false);if(videoSession.current){videoSession.current.revealed=false;videoSession.current.playingSince=undefined;}setAutoplayBlocked(true);setMessage("Tap Play video in the clock to allow sound.");} },
           onStateChange: ({ data }) => {
             if (data === 1) {
               instance?.setOption?.("captions","track",{});
               if (!playing.current) instance?.pauseVideo();
-              else {setAutoplayBlocked(false);beginYouTubeFade();}
+              else {
+                if(hostedWeb&&videoSession.current?.permissionCheck&&!instance?.isMuted()&&(instance?.getVolume()??0)>0){setWebSoundReady(true);setWebSoundHelp(false);}
+                setAutoplayBlocked(false);beginYouTubeFade();
+              }
             } else if (data === 0 && playing.current) finishVideo();
+            else if(data===2&&hostedWeb&&playing.current&&videoSession.current?.playingSince!==undefined){
+              setWebSoundReady(false);setWebSoundHelp(true);
+              clearYouTubeFade();setVideoRevealed(false);setAutoplayBlocked(true);
+              videoSession.current.revealed=false;videoSession.current.playingSince=undefined;
+            }
             else if((data===2||data===3)&&videoSession.current&&!videoSession.current.revealed){
               clearYouTubeFade();setCountdown(null);videoSession.current.playingSince=undefined;
             }
@@ -248,18 +258,29 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     return()=>{cancelled=true;instance?.destroy();calibrationPlayer.current=null;};
   },[editing?.id,panel]);
 
-  useEffect(()=>{
-    if(!videoCue||!ready)return;
-    const plan=videoPlaybackPlan(videoCue.entry,videoCue.target,Date.now()+virtualOffset.current);
-    if(plan.end<=Date.now()+virtualOffset.current){stopPlayback();return;}
+  function startYouTubeCue(cue:{entry:Entry;target:number},interactive=false) {
+    const wall=Date.now()+virtualOffset.current;
+    const plan=videoPlaybackPlan(cue.entry,cue.target,wall);
+    if(plan.end<=wall){stopPlayback();return false;}
     const box=playerHost.current?.getBoundingClientRect();
     if(!box||document.visibilityState!=="visible"||Math.max(0,Math.min(box.right,innerWidth)-Math.max(box.left,0))*Math.max(0,Math.min(box.bottom,innerHeight)-Math.max(box.top,0))<box.width*box.height/2){
-      console.warn("Clock video is outside viewport",JSON.stringify({box,visibility:document.visibilityState,width:innerWidth,height:innerHeight}));stopPlayback();setMessage("Keep the clock visible to play its video cues.");return;
+      stopPlayback();setMessage("Keep the clock visible to play its video cues.");return false;
     }
-    // This effect runs after the center player has become visible in the DOM.
+    const offsetSeconds=interactive&&plan.start>wall?Math.max(0,cue.entry.lyricSeconds-(cue.target-wall)/1000):plan.offsetSeconds;
     clearYouTubeFade();setVideoRevealed(false);
-    videoSession.current={entry:videoCue.entry,warmupSeconds:videoWarmupSeconds(videoCue.entry,plan.offsetSeconds),revealed:false,countdown:previewCountdown.current};
-    player.current?.setVolume(0);player.current?.mute();player.current?.loadVideoById({videoId:videoCue.entry.videoId,startSeconds:plan.offsetSeconds});
+    videoSession.current={entry:cue.entry,target:cue.target,permissionCheck:hostedWeb&&interactive,warmupSeconds:videoWarmupSeconds(cue.entry,offsetSeconds),revealed:false,countdown:previewCountdown.current};
+    // The initial audible check is called synchronously from a real click.
+    // Later clips reuse that player without a timer-driven mute/unmute change.
+    player.current?.setVolume(hostedWeb&&interactive?volumeRef.current:0);
+    if(hostedWeb){if(interactive)player.current?.unMute();}
+    else player.current?.mute();
+    player.current?.loadVideoById({videoId:cue.entry.videoId,startSeconds:offsetSeconds});
+    return true;
+  }
+
+  useEffect(()=>{
+    if(!videoCue||!ready||videoSession.current?.target===videoCue.target)return;
+    startYouTubeCue(videoCue);
   },[videoCue,ready]);
 
   useEffect(()=>{
@@ -295,7 +316,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     const tick = () => {
       const wall = Date.now() + virtualOffset.current;
       if (endAt.current && wall >= endAt.current) {if(videoSession.current)finishVideo();else stopPlayback();}
-      if(document.visibilityState!=="visible")return;
+      if(hostedWeb&&!webSoundReady||document.visibilityState!=="visible")return;
       const clockEntries = preview && debugCue ? [debugCue] : playbackSchedule;
       for (const entry of clockEntries.filter(e => e.enabled)) {
         const target = nextOccurrence(entry, wall, 500);
@@ -343,7 +364,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     tick();
     const timer = setInterval(tick, 50);
     return () => clearInterval(timer);
-  }, [armed, busy, panel, playbackSchedule, ready, preview, debugCue, videoMatches]);
+  }, [armed, busy, panel, playbackSchedule, ready, preview, debugCue, videoMatches, hostedWeb, webSoundReady]);
 
   useEffect(() => {
     if (!file) { setAudioUrl(""); return; }
@@ -401,8 +422,8 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   const allowSound=useCallback(()=>{
     const audio=context.current;
     if(audio?.state==='suspended')void audio.resume().then(()=>setNeedsAudioGesture(audio.state!=='running')).catch(()=>setNeedsAudioGesture(true));
-    if(!videoSession.current)player.current?.unMute?.();
-  },[]);
+    if(!hostedWeb&&!videoSession.current)player.current?.unMute?.();
+  },[hostedWeb]);
   useEffect(()=>{
     if(!armed)return;
     window.addEventListener('pointerdown',allowSound,{capture:true});
@@ -533,20 +554,29 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   }
 
   function testSong() {
-    const wall = Date.now() + virtualOffset.current;
-    if (!loaded || !armed || !ready || busy || playing.current || videoCue || !testSongFits(playbackSchedule, wall)) return;
-    setPlaybackError(null);
-    void allowSound();
-    const target = wall + TEST_SONG.lyricSeconds * 1000;
-    previewCountdown.current = false;
-    clearYouTubeFade();
-    setAutoplayBlocked(false);
-    setVideoRevealed(false);
-    playing.current = true;
-    endAt.current = videoPlaybackPlan(TEST_SONG, target, wall).end;
-    setActive(TEST_SONG.id);
-    setVideoCue({entry: TEST_SONG, target});
-    setMessage('Testing sound with Hello — Adele.');
+    const wall=Date.now()+virtualOffset.current;
+    if(!loaded||!armed||!ready||busy)return;
+    if(autoplayBlocked&&videoCue){
+      playing.current=true;setAutoplayBlocked(false);setPlaybackError(null);
+      startYouTubeCue(videoCue,true);return;
+    }
+    if(playing.current||videoCue)return;
+    let cue={entry:TEST_SONG,target:wall+TEST_SONG.lyricSeconds*1000};
+    if(!testSongFits(playbackSchedule,wall)){
+      if(webSoundReady)return;
+      const upcoming=playbackSchedule.filter(entry=>entry.enabled).flatMap(entry=>{
+        const video=videoEntry(entry,matchesRef.current[videoMatchKey(entry)]);
+        return video?[{entry:video,target:nextOccurrence(entry,wall)}]:[];
+      }).sort((a,b)=>a.target-b.target)[0];
+      if(!upcoming)return;
+      cue=upcoming;
+    }
+    setPlaybackError(null);void allowSound();
+    previewCountdown.current=false;setAutoplayBlocked(false);
+    playing.current=true;endAt.current=videoPlaybackPlan(cue.entry,cue.target,wall).end;
+    setActive(cue.entry.id);setVideoCue(cue);
+    if(hostedWeb)startYouTubeCue(cue,true);
+    setMessage(`Checking sound with ${cue.entry.title} — ${cue.entry.artist}.`);
   }
 
   async function changeDebugMode(enabled: boolean) {
@@ -639,20 +669,12 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
       {!nativeDesktop&&countdown!==null&&<div className="preview-countdown" aria-hidden="true"><span key={countdown}>{countdown}</span></div>}
       <AnalogClock offset={virtualOffset} ticking={nativeTicking}>
         {(!displayOnly||hostedWeb)&&armed&&needsAudioGesture&&<button className="clock-sound-unlock" onClick={allowSound}>Tap to allow sound</button>}
-        <div className="clock-video" data-revealed={videoRevealed} hidden={!videoCue} aria-label={videoCue?`Playing ${videoCue.entry.title}`:"Song video"}>
+        <div className="clock-video" data-revealed={videoRevealed} hidden={!hostedWeb&&!videoCue} aria-hidden={!videoCue} aria-label={videoCue?`Playing ${videoCue.entry.title}`:"Song video"}>
           <div className="clock-video-viewport">
             <div ref={playerHost} className="clock-video-player" />
           </div>
           <div className="clock-video-cover" aria-hidden="true" />
-          {(!displayOnly||hostedWeb)&&autoplayBlocked&&<button className="video-allow" onClick={()=>{
-            if(!videoCue)return;
-            const wall=Date.now()+virtualOffset.current;const plan=videoPlaybackPlan(videoCue.entry,videoCue.target,wall);
-            if(wall>=plan.end){stopPlayback();return;}
-            clearYouTubeFade();setVideoRevealed(false);
-            videoSession.current={entry:videoCue.entry,warmupSeconds:videoWarmupSeconds(videoCue.entry,plan.offsetSeconds),revealed:false,countdown:previewCountdown.current};
-            player.current?.setVolume(0);player.current?.mute();
-            player.current?.loadVideoById({videoId:videoCue.entry.videoId,startSeconds:plan.offsetSeconds});
-          }}>Play video</button>}
+          {(!displayOnly||hostedWeb)&&autoplayBlocked&&<button className="video-allow" onClick={()=>{if(videoCue){playing.current=true;startYouTubeCue(videoCue,true);}}}>Enable sound</button>}
         </div>
         {nativeDesktop&&countdown!==null&&<div className="native-countdown" aria-hidden="true"><span key={countdown}>{countdown}</span></div>}
       </AnalogClock>
@@ -667,8 +689,9 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     {hostedWeb&&<footer className="hosted-next-song">
       <div className="hosted-countdown-row">
         <span role="timer" aria-live="off" aria-label={next?`Next song: ${next.entry.title}`:'Next song'}>{!loaded?'Loading next song…':nextSongCountdown?<>Next song in <span>{nextSongCountdown}</span></>:'No songs scheduled'}</span>
-        <button type="button" className="footer-link" onClick={testSong} disabled={!loaded||!armed||!ready||busy||!!videoCue||now===null||!testSongFits(playbackSchedule,now)} title="Play a short clip of Hello by Adele when no scheduled song is due">Test Song</button>
+        <button type="button" className="footer-link" onClick={testSong} disabled={!loaded||!armed||!ready||busy||(!autoplayBlocked&&(!!videoCue||now===null||webSoundReady&&!testSongFits(playbackSchedule,now)))} title="Play a short audible clip to enable and check sound">{webSoundReady?'Test Song':'Enable sound'}</button>
       </div>
+      {!webSoundReady&&<p className="hosted-playback-help" role="status">{webSoundHelp?'The browser blocked playback. Turn off Low Power Mode on iPhone, then tap Enable sound.':'Tap Enable sound once to start music. On iPhone, turn off Low Power Mode and keep this page open.'}</p>}
       {playbackError&&<p className="hosted-playback-error" role="status">{playbackError}</p>}
       <nav className="hosted-links" aria-label="Musical Clock links">
         <a href="https://github.com/rydercalmdown/musical-clock" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg> GitHub</a>

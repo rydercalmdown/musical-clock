@@ -3,6 +3,7 @@ export type Player = {
   getOptions?(): string[];
   unloadModule?(name: string): void;
   playVideo(): void; pauseVideo(): void; destroy(): void;
+  isMuted(): boolean; getVolume(): number;
   mute(): void; unMute(): void; setVolume(value: number): void; getCurrentTime(): number;
   cueVideoById(value: { videoId: string; startSeconds: number }): void;
   loadVideoById(value: { videoId: string; startSeconds: number }): void;

@@ -59,3 +59,5 @@ body:has(.desktop-widget),.desktop-widget{background:transparent}.desktop-widget
 
 .hosted-clock,.hosted-clock *{cursor:auto!important}.hosted-clock a,.hosted-clock button{cursor:pointer!important}.hosted-clock button:disabled{cursor:default!important}.hosted-clock .clock,.hosted-clock .clock *{cursor:none!important}
 .hosted-countdown-row [role="timer"]{display:inline-block;flex:0 0 23ch;width:23ch;text-align:right;white-space:nowrap}.hosted-countdown-row [role="timer"]>span{display:inline-block;width:8ch;text-align:center;font-family:monospace;font-variant-numeric:tabular-nums}
+
+.hosted-playback-help{margin:6px auto;max-width:380px;color:#aaa;font-size:11px;line-height:1.5;pointer-events:auto}

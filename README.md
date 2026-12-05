@@ -28,6 +28,12 @@ app; the Windows and Linux versions use Electron.
 During playback it shows the song, artist and a YouTube link below the clock;
 afterwards it keeps “Last Song” visible for ten minutes or until another song plays.
 
+Tap **Enable sound** when opening the web clock to start an audible sound check.
+The clock then reuses that player for scheduled clips. Keep the page visible
+and the device awake. On iPhone, turn off Low Power Mode: browser autoplay
+restrictions can still block scheduled playback even after a successful test.
+The web page cannot override those settings; the enable state resets on reload.
+
 [![Silent quarter-after-one demo](docs/assets/quarter-after-one.gif)](docs/assets/quarter-after-one.mp4)
 
 [Watch the silent video](docs/assets/quarter-after-one.mp4)
