@@ -86,7 +86,7 @@ struct ClockSettingsView: View {
             HStack(spacing: 12) {
                 Image(systemName: "clock.fill").font(.system(size: 32)).foregroundStyle(.secondary)
                 VStack(alignment: .leading) {
-                    Text("Musical Clock").font(.title2.weight(.semibold))
+                    Text("Musical Clock \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "Development")").font(.title2.weight(.semibold))
                     Text("Changes appear on your clock immediately.").foregroundStyle(.secondary)
                 }
             }.padding(22)

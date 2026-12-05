@@ -15,6 +15,7 @@ import {previewLeadSeconds,countdownDigit,parseRemoteAction,type PreviewOptions}
 import {parseNativeSettings,CLOCK_STYLES,type ClockStyle} from "../lib/native-desktop";
 import { buildDebugSchedule } from "../lib/debug";
 import SongCard from './song-card';
+import { TEST_SONG, testSongFits } from '../lib/test-song';
 import {updateSongHistory,visibleSong,type SongHistory} from '../lib/song-history';
 
 const Discovery = dynamic(() => import("./discovery"), { loading: () => <p className="note">Opening the timed lyrics catalog…</p> });
@@ -59,6 +60,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
   const videoCloseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const videoSession=useRef<{entry:Entry;warmupSeconds:number;playingSince?:number;revealed:boolean;countdown:boolean}|null>(null);
   const [autoplayBlocked,setAutoplayBlocked]=useState(false);
+  const [playbackError,setPlaybackError]=useState<string|null>(null);
   const [calibrationReady,setCalibrationReady]=useState(false);
   const calibrationHost=useRef<HTMLDivElement>(null);
   const calibrationPlayer=useRef<Player|null>(null);
@@ -209,7 +211,7 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
         events: {
           onApiChange: () => {instance?.setOption?.("captions","track",{});if(instance?.getOptions?.().includes("captions"))instance.unloadModule?.("captions");},
           onReady: () => { if (!cancelled) { playerHost.current?.querySelector("iframe")?.setAttribute("tabindex","-1");instance?.setVolume(volumeRef.current); setReady(true); } },
-          onError: event => { console.warn("Clock YouTube playback error",event.data); if (!cancelled) {stopPlayback();setMessage("This video cannot play here. Choose another video in settings.");} },
+          onError: event => { console.warn("Clock YouTube playback error",event.data); if (!cancelled) {if(playing.current)setPlaybackError("YouTube could not play this clip here. Try opening the clock in Safari or Chrome.");stopPlayback();setMessage("This video cannot play here. Choose another video in settings.");} },
           onAutoplayBlocked: () => { if (!cancelled) {clearYouTubeFade();setCountdown(null);setVideoRevealed(false);if(videoSession.current){videoSession.current.revealed=false;videoSession.current.playingSince=undefined;}setAutoplayBlocked(true);setMessage("Tap Play video in the clock to allow sound.");} },
           onStateChange: ({ data }) => {
             if (data === 1) {
@@ -530,6 +532,23 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
     finally { setBusy(false); }
   }
 
+  function testSong() {
+    const wall = Date.now() + virtualOffset.current;
+    if (!loaded || !armed || !ready || busy || playing.current || videoCue || !testSongFits(playbackSchedule, wall)) return;
+    setPlaybackError(null);
+    void allowSound();
+    const target = wall + TEST_SONG.lyricSeconds * 1000;
+    previewCountdown.current = false;
+    clearYouTubeFade();
+    setAutoplayBlocked(false);
+    setVideoRevealed(false);
+    playing.current = true;
+    endAt.current = videoPlaybackPlan(TEST_SONG, target, wall).end;
+    setActive(TEST_SONG.id);
+    setVideoCue({entry: TEST_SONG, target});
+    setMessage('Testing sound with Hello — Adele.');
+  }
+
   async function changeDebugMode(enabled: boolean) {
     try {
       await saveDebugMode(enabled); setDebugMode(enabled);
@@ -645,7 +664,19 @@ export default function MusicClock({displayOnly=false,desktopWidget=false,native
         {debugCue && armed && !videoEntry(debugCue,videoMatches[videoMatchKey(debugCue)]) && !buffers.current.has(debugCue.id) && <p>No video match or audio attached for this stop. Add a YouTube link or API key in settings.</p>}
       </section>}
     </section>
-    {hostedWeb&&<p className="hosted-next-song" role="timer" aria-live="off" aria-label={next?`Next song: ${next.entry.title}`:'Next song'}>{!loaded?'Loading next song…':nextSongCountdown?<>Next song in <span>{nextSongCountdown}</span></>:'No songs scheduled'}</p>}
+    {hostedWeb&&<footer className="hosted-next-song">
+      <div className="hosted-countdown-row">
+        <span role="timer" aria-live="off" aria-label={next?`Next song: ${next.entry.title}`:'Next song'}>{!loaded?'Loading next song…':nextSongCountdown?<>Next song in <span>{nextSongCountdown}</span></>:'No songs scheduled'}</span>
+        <button type="button" className="footer-link" onClick={testSong} disabled={!loaded||!armed||!ready||busy||!!videoCue||now===null||!testSongFits(playbackSchedule,now)} title="Play a short clip of Hello by Adele when no scheduled song is due">Test Song</button>
+      </div>
+      {playbackError&&<p className="hosted-playback-error" role="status">{playbackError}</p>}
+      <nav className="hosted-links" aria-label="Musical Clock links">
+        <a href="https://github.com/rydercalmdown/musical-clock" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg> GitHub</a>
+        <a href="https://github.com/rydercalmdown/musical-clock/releases/latest" target="_blank" rel="noreferrer" aria-label="Download the macOS app">macOS</a>
+        <a href="https://github.com/rydercalmdown/musical-clock/releases/latest" target="_blank" rel="noreferrer" aria-label="Download the Windows app">Windows</a>
+        <a href="https://github.com/rydercalmdown/musical-clock/releases/latest" target="_blank" rel="noreferrer" aria-label="Download the Linux app">Linux</a>
+      </nav>
+    </footer>}
     {!displayOnly&&<dialog ref={settingsDialog} className="settings-dialog" aria-labelledby="settings-title" onCancel={event=>{event.preventDefault();closeSettings();}}>
       <div className="settings-heading"><h1 id="settings-title">Settings</h1><button className="close-settings" aria-label="Close settings" disabled={saving} onClick={closeSettings}>✕</button></div>
       <div className="settings-content">
