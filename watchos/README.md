@@ -16,8 +16,8 @@ not a public app release.
 
 ## Build
 
-Open `MusicalClockWatch.xcodeproj`, choose your Apple development team in
-**Signing & Capabilities**, and run the **MusicalClockWatch** scheme on the paired
-Apple Watch. If you edit `project.yml`, run `xcodegen generate` to regenerate the
+Open `MusicalClockWatch.xcodeproj` and run the **MusicalClockWatch** scheme on a
+paired Apple Watch. The project uses Radical Sloth's development team for
+signing. If you edit `project.yml`, run `xcodegen generate` to regenerate the
 project. `Resources/quarter-after-one-watch.mp4` is a watch-sized encode of the
 existing recording.

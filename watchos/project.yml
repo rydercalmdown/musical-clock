@@ -1,6 +1,6 @@
 name: MusicalClockWatch
 options:
-  bundleIdPrefix: com.rydercalmdown
+  bundleIdPrefix: com.radicalsloth
   deploymentTarget:
     watchOS: "10.0"
 targets:
@@ -11,7 +11,7 @@ targets:
       - path: MusicalClockWatch
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.rydercalmdown.musicalclock.filming
+        PRODUCT_BUNDLE_IDENTIFIER: com.radicalsloth.musicalclock.filming
         PRODUCT_NAME: Musical Clock
         SWIFT_VERSION: 5.0
         TARGETED_DEVICE_FAMILY: "4"
@@ -23,3 +23,4 @@ targets:
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: P2TZDRSM5F
